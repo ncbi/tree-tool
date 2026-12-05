@@ -82,7 +82,6 @@ phylogeny/inc_save.sh
 
 
 cpp_test.cpp
-fstream_test.cpp
 missed_version.sh
 dm/circuit.cpp
 dm/dnf.cpp

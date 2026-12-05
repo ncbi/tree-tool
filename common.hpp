@@ -1574,6 +1574,18 @@ template <typename T>
 
   
 
+inline bool int2char (int i,
+                      char &c)
+  { c = EOF;
+    if (i == EOF)
+      return false;
+    if (! (i >= 0 && i <= 255))
+      throw runtime_error ("Invalid character: " + to_string (i));
+    c = static_cast<char> (i);    
+    return true;
+  }
+
+
 // istream
 
 bool getChar (istream &is,
@@ -3401,6 +3413,37 @@ template <typename T, typename U /* : T */>
 
 
 
+template <typename T>
+  struct UnorderedSet : unordered_set<T>
+  {
+  private:
+    typedef unordered_set<T> P;
+  public:
+    
+    
+    UnorderedSet () = default;
+    explicit UnorderedSet (size_t size_init)
+      : unordered_set<T> (size_init)
+      {}
+    
+
+    bool insert (const T& t)
+      { check ();
+        return P::insert (t). second;
+      }        
+    bool insert (T&& t)
+      { check ();
+        return P::insert (std::move (t)). second;
+      }        
+  private:
+    void check ()
+      { if ((double) P::size () / (double) P::bucket_count () > 0.7)   // PAR
+          P::rehash (P::bucket_count () * 2);
+      }
+  };
+	
+	
+
 struct StringVector : Vector<string>
 {
 private:
@@ -3939,6 +3982,7 @@ public:
 private:
 	void report () const;
 	  // Output: cerr
+	  // Time: ~0.01 sec.
 public:
   void reset ()
     { n = 0; 
@@ -4066,7 +4110,9 @@ struct Input : Root, Nocopy
 protected:
   IFStream ifs;
   istream* is {nullptr};
+    // !nullptr
     // ifs.is_open() => is = &ifs
+  char* buffer {nullptr};
 public:
   bool eof {false};
     // End of file
@@ -4085,8 +4131,11 @@ protected:
   Input (istream &is_arg,
 	       uint displayPeriod);
 public:
+ ~Input ()
+    { delete [] buffer; }
 
 
+  void setBuffer (streamsize bufSize);
   void reset ();
 };
 	
@@ -4094,11 +4143,12 @@ public:
 
 struct LineInput : Input
 {
+  string commentStart;
+  // Output
   uint lineNum {0};
 	  // Number of lines read
 	string line;
 	  // Current line
-  string commentStart;
 
 	
 	explicit LineInput (const string &fName,
@@ -5113,6 +5163,9 @@ protected:
     }
   bool getFlag (const string &name) const;
     // Input: keyArgs, where Key::flag = true
+  streamsize getMem (const string &name) const;
+    // Return: > 0
+    // Input: name: <natural>{K|M|G}
   string key2shortHelp (const string &name) const;
   string getProgramDirName () const
     { return getDirName (programArgs. front ()); }

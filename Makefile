@@ -15,6 +15,7 @@ endif
 ALL=	\
   ascii \
   assignment \
+  checkPairs \
   colors_test \
   connectPairs \
   count \
@@ -23,6 +24,7 @@ ALL=	\
   effectiveSize \
   extractPairs \
   file2hash \
+  fstream_test \
   graph_test \
   gzip_test \
   index_find \
@@ -61,6 +63,12 @@ assignment.o: $(COMMON_HPP) $(CPP_DIR)/graph.hpp $(CPP_DIR)/numeric.hpp $(CPP_DI
 assignmentOBJS=assignment.o $(CPP_DIR)/common.o $(CPP_DIR)/graph.o $(CPP_DIR)/numeric.o $(CPP_DIR)/bipartite.o
 assignment: $(assignmentOBJS)
 	$(CXX) -o $@ $(assignmentOBJS) $(LIBS)
+	$(ECHO)
+
+checkPairs.o: $(COMMON_HPP)  
+checkPairsOBJS=checkPairs.o $(CPP_DIR)/common.o
+checkPairs: $(checkPairsOBJS)
+	$(CXX) -o $@ $(checkPairsOBJS) $(LIBS)
 	$(ECHO)
 
 colors_test.o: $(COMMON_HPP)  

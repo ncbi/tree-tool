@@ -10,6 +10,7 @@ V=$1
 
 
 cd $THIS
+#set -x
 
 $THIS/xml2schema -qc test/pubmed.xml 
 $THIS/xml2schema -qc test/pubmed_30217548.xml 

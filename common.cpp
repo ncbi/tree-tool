@@ -1662,18 +1662,11 @@ bool getChar (istream &is,
 {
   QC_ASSERT (is. good ());
 
-  const int i = is. get ();
-  c = EOF;
-  if (i == c)
-  {
-    QC_ASSERT (is. eof ());
-    return false;
-  }
-  if (! (i >= 0 && i <= 255))
-    throw runtime_error (FUNC "Cannot read character: " + to_string (i));
-  c = static_cast<char> (i);
-
-  return true;
+  if (int2char (is. get (), c))
+    return true;
+    
+  QC_ASSERT (is. eof ());
+  return false;
 }
 
 
@@ -1681,7 +1674,7 @@ bool getChar (istream &is,
 void skipLine (istream &is)
 {
   char c;
-  while (getChar (is, c) && c != '\n')  // UNIX
+  while (getChar (is, c) && c != '\n')  
     ;
 }
 
@@ -1696,7 +1689,7 @@ void readLine (istream &is,
     char c;
     if (! getChar (is, c))
       break;
-	  if (c == '\n')  // UNIX
+	  if (c == '\n')  
 	  	break;
 	  s += c;
 	}
@@ -2339,11 +2332,23 @@ Input::Input (istream &is_arg,
 
 
 
+void Input::setBuffer (streamsize bufSize)
+{
+  QC_ASSERT (is);
+  QC_ASSERT (bufSize);
+  
+  delete [] buffer;
+  buffer = new char [bufSize];
+  QC_ASSERT (is->rdbuf ());
+  is->rdbuf () -> pubsetbuf (buffer, bufSize);
+}
+
+
 void Input::reset ()
 {
-  ASSERT (is);
-  ASSERT (is->good ());
+  QC_ASSERT (is);
 
+//QC_ASSERT (is->good ());  
   is->seekg (0);
   QC_ASSERT (is->good ());
 
@@ -2357,8 +2362,8 @@ void Input::reset ()
 
 bool LineInput::nextLine ()
 {
-  ASSERT (is);
-
+  QC_ASSERT (is);
+  
 	if (eof)
 	{
 		line. clear ();
@@ -2368,25 +2373,25 @@ bool LineInput::nextLine ()
   try
 	{
     getline (*is, line);  // faster than readLine(*is,line)
-
-		eof = is->eof ();
-		if (! eof)
-			lineNum++;
-
-  	const bool end = line. empty () && eof;
-
-    trimTailAt (line, commentStart);
-  //trimTrailing (line);
-
-  	if (! end)
-  		prog ();
-
-  	return ! end;
   }
   catch (const exception &e)
   {
     throw runtime_error ("Reading line " + to_string (lineNum + 1) + ":\n" + line + "\n" + e. what ());
   }
+
+  eof = is->eof ();  
+	if (! eof)
+		lineNum++;
+
+	const bool end = line. empty () && eof;
+
+  trimTailAt (line, commentStart);
+//trimTrailing (line);
+
+	if (! end)
+		prog ();
+
+	return ! end;
 }
 
 
@@ -2396,33 +2401,32 @@ bool LineInput::nextLine ()
 
 char CharInput::get ()
 {
-  ASSERT (is);
-
+  QC_ASSERT (is);
+  
   const char c = (char) is->get ();
+  eof = is->eof ();
 
-	eof = is->eof ();
-  QC_ASSERT (eof == (c == (char) EOF));
 	if (! eof)
-	  tp. inc (c == '\n');  // UNIX
+	  tp. inc (c == '\n');  
+
 	ungot = false;
 
   if (tp. eol ())
     prog ();
-
-	return c;
+    
+  return c;
 }
 
 
 
 void CharInput::unget ()
 {
+  QC_ASSERT (is);
 	QC_ASSERT (! ungot);
   QC_ASSERT (! eof);
 
-  ASSERT (is);
-  is->unget ();
+  is->unget ();    
   tp. dec ();
-
   ungot = true;
 }
 
@@ -2454,10 +2458,10 @@ void Token::readInput (CharInput &in,
 	ASSERT (empty ());
 
 
-  // Skip spaces
-	char c = '\0';
-	do { c = in. get (); }
-	  while (! in. eof && isSpace (c));
+  char c = '\0';
+	do 
+	  c = in. get (); 
+	while (! in. eof && isSpace (c));
 	if (in. eof)
 		return;
 
@@ -2501,7 +2505,9 @@ void Token::readInput (CharInput &in,
 			name += c;
 		}
 	}
-	else if (isDigit (c) || (negativeInteger && c == '-'))
+	else if (   isDigit (c) 
+	         || (negativeInteger && c == '-')
+	        )
 	{
 	  bool minusPossible = true;
 		while (   ! in. eof
@@ -2550,7 +2556,7 @@ void Token::readInput (CharInput &in,
 	}
 	else
 	  in. error ("Unknown token starting with ASCII " + to_string ((int) c), false);
-
+	  
 	ASSERT (! empty ());
   qc ();
 
@@ -3968,6 +3974,37 @@ string Application::getArg (const string &name) const
   if (contains (name2arg, name))
     return name2arg. at (name) -> value;
   throw logic_error ("Parameter " + strQuote (name) + " is not found");
+}
+
+
+
+streamsize Application::getMem (const string &name) const
+{
+  string s (getArg (name));
+  if (s. empty ())
+    throw runtime_error ("Empty memory size parameter " + strQuote (name));
+    
+  streamsize k = 1;
+  const char c = s [s. size () - 1];
+  if (! isDigit (c))
+  {
+    constexpr streamsize kilo = 1000;
+    switch (c)
+    {
+      case 'K': k = kilo; break;
+      case 'M': k = kilo * kilo; break;
+      case 'G': k = kilo * kilo * kilo; break;
+      default: throw runtime_error ("Unknown memory size " + strQuote (s));
+    }
+    s. erase (s. size () - 1);
+  }
+  ASSERT (k >= 1);
+  
+  streamsize n = 0;
+	if (! str2<streamsize> (s, n) || n <= 0)
+	  throw runtime_error ("Cannot convert " + strQuote (s) + " to positive number"); 
+	  
+	return n * k;
 }
 
 
