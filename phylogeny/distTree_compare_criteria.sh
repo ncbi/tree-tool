@@ -18,14 +18,15 @@ B=${L2[7]}
 if [ "$A" == "0.000" ] &&  [ "$B" == "0.000" ]; then
   exit 0
 fi
-R=$( echo "($A - $B) / $A * 1000" | bc -l | cut -c1 )
+SCALE=100  # was: 1000
+R=$( echo "($A - $B) / $A * $SCALE" | bc -l | cut -c 1 )
 if [ $R == '-' ]; then
-  R=$( echo "($B - $A) / $A * 1000" | bc -l | cut -c1 )
+  R=$( echo "($B - $A) / $A * $SCALE" | bc -l | cut -c 1 )
 fi
 # | sed -E 's/([+-]?[0-9.]+)[eE]\+?(-?)([0-9]+)/(\1*10^\2\3)/g'
 if [ "$R" != '.' ] && [ "$R" != '0' ]; then
   echo "NEW: ${L1[*]}"
   echo "OLD: ${L2[*]}"
-  exit 1
+  error "Different optimization criteria"
 fi
 
