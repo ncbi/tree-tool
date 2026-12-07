@@ -87,14 +87,14 @@ struct ThisApplication final : Application
           && tsv
          )
         continue;
-      const string err (" " + f. lineStr () + ":\n" + f. line);
+      const auto err = [&f] () { return " " + f. lineStr () + ":\n" + f. line; };
       const StringVector vec (f. line, '\t', true);
       if (col2 >= vec. size ())
-        throw runtime_error ("col2 is outside of" + err);
+        throw runtime_error ("col2 is outside of" + err ());
       if (vec [col1] >= vec [col2])
-        throw runtime_error ("col1 >= col2 in" + err);
+        throw runtime_error ("col1 >= col2 in" + err ());
       if (! s. insert (vec [col1] + "\t" + vec [col2]))
-        throw runtime_error ("Duplicate (col1, col2) in" + err);
+        throw runtime_error ("Duplicate (col1, col2) in" + err ());
     }
     
     exit (0);
