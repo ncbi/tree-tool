@@ -207,7 +207,7 @@ struct Nodes : AsnList
 	
 	explicit Nodes (Asn &asn_arg)
 	  : AsnList (asn_arg)
-	  , prog (0, 1000)  // PAR
+	  , prog ((uint) 0, 1000)  // PAR
 	  {}
 
 

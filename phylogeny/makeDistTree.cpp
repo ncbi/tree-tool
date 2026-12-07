@@ -456,7 +456,7 @@ struct ThisApplication final : Application
       size_t deleted = 0;
       {
         LineInput f (deleteFName);  
-        Progress prog (0, 1000);  // PAR
+        Progress prog ((uint) 0, 1000);  // PAR
         while (f. nextLine ())
         {
           trim (f. line);
@@ -508,7 +508,7 @@ struct ThisApplication final : Application
       toKeep. uniq ();
       toDelete. setMinus (toKeep);
       {
-        Progress prog (0, 1000);  // PAR
+        Progress prog ((uint) 0, 1000);  // PAR
         for (const Leaf* leaf : toDelete)
         {
           tree->removeLeaf (var_cast (leaf), false);

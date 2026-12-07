@@ -1594,9 +1594,11 @@ bool getChar (istream &is,
               
 void skipLine (istream &is);
 
+#if 0
 void readLine (istream &is,
                string &s);
   // Output: s
+#endif
 
 
 
@@ -1811,8 +1813,11 @@ template <typename T>
 struct IFStream : ifstream
 // Text file
 {
+  string pathName;
+  
+  
   IFStream () = default;
-	explicit IFStream (const string &pathName);
+	explicit IFStream (const string &pathName_arg);
 };
 
 
@@ -3964,17 +3969,21 @@ private:
 	static size_t beingUsed;
 public:
 
-	const size_t n_max;
+	const uint n_max {0};
 	  // 0 <=> unknown
 	const bool active;
-	const size_t displayPeriod;
-	size_t n {0};
+	const uint displayPeriod {0};
+	uint n {0};
 	string step;
 	  // To report in case of throw
 	
 
-	explicit Progress (size_t n_max_arg = 0,
-	                   size_t displayPeriod_arg = 1);
+	explicit Progress (uint n_max_arg = 0,
+	                   uint displayPeriod_arg = 1);
+	explicit Progress (size_t n_max_arg,
+	                   size_t displayPeriod_arg = 1)
+	  : Progress ((uint) n_max_arg, (uint) displayPeriod_arg)
+	  {}
  ~Progress ();
     
 
@@ -4135,6 +4144,10 @@ public:
     { delete [] buffer; }
 
 
+  const string& getPathName () const
+    { return ifs. pathName; }
+  const Progress& getProg () const
+    { return prog; }
   void setBuffer (streamsize bufSize);
   void reset ();
 };
@@ -4790,15 +4803,17 @@ template <typename T>
 
 ///////////////////////////////////////////////////////////////////////////
 
-struct ItemGenerator
+struct ItemGenerator 
 {
-  Progress prog;
-  
-  
 protected:
-  ItemGenerator (size_t progress_n_max,
-	               size_t progress_displayPeriod)
-	  : prog (progress_n_max, progress_displayPeriod)
+  Progress prog;
+public:
+
+
+protected:
+  ItemGenerator (uint display_max,
+	               uint displayPeriod)
+	  : prog (display_max, displayPeriod)
 	  {}
 public:
   virtual ~ItemGenerator ()
@@ -4808,7 +4823,9 @@ public:
   virtual bool next (string &item) = 0;
     // Return: false <=> end of items
     // Output: item; may be empty()
-    // Invokes: prog()
+    // Invokes: getProg()
+  virtual const Progress& getProg () const 
+    { return prog; }
 };
 
 
@@ -4816,8 +4833,7 @@ public:
 struct FileItemGenerator final : ItemGenerator, Nocopy
 {
 private:
-  string fName;
-  IFStream f;
+  LineInput f;
 public:
   const bool tsv;
   
@@ -4827,7 +4843,13 @@ public:
                      bool tsv_arg);
   
   
-  bool next (string &item) final;
+  bool next (string &item) final
+    { const bool live = f. nextLine ();
+      item = f. line;
+      return live;
+    }
+  const Progress& getProg () const final
+    { return f. getProg (); }
 };
 
   
@@ -4844,7 +4866,7 @@ public:
   const bool large;
   
   
-  RawDirItemGenerator (size_t progress_displayPeriod,
+  RawDirItemGenerator (uint progress_displayPeriod,
                        const string& dirName_arg,
                        bool large_arg);
  ~RawDirItemGenerator ();
@@ -4868,7 +4890,7 @@ private:
 public:
   
   
-  DirItemGenerator (size_t progress_displayPeriod,
+  DirItemGenerator (uint progress_displayPeriod,
                     const string& dirName,
                     bool large)
     : ItemGenerator (0, progress_displayPeriod)
@@ -4896,8 +4918,8 @@ private:
 public:
   
   
-  NumberItemGenerator (size_t progress_displayPeriod,
-                       size_t n)
+  NumberItemGenerator (uint progress_displayPeriod,
+                       uint n)
     : ItemGenerator (n, progress_displayPeriod)
     {}
   

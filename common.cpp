@@ -1680,6 +1680,7 @@ void skipLine (istream &is)
 
 
 
+#if 0
 void readLine (istream &is,
                string &s)
 {
@@ -1694,6 +1695,7 @@ void readLine (istream &is,
 	  s += c;
 	}
 }
+#endif
 
 
 
@@ -1896,7 +1898,7 @@ Threads::Threads (size_t threadsToStart_arg,
 Threads::~Threads ()
 {
   {
-    Progress prog (threads. size () + 1, ! quiet);
+    Progress prog ((uint) threads. size () + 1, ! quiet);
     const string step ("consecutive threads finished");
     prog (step);  // Main thread
     for (auto& t : threads)
@@ -2212,8 +2214,8 @@ size_t Progress::beingUsed = 0;
 
 
 
-Progress::Progress (size_t n_max_arg,
-	                  size_t displayPeriod_arg)
+Progress::Progress (uint n_max_arg,
+	                  uint displayPeriod_arg)
 : n_max (n_max_arg)
 , active (enabled () && displayPeriod_arg && (! n_max_arg || displayPeriod_arg <= n_max_arg))
 , displayPeriod (displayPeriod_arg)
@@ -2372,7 +2374,7 @@ bool LineInput::nextLine ()
 
   try
 	{
-    getline (*is, line);  // faster than readLine(*is,line)
+    getline (*is, line); 
   }
   catch (const exception &e)
   {
@@ -3028,7 +3030,8 @@ void BraceInput::skipComment ()
 
 // IFStream
 
-IFStream::IFStream (const string &pathName)
+IFStream::IFStream (const string &pathName_arg)
+: pathName (pathName_arg)
 {
   switch (getFiletype (pathName, true))
   {
@@ -3477,38 +3480,17 @@ size_t Offset::size = 0;
 FileItemGenerator::FileItemGenerator (size_t progress_displayPeriod,
                                       const string& fName_arg,
                                       bool tsv_arg)
-: ItemGenerator (0, progress_displayPeriod)
-, fName (fName_arg)
+: ItemGenerator (0, 0)
+, f (fName_arg, (uint) progress_displayPeriod)
 , tsv (tsv_arg)
 {
-  f. open (fName);
-  QC_ASSERT (f. good ());
-
   if (tsv)
   {
     string item;
     next (item);
-    ASSERT (prog. n == 1);
-    prog. n = 0;
+    ASSERT (getProg (). n == 1);
+    var_cast (getProg ()). reset ();
   }
-}
-
-
-
-bool FileItemGenerator::next (string &item)
-{
-  if (f. eof ())
-    return false;
-
-	readLine (f, item);
-  if (! tsv)
-    trim (item);
-  if (item. empty () && f. eof ())
-    return false;
-
-  prog (item);
-
-	return true;
 }
 
 
@@ -3536,7 +3518,7 @@ struct RawDirItemGenerator::Imp
 
 
 
-RawDirItemGenerator::RawDirItemGenerator (size_t progress_displayPeriod,
+RawDirItemGenerator::RawDirItemGenerator (uint progress_displayPeriod,
                                           const string& dirName_arg,
                                           bool large_arg)
 : ItemGenerator (0, progress_displayPeriod)

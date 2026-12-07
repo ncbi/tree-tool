@@ -298,7 +298,7 @@ struct ThisApplication : Application
     
 
     {
-      Progress prog (0, quiet ? 0 : 1);  // PAR
+      Progress prog ((uint) 0, quiet ? 0 : 1);  // PAR
       time_t start = 0;
       bool quit = false;
       while (! quit)

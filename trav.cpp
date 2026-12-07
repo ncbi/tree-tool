@@ -118,7 +118,7 @@ void executeCommands (size_t from,
                       uint step/*,
                       uint blank_lines*/)
 {
-  Progress prog (to - from, step);  
+  Progress prog ((uint) (to - from), step);  
   FOR_START (size_t, i, from, to)
   {
     prog ();
@@ -221,8 +221,8 @@ struct ThisApplication final : Application
     	  }
         else 
         {
-          size_t n = 0; 
-          if (str2<size_t> (itemsName, n))
+          uint n = 0; 
+          if (str2<uint> (itemsName, n))
           {
         	  if (tsv)
         	    throw runtime_error ("-tsv cannot be used if <items> is a number");
@@ -291,8 +291,8 @@ struct ThisApplication final : Application
         if (item. empty ())
           continue;
         
-        ASSERT (gen->prog. n);
-        const size_t n = gen->prog. n - zero;
+        ASSERT (gen->getProg (). n);
+        const size_t n = gen->getProg (). n - zero;
         if (n < start)
           continue;
           

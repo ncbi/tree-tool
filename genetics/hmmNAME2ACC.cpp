@@ -66,7 +66,7 @@ struct ThisApplication : Application
 
     OFStream ofs (out);
     LineInput li (in);
-    Progress prog (0, 1000);  // PAR
+    Progress prog ((uint) 0, 1000);  // PAR
     while (li. nextLine ())
     {
       string s (li. line);

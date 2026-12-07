@@ -1904,7 +1904,7 @@ void Dataset::load (istream &is)
   strUpper (s);
   QC_ASSERT (s == "ATTRIBUTES");
   {
-    Progress prog (0, 10000);  // PAR
+    Progress prog ((uint) 0, 10000);  // PAR
     string attrName;
     string dataS;
     string type;
@@ -2184,7 +2184,7 @@ void Dataset::load (istream &is)
         FFOR (size_t, i, pairsNum)
         {
           ASSERT (objName1_old. empty () == objName2_old. empty ());
-          readLine (is, line);
+          getline (is, line);
           iss. reset (line);
           value. clear ();
           iss >> objName1 >> objName2 >> value;

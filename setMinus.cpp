@@ -111,19 +111,19 @@ struct Item
 	  	ERROR;
 	  	return false;
 	  }
-	void read (const string &fName,
-	           istream &is,
+	void read (LineInput &f,
 	           Item &itOld)
 	  // Update: itOld
 	  { ASSERT (pos != BIGGEST);
 	  	for (;;)
 	  	{
-	  		if (is. eof ())
+	  		if (f. eof)
 	  		{
 	  			pos = BIGGEST;
 	  			break;
 	  		}
-		  	readLine (is, s);
+		  	f. nextLine ();
+		  	s = f. line;
 		    trim (s);  
 		  	if (s. empty ())
 		  		continue;
@@ -136,9 +136,9 @@ struct Item
   		  if (num)
 		  	  i = str2<size_t> (s);
 		  	if (*this == itOld)
-		  		throw runtime_error ("File: " + fName + ": Not unique: " + name ());
+		  		throw runtime_error ("File: " + f. getPathName () + ": Not unique: " + name ());
 		  	if (*this < itOld)
-		  		throw runtime_error ("File: " + fName + ": Not ordered: " + itOld. name () + " and " + name ());
+		  		throw runtime_error ("File: " + f. getPathName () + ": Not ordered: " + itOld. name () + " and " + name ());
       }
 	  	itOld = *this;
 	  }
@@ -175,20 +175,15 @@ Time: O(L1 " /*"ln(L1) "*/ "+ L2 " /*"ln(L2) "*/ ") where L1=|list1|, L2=|list2|
 		const bool subset      = getFlag ("subset");
 
 
-	  IFStream f1 (list1Name);
-	  IFStream f2 (list2Name);
-	  constexpr size_t buf_size = 16 * 1024 * 1024;  // PAR
-	  char* buf1 = new char [buf_size];  // Not delete'd
-	  char* buf2 = new char [buf_size];  // Not delete'd
-    QC_ASSERT (f1. rdbuf () -> pubsetbuf (buf1, buf_size)); 
-    QC_ASSERT (f2. rdbuf () -> pubsetbuf (buf2, buf_size)); 
+	  LineInput f1 (list1Name);
+	  LineInput f2 (list2Name);
 	  Item it1 (num);
 	  Item it2 (num);
 	  Item it1old (num);
 	  Item it2old (num);
-	  while (! f1. eof ())
+	  while (! f1. eof)
 	  {
-	  	it1. read (list1Name, f1, it1old);
+	  	it1. read (f1, it1old);
 
       int cmp = 0;
       for (;;)
@@ -196,9 +191,9 @@ Time: O(L1 " /*"ln(L1) "*/ "+ L2 " /*"ln(L2) "*/ ") where L1=|list1|, L2=|list2|
 		  	cmp = it1. compare (it2);
 		    if (cmp <= 0)
 		    	break;
-        if (f2. eof ())
+        if (f2. eof)
        	  break;
-  	  	it2. read (list2Name, f2, it2old);
+  	  	it2. read (f2, it2old);
 		  }
 
 	    if (cmp < 0)
