@@ -932,39 +932,49 @@ bool matches (const string &hay,
 
 
 
-void replace (string &s,
+bool replace (string &s,
               char from,
               char to)
 {
+  bool res = false;
   for (char& c : s)
 	  if (c == from)
+	  {
 	  	c = to;
+	  	res = true;
+	  }
+	return res;
 }
 
 
 
-void replace (string &s,
+bool replace (string &s,
               const string &fromAnyChars,
               char to)
 {
+  bool res = false;
   for (char& c : s)
 	  if (charInSet (c, fromAnyChars))
+	  {
 	  	c = to;
+	  	res = true;
+	  }
+	return res;
 }
 
 
 
-void replaceStr (string &s,
+bool replaceStr (string &s,
                  const string &from,
                  const string &to)
 {
   ASSERT (! from. empty ());
 
   if (from == to)
-    return;
+    return false;
 
+  bool res = false;
   const bool inside = contains (to, from);
-
   size_t start = 0;
   for (;;)
   {
@@ -973,7 +983,10 @@ void replaceStr (string &s,
       break;
     s. replace (pos, from. size (), to);
     start = pos + (inside ? to. size () : 0);
+    res = true;
   }
+  
+  return res;
 }
 
 
@@ -2391,7 +2404,7 @@ bool LineInput::nextLine ()
 //trimTrailing (line);
 
 	if (! end)
-		prog ();
+		prog (displayLines ? line : noString);
 
 	return ! end;
 }
@@ -3484,6 +3497,7 @@ FileItemGenerator::FileItemGenerator (size_t progress_displayPeriod,
 , f (fName_arg, (uint) progress_displayPeriod)
 , tsv (tsv_arg)
 {
+  f. displayLines = true;
   if (tsv)
   {
     string item;

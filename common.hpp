@@ -887,15 +887,15 @@ bool matches (const string &hay,
               const string &needle,
 				      StringMatch::Type type);
 
-void replace (string &s,
+bool replace (string &s,
               char from,
               char to);
   
-void replace (string &s,
+bool replace (string &s,
               const string &fromAnyChars,
               char to);
   
-void replaceStr (string &s,
+bool replaceStr (string &s,
                  const string &from,
                  const string &to);
   // Replaces <from> by <to> in s from left to right
@@ -4162,6 +4162,8 @@ struct LineInput : Input
 	  // Number of lines read
 	string line;
 	  // Current line
+  bool displayLines {false};
+    // In prog
 
 	
 	explicit LineInput (const string &fName,
@@ -4844,9 +4846,10 @@ public:
   
   
   bool next (string &item) final
-    { const bool live = f. nextLine ();
+    { if (! f. nextLine ())
+        return false;
       item = f. line;
-      return live;
+      return true;
     }
   const Progress& getProg () const final
     { return f. getProg (); }
