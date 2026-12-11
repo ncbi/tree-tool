@@ -57,7 +57,7 @@ fi
 
 
 rm -f $PREFIX.prot-univ
-ln -s $( basename $PROT_CUT ) $PREFIX.prot-univ
+ln $( basename $PROT_CUT ) $PREFIX.prot-univ
 
 
 rm -f $LOG

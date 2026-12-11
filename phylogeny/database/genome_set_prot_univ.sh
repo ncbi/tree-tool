@@ -23,6 +23,6 @@ F=genome/$H/$G/$G.prot-univ
 $THIS/../../check_file.sh $F.$SUF 1
 
 rm -f $F
-ln -s $PWD/$F.$SUF $F
+ln $PWD/$F.$SUF $F
 
 
