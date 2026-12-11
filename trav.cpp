@@ -135,7 +135,7 @@ struct ThisApplication final : Application
     : Application ("Apply <command> to all <items>", true, false, true)
   	{
       version = VERSION;
-  	  addPositional ("items", "Items container: file with items (end-of-line separated), a directory (in this case items are files in this directory in raw order), or a natural number");
+  	  addPositional ("items", "Items container: file with non-empty items (end-of-line separated), a directory (in this case items are files in this directory in raw order), or a natural number");
   	  addPositional ("command", "Text with special symbols: \
 \"%d\" = <items>, \
 \"%f\" - item, \
