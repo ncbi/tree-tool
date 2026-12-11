@@ -289,7 +289,7 @@ struct ThisApplication final : Application
         if (! tsv)
           trim (item);
         if (item. empty ())
-          continue;
+  	      throw runtime_error ("Empty item");
         
         ASSERT (gen->getProg (). n);
         const size_t n = gen->getProg (). n - zero;
