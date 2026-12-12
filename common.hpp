@@ -3419,15 +3419,15 @@ template <typename T, typename U /* : T */>
 
 
 template <typename T>
-  struct UnorderedSet : unordered_set<T>
+  struct HashSet : unordered_set<T>
   {
   private:
     typedef unordered_set<T> P;
   public:
     
     
-    UnorderedSet () = default;
-    explicit UnorderedSet (size_t size_init)
+    HashSet () = default;
+    explicit HashSet (size_t size_init)
       : unordered_set<T> (size_init)
       {}
     
@@ -3448,6 +3448,37 @@ template <typename T>
   };
 	
 	
+
+template <typename Key, typename Value>
+  struct HashMap : unordered_map<Key,Value>
+  {
+  private:
+    typedef unordered_map<Key,Value> P;
+  public:
+    
+    
+    HashMap () = default;
+    explicit HashMap (size_t size_init)
+      : unordered_map<Key,Value> (size_init)
+      {}
+    
+
+    Value& operator [] (const Key& key)
+      { check ();
+        return P::operator[] (key);
+      }        
+    Value& operator [] (Key&& key)
+      { check ();
+        return P::operator[] (std::move (key));
+      }        
+  private:
+    void check ()
+      { if ((double) P::size () / (double) P::bucket_count () > 0.7)   // PAR
+          P::rehash (P::bucket_count () * 2);
+      }
+  };
+
+
 
 struct StringVector : Vector<string>
 {

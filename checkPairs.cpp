@@ -78,24 +78,35 @@ struct ThisApplication final : Application
 	  ASSERT (bufSize > 0);
 	  
 	  
-    UnorderedSet<string> s ((size_t) bufSize);  
-    LineInput f (inFName, max<uint> (1, (uint) bufSize / 1000)); 
-    f. setBuffer (bufSize);
-    while (f. nextLine ())
+    HashMap<string,StringVector> m ((size_t) bufSize);
     {
-      if (   f. lineNum == 1
-          && tsv
-         )
-        continue;
-      const auto err = [&f] () { return " " + f. lineStr () + ":\n" + f. line; };
-      const StringVector vec (f. line, '\t', true);
-      if (col2 >= vec. size ())
-        throw runtime_error ("col2 is outside of" + err ());
-      if (vec [col1] >= vec [col2])
-        throw runtime_error ("col1 >= col2 in" + err ());
-      if (! s. insert (vec [col1] + "\t" + vec [col2]))
-        throw runtime_error ("Duplicate (col1, col2) in" + err ());
+      LineInput f (inFName, max<uint> (1, 1000000));  // PAR
+      f. setBuffer (bufSize);
+      while (f. nextLine ())
+      {
+        if (   f. lineNum == 1
+            && tsv
+           )
+          continue;
+        const auto err = [&f] () { return " " + f. lineStr () + ":\n" + f. line; };
+        const StringVector vec (f. line, '\t', true);
+        if (col2 >= vec. size ())
+          throw runtime_error ("col2 is outside of" + err ());
+        if (vec [col1] >= vec [col2])
+          throw runtime_error ("col1 >= col2 in" + err ());
+        m [vec [col1]] << std::move (vec [col2]);
+      }
     }
+    
+    for (const auto& it : m)
+    {
+      const StringVector& vec = it. second;
+      unordered_set<string> hs (vec. size ());      
+      for (const string& s : vec)
+        if (! hs. insert (std::move (s)). second)
+          throw runtime_error ("Duplicate (col1, col2): " + it. first + ", " + s);
+    }
+        
     
     exit (0);
 	}
