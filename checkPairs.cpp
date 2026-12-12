@@ -98,13 +98,17 @@ struct ThisApplication final : Application
       }
     }
     
-    for (const auto& it : m)
     {
-      const StringVector& vec = it. second;
-      unordered_set<string> hs (vec. size ());      
-      for (const string& s : vec)
-        if (! hs. insert (std::move (s)). second)
-          throw runtime_error ("Duplicate (col1, col2): " + it. first + ", " + s);
+      Progress prog (m. size (), 1000);  // PAR
+      for (const auto& it : m)
+      {
+        prog (it. first);
+        const StringVector& vec = it. second;
+        unordered_set<string> hs (vec. size ());      
+        for (const string& s : vec)
+          if (! hs. insert (std::move (s)). second)
+            throw runtime_error ("Duplicate (col1, col2): " + it. first + ", " + s);
+      }
     }
         
     
