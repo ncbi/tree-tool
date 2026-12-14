@@ -489,13 +489,31 @@ template <typename T /*container*/>
       }
     }
 
+template <typename T /*container of pointers*/>
+  void savePtr (ostream &os,
+                const T &container,
+                char sep)
+    { bool first = true;
+      for (const auto* t : container)
+      { if (! first)
+          os << sep;
+        assert (t);
+        os << *t;
+        first = false;
+      }
+    }
+
 
 
 // hash
 
 extern hash<string> str_hash;
-
 extern hash<size_t> size_hash;
+extern hash<const void*> ptr_hash;
+inline void hash_aggregate (size_t &aggr,
+                            size_t h)
+  { aggr ^= h + 0x9e3779b97f4a7c15ULL + (aggr << 6) + (aggr >> 2); }
+
 
 // PAR
 constexpr size_t small_hash_class_max = 1000;  
@@ -951,6 +969,7 @@ inline string key2value (const KeyValue& kv,
     }
     return it->second;
   }
+
 
 
 // Bit operations
@@ -3153,6 +3172,7 @@ template <typename T /* : Root */>
         }
 
 
+  #if 0
     class Stack
     {
       VectorOwn<T> &vec;
@@ -3176,6 +3196,7 @@ template <typename T /* : Root */>
             out << vec. pop ();
         }
     };
+  #endif
   };
 
 
@@ -3418,6 +3439,77 @@ template <typename T, typename U /* : T */>
 
 
 
+struct StringVector : Vector<string>
+{
+private:
+  typedef  Vector<string>  P;
+public:
+  
+
+  StringVector () = default;
+  explicit StringVector (initializer_list<string> init)
+    : P (init)
+    {}
+  explicit StringVector (const Set<string> &from)
+    { insertAll (*this, from); 
+      ascending = etrue;
+    }
+  StringVector (const string &fName,
+                size_t reserve_size,
+                bool trimP);
+  StringVector (const string &s, 
+                char sep,
+                bool trimP);
+  explicit StringVector (size_t n)
+    : P (n, noString)
+    {}
+
+
+  string toString (const string& sep = noString) const;
+  bool same (const StringVector &vec,
+             const Vector<size_t> &indexes) const;
+  void to_xml (Xml::File &f,
+               const string &tag);
+    // XML: <tag> <item>at(0)</item> <item>at(1)</item> ... </tag>
+    // Invokes: sort(), clear()
+
+
+  struct Hasher 
+  {
+    size_t operator () (const StringVector& vec) const 
+    { size_t ret = 0;
+      for (const string& s : vec) 
+        ret ^= hash<string>() (s);
+      return ret;
+    }
+  };
+};
+
+
+
+template <typename Key /*VirtNamed*/>
+  StringVector set2vec (const set<const Key*> &s)
+    { StringVector vec;  vec. reserve (s. size ());
+      for (const Key* key : s)
+      { assert (key);
+        vec << key->getName ();
+      }
+      return vec;
+    }
+
+
+inline void aggregate (string& aggregation,
+                       const string &addition,
+                       char aggr_sep)
+  { StringVector vec (aggregation, aggr_sep, true);
+    vec << addition;
+    vec. sort ();
+    vec. uniq ();
+    aggregation = vec. toString (string (1, aggr_sep));
+  }
+
+
+
 template <typename T>
   struct HashSet : unordered_set<T>
   {
@@ -3477,77 +3569,6 @@ template <typename Key, typename Value>
           P::rehash (P::bucket_count () * 2);
       }
   };
-
-
-
-struct StringVector : Vector<string>
-{
-private:
-	typedef  Vector<string>  P;
-public:
-	
-
-  StringVector () = default;
-  explicit StringVector (initializer_list<string> init)
-    : P (init)
-    {}
-  explicit StringVector (const Set<string> &from)
-    { insertAll (*this, from); 
-      ascending = etrue;
-    }
-  StringVector (const string &fName,
-                size_t reserve_size,
-                bool trimP);
-  StringVector (const string &s, 
-                char sep,
-                bool trimP);
-  explicit StringVector (size_t n)
-    : P (n, noString)
-    {}
-
-
-  string toString (const string& sep = noString) const;
-  bool same (const StringVector &vec,
-             const Vector<size_t> &indexes) const;
-  void to_xml (Xml::File &f,
-               const string &tag);
-    // XML: <tag> <item>at(0)</item> <item>at(1)</item> ... </tag>
-    // Invokes: sort(), clear()
-
-
-  struct Hasher 
-  {
-    size_t operator () (const StringVector& vec) const 
-    { size_t ret = 0;
-      for (const string& s : vec) 
-        ret ^= hash<string>() (s);
-      return ret;
-    }
-  };
-};
-
-
-
-template <typename Key /*VirtNamed*/>
-  StringVector set2vec (const set<const Key*> &s)
-    { StringVector vec;  vec. reserve (s. size ());
-	    for (const Key* key : s)
-	    { assert (key);
-	    	vec << key->getName ();
-	    }
-	    return vec;
-    }
-
-
-inline void aggregate (string& aggregation,
-                       const string &addition,
-                       char aggr_sep)
-  { StringVector vec (aggregation, aggr_sep, true);
-    vec << addition;
-    vec. sort ();
-    vec. uniq ();
-    aggregation = vec. toString (string (1, aggr_sep));
-  }
 
 
 
@@ -5319,6 +5340,22 @@ protected:
 
 }
 
+
+
+namespace std 
+{
+  template <typename T>
+    struct hash<Common_sp::VectorPtr<T>>  
+    {
+      size_t operator() (const Common_sp::VectorPtr<T> &vec) const
+        { auto h = Common_sp::size_hash (vec. size ());
+          for (const T* t : vec)
+            Common_sp::hash_aggregate (h, Common_sp::ptr_hash (t));
+          return h;
+        }
+    };
+}
+  
 
 
 #endif
