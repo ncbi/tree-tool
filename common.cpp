@@ -1715,6 +1715,7 @@ void readLine (istream &is,
 
 hash<string> str_hash;
 hash<size_t> size_hash;
+hash<const void*> ptr_hash;
 
 
 
