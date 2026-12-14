@@ -156,6 +156,7 @@ void errorExitStr (const string &msg);
   // For debugger: should not be inline
   // Invokes: throw logic_error
 
+#if 0
 inline void reportException (const string &msg,
                              const exception &e,
                              bool force)
@@ -165,7 +166,9 @@ inline void reportException (const string &msg,
     else
       throw runtime_error (s);
   }
+#endif
   
+#if 0
 template <typename T>
   void assignPtr (const T* &a,
                   const T* b)
@@ -176,6 +179,7 @@ template <typename T>
       else
         a = b;
     }
+#endif
 
 
 void sleepNano (long nanoSec);
@@ -2918,25 +2922,6 @@ template <typename T>
 
 
 
-// Vector<bool>
-
-inline bool exists (const Vector<bool> &vec) 
-  { for (const bool b : vec)
-      if (b)
-        return true;
-    return false;
-  }
-
-inline size_t count (const Vector<bool> &vec) 
-  { size_t n = 0;
-    for (const bool b : vec)
-      if (b)
-        n++;
-    return n;
-  }
-
-
-
 template <typename T>
   Vector<T> diff2vec (const unordered_set<T> &a,
                       const unordered_set<T> &b)
@@ -2960,6 +2945,25 @@ template <typename Key /*VirtNamed*/, typename Value>
 	    return vec;
     }
     
+
+
+// Vector<bool>
+
+inline bool exists (const Vector<bool> &vec) 
+  { for (const bool b : vec)
+      if (b)
+        return true;
+    return false;
+  }
+
+inline size_t count (const Vector<bool> &vec) 
+  { size_t n = 0;
+    for (const bool b : vec)
+      if (b)
+        n++;
+    return n;
+  }
+
 
 
 template <typename T /* : Root */>
@@ -3451,7 +3455,15 @@ public:
   explicit StringVector (size_t n)
     : P (n, noString)
     {}
-
+  template <typename Key /*VirtNamed*/>
+    explicit StringVector (const set<const Key*> &s)
+      { reserve (s. size ());
+        for (const Key* key : s)
+        { assert (key);
+          (*this) << key->getName ();
+        }
+      }
+  
 
   string toString (const string& sep = noString) const;
   bool same (const StringVector &vec,
@@ -3462,6 +3474,7 @@ public:
     // Invokes: sort(), clear()
 
 
+#if 0
   struct Hasher 
   {
     size_t operator () (const StringVector& vec) const 
@@ -3471,10 +3484,12 @@ public:
       return ret;
     }
   };
+#endif
 };
 
 
 
+#if 0
 template <typename Key /*VirtNamed*/>
   StringVector set2vec (const set<const Key*> &s)
     { StringVector vec;  vec. reserve (s. size ());
@@ -3484,16 +3499,21 @@ template <typename Key /*VirtNamed*/>
       }
       return vec;
     }
+#endif
 
 
 inline void aggregate (string& aggregation,
                        const string &addition,
                        char aggr_sep)
+  // Update: aggregation: sort()'ed
   { StringVector vec (aggregation, aggr_sep, true);
-    vec << addition;
-    vec. sort ();
-    vec. uniq ();
-    aggregation = vec. toString (string (1, aggr_sep));
+    vec. ascending = etrue;
+    if (! vec. containsFast (addition))
+    { vec << addition;
+      vec. sort ();
+      vec. uniq ();
+      aggregation = vec. toString (string (1, aggr_sep));
+    }
   }
 
 
@@ -3594,7 +3614,7 @@ StringVector csvLine2vec (const string &line);
 
 
 template <typename T>  
-  struct RandomSet
+  struct RASet
   // Set stored in a vector for a random access
   {
   private:
@@ -3604,7 +3624,7 @@ template <typename T>
   public:
     
 
-    RandomSet () = default;
+    RASet () = default;
     void reset (size_t num)
       { vec. clear ();  vec. reserve (num);
         um.  clear ();  um. rehash (num);
@@ -3613,7 +3633,7 @@ template <typename T>
       { if (! qc_on)
           return;
         if (vec. size () != um. size ())
-          throwf ("RandomSet: qc");
+          throwf ("RASet: qc");
       }
 
       
@@ -5332,11 +5352,23 @@ protected:
 
 namespace std 
 {
+  template<>
+    struct hash<Common_sp::StringVector>
+    {
+      size_t operator() (const Common_sp::StringVector& vec) const 
+      { size_t h = Common_sp::size_hash (vec. size ());
+        for (const string& s : vec) 
+        //h ^= hash<string>() (s);
+          Common_sp::hash_aggregate (h, Common_sp::str_hash (s));
+        return h;
+      }
+    };
+
   template <typename T>
     struct hash<Common_sp::VectorPtr<T>>  
     {
       size_t operator() (const Common_sp::VectorPtr<T> &vec) const
-        { auto h = Common_sp::size_hash (vec. size ());
+        { size_t h = Common_sp::size_hash (vec. size ());
           for (const T* t : vec)
             Common_sp::hash_aggregate (h, Common_sp::ptr_hash (t));
           return h;

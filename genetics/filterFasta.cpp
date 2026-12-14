@@ -168,7 +168,12 @@ struct ThisApplication final : Application
     	    }
     	    catch (const exception &e)
     	    {
+    	    #if 1
+    	      const string msg (in. lineStr () + "\n" + in. line + ": " + e. what ());
+    	      msgThrow (msg, forceP);
+    	    #else
     	      reportException (in. lineStr () + "\n" + in. line, e, forceP);
+    	    #endif
     	    }
   	  	else
           name2replacement [in. line];  // second.empty()
@@ -234,7 +239,12 @@ struct ThisApplication final : Application
     	    	}
       	    catch (const exception &e)
       	    {
+      	    #if 1
+      	      const string msg (id_ + " -> " + repl. name + ": " + e. what ());
+      	      msgThrow (msg, forceP);
+      	    #else
       	      reportException (id_ + " -> " + repl. name, e, forceP);
+      	    #endif
       	    }    	    	
 	    	}
 	    	else

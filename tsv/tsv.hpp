@@ -304,7 +304,11 @@ public:
   struct Key
   {
     const Vector<ColNum> colNums;
+  #if 0
     unordered_map<StringVector,RowNum,StringVector::Hasher> data;
+  #else
+    HashMap<StringVector,RowNum> data;
+  #endif
 
     Key (const TextTable &tab,
          const StringVector &columns);
@@ -321,7 +325,11 @@ public:
   struct Index
   {
     const Vector<ColNum> colNums;
+  #if 0
     unordered_map<StringVector,Vector<RowNum>,StringVector::Hasher> data;
+  #else
+    HashMap<StringVector,Vector<RowNum>> data;
+  #endif
 
     Index (const TextTable &tab,
            const StringVector &columns);

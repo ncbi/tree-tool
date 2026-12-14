@@ -138,4 +138,5 @@ namespace
 #define STR(s)  #s
 
 
-#define ASSIGN_PTR(x,y)  { ASSERT (! (x)); x = (y); }
+#define ASSIGN_PTR(x,y)  { ASSERT (! x); x = (y); }
+#define ASSIGN_EQ_PTR(x,y)  { if (x) { ASSERT (x == (y)); } else { x = (y); } }
