@@ -193,7 +193,7 @@ template <typename T>
     { return x != x; }
 
 
-// Comparison templates
+// Comparison
 
 template <typename T> 
   inline void swapGreater (T &a, T &b)
@@ -230,12 +230,11 @@ template <typename T>
     }
 
 
-
 typedef int (*CompareInt) (const void*, const void*);
 
 
 
-// Pointer templates
+// Pointers
 
 template <typename T>
   inline T* var_cast (const T* t)
@@ -261,7 +260,7 @@ template <typename T>
 
   
 
-// Container templates
+// Containers
 
 template <typename T>
   inline void sort (T &t)
@@ -513,7 +512,6 @@ extern hash<const void*> ptr_hash;
 inline void hash_aggregate (size_t &aggr,
                             size_t h)
   { aggr ^= h + 0x9e3779b97f4a7c15ULL + (aggr << 6) + (aggr >> 2); }
-
 
 // PAR
 constexpr size_t small_hash_class_max = 1000;  
@@ -972,7 +970,7 @@ inline string key2value (const KeyValue& kv,
 
 
 
-// Bit operations
+// Bit
 
 inline bool contains (uint who,
                       uint what)
@@ -991,7 +989,7 @@ size_t utf8_len (char first);
 
 
 
-// Integer operations
+// Integer 
 
 inline void advance (size_t &index, 
                      size_t size)
@@ -1139,8 +1137,6 @@ public:
 };
 
 
-
-// Simple classes
 
 class Notype { int dummy {0}; };
 
@@ -1612,12 +1608,6 @@ bool getChar (istream &is,
   // Output: c if (bool)Return
               
 void skipLine (istream &is);
-
-#if 0
-void readLine (istream &is,
-               string &s);
-  // Output: s
-#endif
 
 
 
@@ -2137,7 +2127,6 @@ struct Xml
         }
   };
   
-
   
   struct TextFile final : File
   // Tag::name: idenifier with possible '-'
@@ -2168,7 +2157,6 @@ struct Xml
     void tagStart (const string &tag) final;
     void tagEnd (const string &tag) final;
   };
-  
   
   
   struct BinFile final : File
