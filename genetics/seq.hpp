@@ -1140,15 +1140,6 @@ public:
   struct Hash
   { size_t operator() (const Mutation &mut) const
       { 
-      #if 0
-        static hash<string> strHash;
-        return   (size_t) mut. prot
-               ^ strHash (mut. gene) 
-               ^          mut. pos_real
-               ^ strHash (mut. reference) 
-               ^ strHash (mut. allele)
-               ^          mut. frameshift;
-      #else
         HashAggregate a;
         a << mut. prot
           << mut. gene
@@ -1157,7 +1148,6 @@ public:
           << mut. allele
           << mut. frameshift;
         return a ();
-      #endif
       }
   };  
 };

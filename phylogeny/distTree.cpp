@@ -8755,15 +8755,11 @@ struct TriangleType
   struct Hash
   {
     size_t operator() (const TriangleType &tt) const
-      { 
-      //static hash<const Leaf*> leafHash;
-      //static hash<size_t>      sizeHash;
-        HashAggregate a;
+      { HashAggregate a;
         a << tt. parent1
           << tt. parent2
           << tt. dissimType;
         return a ();
-      //return leafHash (tt. parent1) ^ leafHash (tt. parent2) ^ sizeHash (tt. dissimType);
       }
   };
 };

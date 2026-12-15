@@ -325,7 +325,18 @@ string getStack ()
 
 
 
-//bool InputError::on = false;
+void msgThrow (const string &msg,
+               bool force)
+{ 
+  if (force)
+  { 
+    Stderr stderr;
+    const Common_sp::Warning warning (stderr);
+    stderr << msg;
+  }
+  else
+    throw runtime_error (msg);
+}
 
 
 
@@ -2162,22 +2173,23 @@ bool StringVector::same (const StringVector &vec,
 
 
 
-void StringVector::to_xml (Xml::File &f,
-                           const string &tag)
+void to_xml (StringVector &vec,
+             Xml::File &f,
+             const string &tag)
 {
-  if (empty ())
+  if (vec. empty ())
   	return;
 
-  sort ();
+  vec. sort ();
 
   const Xml::Tag xml (f, tag);
-  for (const string& s : *this)
+  for (const string& s : vec)
   {
 	  const Xml::Tag xml_item (f, "item");
     f. print (s);
   }
 
-  clear ();
+  vec. clear ();
 }
 
 

@@ -117,8 +117,6 @@ typedef  unsigned long  ulong;
 constexpr size_t no_index = numeric_limits<size_t>::max ();
 static_assert ((size_t) 0 - 1 == no_index);
 
-constexpr double NaN = numeric_limits<double>::quiet_NaN ();  
-  
 
 
 // Global variables
@@ -135,6 +133,8 @@ extern bool qc_on;
 
 extern ulong seed_global;
   // >= 1
+
+extern const string noString;
 
 
 
@@ -156,48 +156,41 @@ void errorExitStr (const string &msg);
   // For debugger: should not be inline
   // Invokes: throw logic_error
 
-#if 0
-inline void reportException (const string &msg,
-                             const exception &e,
-                             bool force)
-  { const string s (msg + ": " + e. what ());
-    if (force)
-      cerr << s << endl;
-    else
-      throw runtime_error (s);
-  }
-#endif
-  
-#if 0
-template <typename T>
-  void assignPtr (const T* &a,
-                  const T* b)
-    { if (a)
-      { if (a != b)
-          throwf ("a != b");
-      }
-      else
-        a = b;
-    }
-#endif
+void msgThrow (const string &msg,
+               bool force);
+  // if force then Warning
+   
 
+
+// System
 
 void sleepNano (long nanoSec);
-
-
 
 void beep ();
   // Requires: !isRedirected()
   //           SHLVL = 1 ??
     
+void exec (const string &cmd,
+           const string &logFName = noString);
+  // Input: logFName: log file populated by cmd, to include into exception::what() if cmd fails
+
+#ifndef _MSC_VER
+  string which (const string &progName);
+    // Return: isRight(,"/") or empty() if there is no path
+
+  inline string getEnv (const string& name)
+    { if (const char* p = getenv (name. c_str ()))
+        return p;
+      return noString;
+    }
+#endif
+  
+string getNow ();
+  // Return: YYYY-MM-DD HH:mm:SS
 
 
-template <typename T> 
-  inline bool isNan (T x)
-    { return x != x; }
 
-
-// Comparison
+// Comparison operations
 
 template <typename T> 
   inline void swapGreater (T &a, T &b)
@@ -233,38 +226,11 @@ template <typename T>
       return false;
     }
 
-
 typedef int (*CompareInt) (const void*, const void*);
 
 
 
-// Pointers
-
-template <typename T>
-  inline T* var_cast (const T* t)
-    { return const_cast <T*> (t); }
-template <typename T>
-  inline T& var_cast (const T &t)
-    { return const_cast <T&> (t); }
-
-template <typename T, typename S>
-  inline T const_static_cast (const S* s)
-    { return static_cast <T> (const_cast <S*> (s)); }
-template <typename T, typename S>
-  inline T const_static_cast (const S &s)
-    { return static_cast <T> (const_cast <S&> (s)); }
-
-template <typename T>
-  inline T* checkPtr (T* t)
-    { if (t)
-        return t;
-      throwf ("Dereferencing nullptr");
-      return nullptr;
-    }
-
-  
-
-// Containers
+// Container algorithms
 
 template <typename T>
   inline void sort (T &t)
@@ -452,9 +418,13 @@ template <typename To, typename From>
   inline void insertAll (To &to,
                          const From &from)
     { 
-    #pragma GCC diagnostic ignored "-Waggressive-loop-optimizations"
+    #ifndef __APPLE__
+      #pragma GCC diagnostic ignored "-Waggressive-loop-optimizations"
+    #endif
       to. insert (to. begin (), from. begin (), from. end ()); 
-    #pragma GCC diagnostic warning "-Waggressive-loop-optimizations"
+    #ifndef __APPLE__
+      #pragma GCC diagnostic warning "-Waggressive-loop-optimizations"
+    #endif
     }
 
 template <typename To, typename From>
@@ -555,6 +525,32 @@ private:
  
 
 
+// Pointers
+
+template <typename T>
+  inline T* var_cast (const T* t)
+    { return const_cast <T*> (t); }
+template <typename T>
+  inline T& var_cast (const T &t)
+    { return const_cast <T&> (t); }
+
+template <typename T, typename S>
+  inline T const_static_cast (const S* s)
+    { return static_cast <T> (const_cast <S*> (s)); }
+template <typename T, typename S>
+  inline T const_static_cast (const S &s)
+    { return static_cast <T> (const_cast <S&> (s)); }
+
+template <typename T>
+  inline T* checkPtr (T* t)
+    { if (t)
+        return t;
+      throwf ("Dereferencing nullptr");
+      return nullptr;
+    }
+
+  
+
 // bool
 
 inline void toggle (bool &b)
@@ -568,6 +564,23 @@ inline bool boolPow (bool x, bool power)
   	
 inline string yesNo (bool x)
   { return x ? "Y" : "N"; }
+
+
+
+// GameColor
+
+typedef  bool  GameColor;
+inline string gameColor2name (GameColor color)
+  { return color ? "Black" : "White"; }
+inline char gameColor2char (GameColor color)
+  { return color ? '+' : '-'; }
+inline GameColor char2gameColor (char c)
+  { switch (c)
+    { case '-': return false;
+      case '+': return true;
+    }
+    throw runtime_error ("Unknown color character: " + string (1, c));
+  }
 
 
 
@@ -610,20 +623,132 @@ inline string ebool2txt (ebool choice,
 
 
 
-// GameColor
+// Bit
 
-typedef  bool  GameColor;
-inline string gameColor2name (GameColor color)
-  { return color ? "Black" : "White"; }
-inline char gameColor2char (GameColor color)
-  { return color ? '+' : '-'; }
-inline GameColor char2gameColor (char c)
-  { switch (c)
-    { case '-': return false;
-      case '+': return true;
+inline bool contains (uint who,
+                      uint what)
+  { return (who & what) == what; }
+
+inline uchar reverse (uchar b)
+  { return uchar (numeric_limits<uchar>::max () - b); }
+
+size_t byte2first (uchar b);
+  // Return: First 1-bit, 0-based
+
+size_t utf8_len (char first);
+  // Return: 0 - first is ASCII
+  //         1 - first is UTF-8 not first byte
+  //         else - first is UTF-8 first byte and value is the number of UTF-8 bytes
+
+
+
+// Integer 
+
+inline void advance (size_t &index, 
+                     size_t size)
+  // Update: index: < size
+  { index++; if (index == size) index = 0; }
+  
+template <typename T/*:integer*/> 
+  inline bool even (T x)
+    { static_assert (numeric_limits<T>::is_integer);
+      return x % 2 == 0; 
     }
-    throw runtime_error ("Unknown color character: " + string (1, c));
+
+inline bool divisible (size_t n,
+                       size_t divisor)
+  { return ! (n % divisor); }
+  
+inline uint remainder (int n, uint div)
+  { if (const int rem = n % (int) div) 
+      return (uint) (rem > 0 ? rem : (rem + (int) div)); 
+    return 0; 
   }
+  
+inline uint gcd (uint a,
+                 uint b)
+	// Greatest common divisor
+	// Euclid's algorithm
+	{ if (! b)
+			return a;
+		if (a < b)
+			return gcd (b, a);
+		return gcd (b, a % b);
+	}
+
+size_t powInt (size_t a,
+               size_t b);
+  // Return: a^b
+  // Time: O(log(b))
+
+
+
+// int_dist
+
+typedef size_t int_dist;  
+
+constexpr int_dist int_dist_inf {numeric_limits<int_dist>::max ()};  
+  
+inline string int_dist2str (int_dist dist)
+  { if (dist == int_dist_inf)
+      return "INF";
+    return to_string (dist);
+  }
+  
+int_dist add1 (int_dist d);
+
+int_dist subtract1 (int_dist d);
+
+
+
+// Color
+
+struct Color
+{
+  enum Type { none    =  0
+              // UNIX
+            , black   = 30  
+            , red     = 31 	
+            , green   = 32
+            , yellow  = 33
+            , blue    = 34 	
+            , magenta = 35 	
+            , cyan    = 36 	
+            , white   = 37
+            };
+            
+  static string code (Type color = none, 
+                      bool bright = false)
+    { 
+		#ifdef _MSC_VER
+		  return noString
+		#else
+    	return string ("\033[") + (bright ? "1;" : "") + to_string ((int) color) + "m"; 
+		#endif
+    }
+};
+  
+  
+inline string colorize_raw (const string &s,
+                            Color::Type color,
+                            bool bright,
+                            bool screen)
+  { if (! screen)
+      return s;
+    return Color::code (color, bright) + s + Color::code ();
+  }
+
+inline string colorize (const string &s,
+                        bool screen)
+  { return colorize_raw (s, Color::white, true, screen); }  
+    
+inline string colorizeUrl (const string &s,
+                           bool screen)
+  { return colorize_raw (s, Color::blue, true, screen); }  
+  
+inline string colorizeDir (const string &s,
+                           bool screen)
+  { return colorize_raw (s, Color::green, false, screen); }  
 
 
 
@@ -673,6 +798,7 @@ inline bool isSpace (char c)
   { return c > '\0' && c <= ' ' && isspace (c); }
 
 
+
 // char*
 
 constexpr const char* nvl_null = "-";
@@ -684,16 +810,6 @@ inline const char* nvl (const char* s,
 
 // string
 
-extern const string noString;
-
-#ifndef _MSC_VER
-  inline string getEnv (const string& name)
-    { if (const char* p = getenv (name. c_str ()))
-        return p;
-      return noString;
-    }
-#endif
-  
 inline string ifS (bool cond,
                    const string &s)
   { return cond ? s : noString; }
@@ -980,84 +1096,6 @@ size_t strMonth2num (const string& month);
 
 
 
-// KeyValue
-
-typedef  map<string/*key*/,string/*value*/>  KeyValue;
-
-inline string key2value (const KeyValue& kv,
-                         const string& key,
-                         bool force)
-  { const auto& it = kv. find (key);
-    if (it == kv. end ())
-    { if (force)
-        return noString;
-      throw runtime_error ("Key \"" + key + "\" is not found");
-    }
-    return it->second;
-  }
-
-
-
-// Bit
-
-inline bool contains (uint who,
-                      uint what)
-  { return (who & what) == what; }
-
-inline uchar reverse (uchar b)
-  { return uchar (numeric_limits<uchar>::max () - b); }
-
-size_t byte2first (uchar b);
-  // Return: First 1-bit, 0-based
-
-size_t utf8_len (char first);
-  // Return: 0 - first is ASCII
-  //         1 - first is UTF-8 not first byte
-  //         else - first is UTF-8 first byte and value is the number of UTF-8 bytes
-
-
-
-// Integer 
-
-inline void advance (size_t &index, 
-                     size_t size)
-  // Update: index: < size
-  { index++; if (index == size) index = 0; }
-  
-template <typename T/*:integer*/> 
-  inline bool even (T x)
-    { static_assert (numeric_limits<T>::is_integer);
-      return x % 2 == 0; 
-    }
-
-inline bool divisible (size_t n,
-                       size_t divisor)
-  { return ! (n % divisor); }
-  
-inline uint remainder (int n, uint div)
-  { if (const int rem = n % (int) div) 
-      return (uint) (rem > 0 ? rem : (rem + (int) div)); 
-    return 0; 
-  }
-  
-inline uint gcd (uint a,
-                 uint b)
-	// Greatest common divisor
-	// Euclid's algorithm
-	{ if (! b)
-			return a;
-		if (a < b)
-			return gcd (b, a);
-		return gcd (b, a % b);
-	}
-
-size_t powInt (size_t a,
-               size_t b);
-  // Return: a^b
-  // Time: O(log(b))
-
-
-
 // Hexadecimal
 
 inline bool isHex (char c)
@@ -1083,24 +1121,16 @@ string unHtml (const string &s);
 
 
 
-// int_dist
+// double
 
-typedef size_t int_dist;  
-constexpr int_dist int_dist_inf {numeric_limits<int_dist>::max ()};  
-inline string int_dist2str (int_dist dist)
-  { if (dist == int_dist_inf)
-      return "INF";
-    return to_string (dist);
-  }
-int_dist add1 (int_dist d);
-int_dist subtract1 (int_dist d);
+constexpr double NaN = numeric_limits<double>::quiet_NaN ();  
+  
+template <typename T> 
+  inline bool isNan (T x)
+    { return x != x; }
 
-
-
-// Time
-
-string getNow ();
-  // Return: YYYY-MM-DD HH:mm:SS
+inline streamsize double2decimals (double r)
+  { return r ? (streamsize) max<long> (0, (long) (ceil (- log10 (fabs (r)) + 1))) : 0; }
 
 
 
@@ -1138,33 +1168,8 @@ private:
 
 
 
-struct DisjointCluster
-// Cormen, Leiserson, Rivest, Introduction to Algorithms, p. 449
-{
-protected:
-  DisjointCluster* parentDC {nullptr};
-    // !nullptr
-    // Tree
-    // = this <=> root
-  size_t rankDC {0};
-    // Upper bound on the height of *this
-    // (Height = max. # arcs between *this and a leaf)
-public:
 
-protected:
-	DisjointCluster ()
-	  { init (); }
-public:
-	
-	void init ()
-    { rankDC = 0;
-			parentDC = this;
-		}
-	void merge (DisjointCluster &other);
-  DisjointCluster* getDisjointCluster ();
-};
-
-
+// Classes
 
 class Notype { int dummy {0}; };
 
@@ -1267,137 +1272,59 @@ template <typename T>
 
 
 
-template <typename T, typename U>
-  inline ostream& operator<< (ostream &os,
-                              const pair<T,U> &p) 
-    { os << p. first << '\t' << p. second;
-      return os;
+
+// KeyValue
+
+typedef  map<string/*key*/,string/*value*/>  KeyValue;
+
+inline string key2value (const KeyValue& kv,
+                         const string& key,
+                         bool force)
+  { const auto& it = kv. find (key);
+    if (it == kv. end ())
+    { if (force)
+        return noString;
+      throw runtime_error ("Key \"" + key + "\" is not found");
     }
+    return it->second;
+  }
 
 
 
-template <typename T>
-  struct List : list<T>
-  {
-  private:
-  	typedef  list<T>  P;
-  public:
+struct DisjointCluster
+// Cormen, Leiserson, Rivest, Introduction to Algorithms, p. 449
+{
+protected:
+  DisjointCluster* parentDC {nullptr};
+    // !nullptr
+    // Tree
+    // = this <=> root
+  size_t rankDC {0};
+    // Upper bound on the height of *this
+    // (Height = max. # arcs between *this and a leaf)
+public:
 
-
-  	List () = default;
-    template <typename U/*:<T>*/>
-      List (const list<U> &other)
-        { *this << other; }
-    template <typename U/*:<T>*/>
-      explicit List (const vector<U> &other)
-        { *this << other; }
-    bool empty () const
-      {
-      #pragma GCC diagnostic ignored "-Wnull-dereference"
-        return P::empty ();
-      #pragma GCC diagnostic warning "-Wnull-dereference"
-      }
-    size_t size () const
-      {
-      #pragma GCC diagnostic ignored "-Wnull-dereference"
-        return P::size ();
-      #pragma GCC diagnostic warning "-Wnull-dereference"
-      }
-
-  	  
-  	T at (size_t index) const
-  	  { size_t i = 0;
-  	  	for (const T& t : *this)
-  	  	  if (i == index)
-  	  	  	return t;
-  	  	  else
-  	  	  	i++;
-  	  	throw runtime_error ("List index is out of range");
-  	  	return T ();  // dummy
-  	  }
-  	size_t find (const T &t) const
-  	  { size_t i = 0;
-  	  	for (const T& item : *this)
-  	  	  if (item == t)
-  	  	  	return i;
-  	  	  else
-  	  	  	i++;
-  	  	return no_index;
-  	  }
-  	size_t find (const T* t) const
-  	  { size_t i = 0;
-  	  	for (const T& item : *this)
-  	  	  if (& item == t)
-  	  	  	return i;
-  	  	  else
-  	  	  	i++;
-  	  	return no_index;
-  	  }
-    bool isPrefix (const List<T> &prefix) const
-      { typename List<T>::const_iterator wholeIt  =      P::begin ();
-      	typename List<T>::const_iterator prefixIt = prefix. begin ();
-      	for (;;)
-      	{ if (prefixIt == prefix. end ())
-  	    		return true;
-  	    	if (wholeIt == P::end ())
-  	    		return false;
-  	      if (*prefixIt != *wholeIt)
-  	      	return false;
-  	      wholeIt ++;
-  	      prefixIt++;
-  	    }
-      }
-    List<T>& operator<< (const T &t) 
-      { P::push_back (t); 
-      	return *this;
-      }    
-    List<T>& operator<< (T &&t) 
-      { P::push_back (std::move (t)); 
-      	return *this;
-      }    
-    template <typename U/*:<T>*/>
-      List<T>& operator<< (const list<U> &other)
-        { P::insert (P::end (), other. begin (), other. end ());
-        	return *this;
-        }
-    template <typename U/*:<T>*/>
-      List<T>& operator<< (const vector<U> &other)
-        { P::insert (P::end (), other. begin (), other. end ());
-        	return *this;
-        }
-    T popFront ()
-      { if (P::empty ())
-          throw runtime_error ("popFront() empty list");
-        const T t = P::front ();
-        P::pop_front ();
-        return t;
-      }
-    T popBack ()
-      { if (P::empty ())
-          throw runtime_error ("popBack() empty list");
-        const T t = P::back ();
-        P::pop_back ();
-        return t;
-      }
-  };
+protected:
+	DisjointCluster ()
+	  { init (); }
+public:
+	
+	void init ()
+    { rankDC = 0;
+			parentDC = this;
+		}
+	void merge (DisjointCluster &other);
+  DisjointCluster* getDisjointCluster ();
+};
 
 
 
-List<string> str2list (const string &s,
-                       char c = ' ');
-  // Invokes: findSplit(s,c)
-
-string list2str (const List<string> &strList,
-                 const string &sep = " ");
-
-
-
-/* Usage:
-  for (Iter<T> iter (t); iter. next (); )
-    ...
-*/
 template <typename T>
   struct Iter final : Nocopy
+  /* Usage:
+    for (Iter<T> iter (t); iter. next (); )
+      ...
+  */
   {
   private:
     T& t;
@@ -1436,495 +1363,6 @@ template <typename T>
       { itNext = t. insert (itNext, val) + 1; }
       // Opposite to erase()
   };
-
-
-
-// File
-
-constexpr char fileSlash = 
-  #ifdef _MSC_VER
-    '\\'
-  #else  // UNIX
-    '/'
-  #endif
-  ;
-
-inline string getFileName (const string &path)  
-  { const size_t pos = path. rfind ('/');
-  	if (pos == string::npos)
-  		return path;
-  	return path. substr (pos + 1);
-  }
-
-inline string getDirName (const string &path)  
-  { const size_t pos = path. rfind ('/');
-  	if (pos == string::npos)
-  		return noString;
-  	return path. substr (0, pos + 1);
-  }
-
-inline bool isDirName (const string &path)
-  { return isRight (path, "/"); }
-
-
-inline void addDirSlash (string &dirName)
-  { if (! dirName. empty () && ! isDirName (dirName))
-    	dirName += "/";
-  }
-
-inline string shellQuote (string s)
-  { replaceStr (s, "\'", "\'\"\'\"\'");
-  	return "\'" + s + "\'";
-  }
-
-inline string getFileExtension (const string &path)  
-  { const size_t pos = path. rfind ('.');
-  	if (pos == string::npos)
-  		return noString;
-  	return path. substr (pos + 1);
-  }
-
-inline string trimExtension (const string &path)
-  {
-    const size_t pos = path. rfind ('.');
-    if (pos == string::npos)
-      return path;
-    return path. substr (0, pos);
-  }
-
-bool fileExists (const string &fName);
-
-inline void checkFile (const string &fName)
-  { if (! fileExists (fName))
-      throw runtime_error ("File " + strQuote (fName) + " does not exist");
-  }
-
-streamsize getFileSize (const string &fName);
-
-void copyText (const string &inFName,
-               size_t skipLines,
-               ostream &os);
-
-
-#ifndef _MSC_VER
-  inline void moveFile (const string &from,
-                        const string &to)
-    { if (const int code = ::rename (from. c_str (), to. c_str ()))
-        throw runtime_error ("Cannot move file + " + shellQuote (from) + " to " + shellQuote (to) + " (" + to_string (code) + ")");
-    }
-
-  inline void removeFile (const string &fName)
-    { if (const int code = ::remove (fName. c_str ()))
-        throw runtime_error ("Cannot remove file + " + shellQuote (fName) + " (" + to_string (code) + ")");
-    }
-
-      
-  inline string path2canonical (const string &path)
-    { if (char* p = realpath (path. c_str (), nullptr))
-      { const string s (p);
-        free (p);
-        return s;
-      }
-      throw runtime_error ("path2canonical " + shellQuote (path));
-    }
-  
-  
-  enum class Filetype {none, dir, terminal, disk, file, pipe, link, socket};
-
-  string filetype2name (Filetype t);
-
-  Filetype getFiletype (const string &path,
-                        bool expandLink);
-#endif
-
-
-
-// Directory
-
-#ifndef _MSC_VER
-  inline bool directoryExists (const string &dirName)
-    { return getFiletype (dirName, true) == Filetype::dir; }
-  
-  void createDirectory (const string &dirName);
-
-  inline void removeDirectory (const string &dirName)
-    { std::filesystem::remove_all (dirName); }
-    // With its contents
-                        
-  string makeTempDir ();
-    // And test
-
-  void concatTextDir (const string &inDirName,
-                      const string &outFName);
-#endif
-
-
-
-struct Dir
-{
-  List<string> items;
-    // Simplified: contains no redundant "", ".", ".."
-    // items.front().empty (): root
-
-
-  explicit Dir (const string &dirName);
-  Dir () = default;
-
-    
-  string get () const
-    { return items. empty () 
-               ? string (1, '.') 
-               : nvl (list2str (items, string (1, fileSlash)), string (1, fileSlash)); 
-    }
-  string getParent () const
-    { if (items. empty ())
-        return "..";
-      if (items. size () == 1 && items. front (). empty ())
-        throw runtime_error ("Cannot get the parent directory of the root");
-      const Dir parent (get () + "/..");
-      return parent. get ();
-    }
-#ifndef _MSC_VER
-  size_t create ();
-    // Return: number of directories created
-    //         0 <=> complete directory exists
-#endif
-};
-
-
-
-void setSymlink (string fromFName,
-                 const string &toFName,
-                 bool fromPathIsAbsolute);
-
-
-
-
-/////////////////////////////////////// streams //////////////////////////////////////////
-
-// Binary streams
-// File content is platform-dependent
-
-template <typename T>
-  inline void writeBin (ostream &f,
-                        const T &t)
-    { f. write (reinterpret_cast <const char*> (& t), sizeof (t)); }
-
-template <typename T>
-  inline void readBin (istream &f,
-                       T &t)
-    { f. read (reinterpret_cast <char*> (& t), sizeof (t)); }
-
-  
-
-inline bool int2char (int i,
-                      char &c)
-  { c = EOF;
-    if (i == EOF)
-      return false;
-    if (! (i >= 0 && i <= 255))
-      throw runtime_error ("Invalid character: " + to_string (i));
-    c = static_cast<char> (i);    
-    return true;
-  }
-
-
-// istream
-
-bool getChar (istream &is,
-              char &c);
-  // Output: c if (bool)Return
-              
-void skipLine (istream &is);
-
-
-
-struct Istringstream final : istringstream
-{
-  Istringstream () = default;
-  void reset (const string &s)
-    { clear ();
-      str (s);
-    }
-};
-
-
-
-// ostream
-
-bool isRedirected (const ostream &os);
-
-
-
-struct Offset 
-// Linked to the ostream os
-// Not thread-safe
-{
-private:
-	static size_t size;
-public:
-	static constexpr size_t delta {2};
-
-
-	Offset ()
-  	{ size += delta; }
- ~Offset () 
-  	{ size -= delta; }
-
-
-  static void newLn (ostream &os) 
-    { os << endl << string (size, ' '); }
-};
-
-
-
-struct Color
-{
-  enum Type { none    =  0
-              // UNIX
-            , black   = 30  
-            , red     = 31 	
-            , green   = 32
-            , yellow  = 33
-            , blue    = 34 	
-            , magenta = 35 	
-            , cyan    = 36 	
-            , white   = 37
-            };
-            
-  static string code (Type color = none, 
-                      bool bright = false)
-    { 
-		#ifdef _MSC_VER
-		  return noString
-		#else
-    	return string ("\033[") + (bright ? "1;" : "") + to_string ((int) color) + "m"; 
-		#endif
-    }
-};
-  
-  
-inline string colorize_raw (const string &s,
-                            Color::Type color,
-                            bool bright,
-                            bool screen)
-  { if (! screen)
-      return s;
-    return Color::code (color, bright) + s + Color::code ();
-  }
-
-inline string colorize (const string &s,
-                        bool screen)
-  { return colorize_raw (s, Color::white, true, screen); }  
-    
-inline string colorizeUrl (const string &s,
-                           bool screen)
-  { return colorize_raw (s, Color::blue, true, screen); }  
-  
-inline string colorizeDir (const string &s,
-                           bool screen)
-  { return colorize_raw (s, Color::green, false, screen); }  
-
-
-class OColor
-// Output color
-{
-	ostream &o;
-	const bool active;
-public:
-  OColor (ostream &o_arg,
-          Color::Type color, 
-          bool bright,
-          bool active_arg)
-	  : o (o_arg)
-	  , active (active_arg && ! isRedirected (o_arg))
-    { if (active) 
-        o << Color::code (color, bright);
-    }
- ~OColor ()    
-    { if (active) 
-        o << Color::code ();
-    }
-};
-
-
-
-class ONumber
-// Output number format
-{
-	ostream &o;
-  const streamsize prec_old;
-	const ios_base::fmtflags flags_old;
-public:
-	ONumber (ostream &o_arg,
-	         streamsize precision,
-	         bool scientific_arg)
-	  : o (o_arg)
-	  , prec_old (o. precision ())
-	  , flags_old (o. flags ())
-	  { if (scientific_arg)
-	  	  o << scientific;
-	  	else
-	  		o << fixed;
-      o. precision (precision);
-	  }
- ~ONumber () 
-    { o. flags (flags_old); 
-      o. precision (prec_old); 
-    }
-};
-
-
-
-struct COutErr : Singleton<COutErr>
-{
-  const bool both;
-  
-  COutErr ()
-    : both (
-           #ifdef _MSC_VER
-             true
-           #else
-             sameFiles (fileno (stdout), fileno (stderr))
-           #endif
-           )
-    {}
-#ifndef _MSC_VER
-private:
-  static bool sameFiles (int fd1, 
-                         int fd2);
-public:
-#endif
-  template <typename T>
-    const COutErr& operator<< (const T &val) const
-      { cout << val;
-        if (! both)
-          cerr << val;
-        return *this;
-      }
-  const COutErr& operator<< (ostream& (*pfun) (ostream&)) const
-    { pfun (cout);
-      if (! both)
-        pfun (cerr);
-      return *this;
-    }
-};
-
-
-
-extern const COutErr couterr;
-
-
-
-inline void section (const string &title,
-                     bool useAlsoCout)
-  { const Color::Type color = Color::cyan;
-    const bool bright = false;
-    if (useAlsoCout)
-    {
-      { const OColor oc1 (cout, color, bright, true);
-        const OColor oc2 (cerr, color, bright, true);
-        couterr << title /*<< " ..."*/;
-      }
-      couterr << endl;
-    }
-    else
-    {
-      { const OColor oc (cerr, color, bright, true);
-        cerr << title /*<< " ..."*/;
-      }
-      cerr << endl;
-    }
-  }
-
-
-
-template <typename T>
-  inline void report (ostream &os,
-			                const string &name,
-			                const T &value)
-    {	os << name << '\t' << value << endl; }
-  
-
-
-struct IFStream : ifstream
-// Text file
-{
-  string pathName;
-  
-  
-  IFStream () = default;
-	explicit IFStream (const string &pathName_arg);
-};
-
-
-
-struct OFStream : ofstream
-// Text file
-{
-	OFStream () = default;
-	OFStream (const string &dirName,
-	          const string &fileName,
-	          const string &extension)
-	  { open (dirName, fileName, extension); }
-	explicit OFStream (const string &pathName)
-	  { open (noString, pathName, noString); }
-	  
-	  
-	static void create (const string &pathName)
-	  { try { OFStream f (pathName); }
-		    catch (...) { throw runtime_error ("Cannot create output file " + strQuote (pathName)); }
-	  }
-	static void prepare (const string &pathName)
-	  { if (! pathName. empty ())
-	    { create (pathName);
-        removeFile (pathName);
-      }
-	  }
-	void open (const string &dirName,
-	           const string &fileName,
-	           const string &extension);
-	  // Input: !fileName.empty()
-};
-
-
-
-struct Cout : Singleton<Cout>
-{
-  unique_ptr<OFStream> f;
-  
-  
-  explicit Cout (const string &fName)
-    { if (! fName. empty ())
-        f. reset (new OFStream (fName));
-    }
-    
-  
-  ostream& operator* ()
-    { if (f)
-        return *f;
-      return cout;
-    }
-};
-
-
-
-inline streamsize double2decimals (double r)
-  { return r ? (streamsize) max<long> (0, (long) (ceil (- log10 (fabs (r)) + 1))) : 0; }
-
-
-
-
-//////////////////////////////////////////////////////////////////////////////////////
-
-void exec (const string &cmd,
-           const string &logFName = noString);
-  // Input: logFName: log file populated by cmd, to include into exception::what() if cmd fails
-
-#ifndef _MSC_VER
-  string which (const string &progName);
-    // Return: isRight(,"/") or empty() if there is no path
-#endif
 
 
 
@@ -2053,328 +1491,286 @@ template <typename Func, typename Res, typename... Args>
 
 
 
+// Verbosity
 
-///////////////////////////////////////////////////////////////////////////////
+bool verbose (int inc = 0);
 
-template <typename T>
-  struct Enumerate
-  {
-    vector<T> num2elem;
-  private:
-    unordered_map<T,size_t> elem2num;
-  public:
-    
+int getVerbosity ();
 
-    explicit Enumerate (size_t n)
-      { num2elem. reserve (n);
-        elem2num. rehash (n);
-      }
-
-      
-    size_t size () const
-      { return num2elem. size (); }
-    size_t find (const T &t) const
-      { if (const size_t* num = Common_sp::findPtr (elem2num, t))
-          return *num;
-        return no_index;
-      }
-    size_t add (const T &t)
-      { size_t num = find (t);
-        if (num == no_index)
-        { num2elem. push_back (t);
-          num = num2elem. size () - 1;
-          elem2num [t] = num;
-        }
-        return num;
-      }
-  };
+inline bool getQuiet ()
+  { return ! verbose (1); }
 
 
-
-typedef  Enumerate<string>  Names;
-
-
-
-
-//////////////////////////////////////////////////////////////////////////////////////
-
-struct Xml
+class Verbose
 {
-  struct File;
-
-
-  struct Tag
-  {
-  private:
-    File &f;
-  public:
-    const string name;
-    const bool active;
-
-    Tag (File &f_arg,
-         const string &name_arg,
-         bool active_arg = true);
-   ~Tag ();
-  };
-  
-  
-  struct File 
-  {
-    friend Tag;
-  protected:
-  	bool isText {false};
-  public:
-    unique_ptr<const Tag> rootTag;
-
-  protected:
-  	File () = default;
-  public:
-    virtual ~File () 
-      {}
-
-  private:
-    virtual void printRaw (const string &s) = 0;
-    virtual void printRawText (const string &s) = 0;
-    virtual void tagStart (const string &tag) = 0;
-    virtual void tagEnd   (const string &tag) = 0;
-  public:
-  	void print (const string &s)
-  	  { printRawText (s);
-  	  	isText = true;
-  	  }
-		void text (const string &s) 
-		  { const Tag xml (*this, "text");
-		    print (s);
-		 	}
-    template <typename T>
-      File& operator<< (const T &t)
-        { ostringstream oss;
-        	oss << t;
-        	print (oss. str ());
-          return *this;
-        }
-  };
-  
-  
-  struct TextFile final : File
-  // Tag::name: idenifier with possible '-'
-  {
-  private:
-    struct XmlStream : OFStream
-    { 
-      explicit XmlStream (const string &pathName)
-        : OFStream (pathName)
-        { *this << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" << endl; }  
-    };
-    XmlStream os;
-  public:
-
-    TextFile (const string &pathName,
-		          const string &rootTagName)
-      : os (pathName)
-      { if (! rootTagName. empty ())
-          rootTag. reset (new Tag (*this, rootTagName)); 
-      }
-   ~TextFile ()
-      { rootTag. reset (); }
-
-  private:
-    void printRaw (const string &s) final
-      { os << s; }
-    void printRawText (const string &s) final;
-    void tagStart (const string &tag) final;
-    void tagEnd (const string &tag) final;
-  };
-  
-  
-  struct BinFile final : File
-  // Binary XML
-  //   <Data> ::= <nameIndex> <Data>* 0 0 <text> 0
-  //     <nameIndex> ::= <byte> <byte>
-  //   Number of different Tag::name's <= 2^16
-  //   Tag::name: no '\0', '\n'
-  {
-  private:
-  	ofstream os;
-    Names names;
-  public:
-
-    BinFile (const string &pathName,
-             const string &rootTagName)
-      : os (pathName, ios_base::binary | ios_base::out)
-      , names (10000)  // PAR
-      { rootTag. reset (new Tag (*this, rootTagName)); }
-   ~BinFile ();
-
-  private:
-    void printRaw (const string &s) final;
-    void printRawText (const string &s) final
-      { printRaw (s); }
-    void tagStart (const string &tag) final;
-    void tagEnd (const string &tag) final;
-  };
-};
-
-
-
-extern unique_ptr<Xml::File> cxml;
-  
-
-
-
-//////////////////////////////////////// Root ///////////////////////////////////////////
-
-struct Json;
-struct JsonNull;
-struct JsonInt;
-struct JsonDouble;
-struct JsonString;
-struct JsonBoolean;
-struct JsonContainer;
-struct JsonArray;
-struct JsonMap;  
-
-
-
-struct Root
-{
-protected:
-  Root () = default;
+	const int verbose_old;
 public:
-  virtual ~Root () 
-    {}
-    // A desrtructor should be virtual to be automatically invoked by a descendant class destructor
-  virtual Root* copy () const
-    { throwf ("Root::copy() is not implemented"); }
-    // Return: !nullptr; type is descendant of this->type    
-  virtual void qc () const
-    {}
-    // Input: qc_on
-  virtual void saveText (ostream& /*os*/) const 
-    { throwf ("Root::saveText() is not implemented"); }
-  void saveFile (const string &fName) const;
-    // if fName.empty() then do nothing
-    // Invokes: saveText()
-  string str () const
-    { ostringstream oss;
-      saveText (oss);
-      return oss. str ();
-    }
-  virtual void saveXml (Xml::File& /*f*/) const 
-    { throwf ("Root::saveXml() is not implemented"); }
-  virtual Json* toJson (JsonContainer* /*parent_arg*/,
-                        const string& /*name_arg*/) const
-    { throwf ("Root::toJson() is not implemented"); }
-	virtual bool empty () const
-	  { throwf ("Root::empty() is not implemented"); }
-  virtual void clear ()
-    { throwf ("Root::clear() is not implemented"); }
-    // Postcondition: empty()
-};
+
+	
+	explicit Verbose (int verbose_arg);
+	Verbose ();
+	  // Increase verbosity
+ ~Verbose ();
 
  
-
-inline ostream& operator<< (ostream &os,
-                            const Root &r) 
-  { r. saveText (os);
-    return os;
-  }  
+  static bool enabled ()
+    { return isMainThread () /*Threads::empty ()*/; }
+};
 
 
 
-template <typename T /*Root*/> 
-  struct AutoPtr final : unique_ptr<T>  
+struct Unverbose 
+{
+	Unverbose ();
+ ~Unverbose ();
+};
+  
+
+
+// Chronometer
+
+struct Chronometer_CPU : Nocopy
+// For profiling
+// CPU (not astronomical) time
+// Requires: no thread is used
+{
+  static constexpr clock_t noclock {(clock_t) -1};
+  static bool enabled;
+  const string name;
+  clock_t time {0};
+protected:
+  clock_t startTime {noclock};
+public:
+  static constexpr Color::Type color {Color::magenta};  // PAR
+
+
+  explicit Chronometer_CPU (const string &name_arg)
+    : name (name_arg)
+    {}
+
+
+  bool on () const
+    { return enabled && threads_max == 1; }
+  bool started () const
+    { return startTime != noclock; }
+  void start ();
+    // Requires: !started()
+  void stop ();
+    // Requires: started()
+  void cancel ()
+    { startTime = noclock; }
+  void print (ostream &os) const;
+};
+
+
+
+struct Chronometer_CPU_OnePass : Chronometer_CPU
+{
+  explicit Chronometer_CPU_OnePass (const string &name_arg)
+    : Chronometer_CPU (name_arg)
+    { start (); }
+ ~Chronometer_CPU_OnePass ()
+    { stop (); 
+      print (cout); 
+    }
+};
+
+
+
+struct Chronometer_Wallclock_OnePass : Nocopy
+// Astronomical time
+{
+private:
+	const string name;
+  ostream &os;
+  const bool addNewLine;
+  const bool active;
+	const time_t start;
+public:
+  static constexpr Color::Type color {Color::magenta};  // PAR
+  
+	
+  explicit Chronometer_Wallclock_OnePass (const string &name_arg,
+                                          ostream &os_arg = cout,
+                                          bool addNewLine_arg = true,
+                                          bool active_arg = true);
+ ~Chronometer_Wallclock_OnePass ();
+    // Print to os
+};
+
+
+
+struct Chronometer_Wallclock_OnePass_cerr : Chronometer_Wallclock_OnePass
+{
+  explicit Chronometer_Wallclock_OnePass_cerr (const string &name_arg)
+    : Chronometer_Wallclock_OnePass (name_arg, cerr, false, qc_on && ! getQuiet ())
+    {}
+};
+
+
+
+struct Progress : Nocopy
+{
+private:
+	static size_t beingUsed;
+public:
+
+	const uint n_max {0};
+	  // 0 <=> unknown
+	const bool active;
+	const uint displayPeriod {0};
+	uint n {0};
+	string step;
+	  // To report in case of throw
+	
+
+	explicit Progress (uint n_max_arg = 0,
+	                   uint displayPeriod_arg = 1);
+	explicit Progress (size_t n_max_arg,
+	                   size_t displayPeriod_arg = 1)
+	  : Progress ((uint) n_max_arg, (uint) displayPeriod_arg)
+	  {}
+ ~Progress ();
+    
+
+  bool operator() (const string& step_arg = noString);
+private:
+	void report () const;
+	  // Output: cerr
+	  // Time: ~0.01 sec.
+public:
+  void reset ()
+    { n = 0; 
+      step. clear ();
+    }
+	static void disable ()
+	  { beingUsed++; }
+	static bool isUsed ()
+	  { return beingUsed; }
+	static bool enabled ()
+	  { return ! beingUsed && ! Threads::isQuiet () && verbose (1); }
+};
+
+
+
+
+// Extended standard containers
+
+template <typename T>
+  struct List : list<T>
   {
   private:
-  	typedef  unique_ptr<T>  P;
+  	typedef  list<T>  P;
   public:
-    
-  
-  	explicit AutoPtr (T* t = nullptr) 
-  	  : P (t)
-  	  {}
-  	AutoPtr (const AutoPtr<T> &t) 
-  	  : P (t. copy ())
-  	  {}
-  	AutoPtr (AutoPtr<T> &&t) 
-  	  : P (t. release ())
-  	  {}
-  	AutoPtr<T>& operator= (T* t)
-  	  { P::reset (t);
-  	  	return *this;
+
+
+  	List () = default;
+    template <typename U/*:<T>*/>
+      List (const list<U> &other)
+        { *this << other; }
+    template <typename U/*:<T>*/>
+      explicit List (const vector<U> &other)
+        { *this << other; }
+    bool empty () const
+      {
+      #pragma GCC diagnostic ignored "-Wnull-dereference"
+        return P::empty ();
+      #pragma GCC diagnostic warning "-Wnull-dereference"
+      }
+    size_t size () const
+      {
+      #pragma GCC diagnostic ignored "-Wnull-dereference"
+        return P::size ();
+      #pragma GCC diagnostic warning "-Wnull-dereference"
+      }
+
+  	  
+  	T at (size_t index) const
+  	  { size_t i = 0;
+  	  	for (const T& t : *this)
+  	  	  if (i == index)
+  	  	  	return t;
+  	  	  else
+  	  	  	i++;
+  	  	throw runtime_error ("List index is out of range");
+  	  	return T ();  // dummy
   	  }
-  	AutoPtr<T>& operator= (const AutoPtr<T> &t)
-  	  { P::reset (t. copy ());
-  	  	return *this;
+  	size_t find (const T &t) const
+  	  { size_t i = 0;
+  	  	for (const T& item : *this)
+  	  	  if (item == t)
+  	  	  	return i;
+  	  	  else
+  	  	  	i++;
+  	  	return no_index;
   	  }
-  	AutoPtr<T>& operator= (AutoPtr<T> &&t)
-  	  { P::reset (t. release ());
-  	  	return *this;
+  	size_t find (const T* t) const
+  	  { size_t i = 0;
+  	  	for (const T& item : *this)
+  	  	  if (& item == t)
+  	  	  	return i;
+  	  	  else
+  	  	  	i++;
+  	  	return no_index;
   	  }
-  	T* copy () const
-  	  { return P::get () ? static_cast<T*> (P::get () -> copy ()) : nullptr; }
+    bool isPrefix (const List<T> &prefix) const
+      { typename List<T>::const_iterator wholeIt  =      P::begin ();
+      	typename List<T>::const_iterator prefixIt = prefix. begin ();
+      	for (;;)
+      	{ if (prefixIt == prefix. end ())
+  	    		return true;
+  	    	if (wholeIt == P::end ())
+  	    		return false;
+  	      if (*prefixIt != *wholeIt)
+  	      	return false;
+  	      wholeIt ++;
+  	      prefixIt++;
+  	    }
+      }
+    List<T>& operator<< (const T &t) 
+      { P::push_back (t); 
+      	return *this;
+      }    
+    List<T>& operator<< (T &&t) 
+      { P::push_back (std::move (t)); 
+      	return *this;
+      }    
+    template <typename U/*:<T>*/>
+      List<T>& operator<< (const list<U> &other)
+        { P::insert (P::end (), other. begin (), other. end ());
+        	return *this;
+        }
+    template <typename U/*:<T>*/>
+      List<T>& operator<< (const vector<U> &other)
+        { P::insert (P::end (), other. begin (), other. end ());
+        	return *this;
+        }
+    T popFront ()
+      { if (P::empty ())
+          throw runtime_error ("popFront() empty list");
+        const T t = P::front ();
+        P::pop_front ();
+        return t;
+      }
+    T popBack ()
+      { if (P::empty ())
+          throw runtime_error ("popBack() empty list");
+        const T t = P::back ();
+        P::pop_back ();
+        return t;
+      }
   };
 
 
 
-struct VirtNamed : Root
-{
-	virtual string getName () const = 0;
-  void saveText (ostream& os) const override
-    { os << getName (); }
-};
+List<string> str2list (const string &s,
+                       char c = ' ');
+  // Invokes: findSplit(s,c)
+
+string list2str (const List<string> &strList,
+                 const string &sep = " ");
 
 
-template <typename ParentValue/*:VirtNamed*/, typename Value/*:ParentValue*/>
-  inline bool containsNamed (const map <string, const ParentValue*> &m,
-                             const Value* t)
-    { if (! t)
-        return false;
-      const auto& it = m. find (t->getName ());
-      if (it == m. end ())
-        return false;
-      return it->second == t;
-    }
-
-
-
-struct Named : VirtNamed
-{
-  string name;
-    // !empty(), no spaces at the ends, printable ASCII characeters
-
-
-  Named () = default;
-  explicit Named (const string &name_arg)
-    : name (name_arg) 
-    {}
-  explicit Named (string &&name_arg)
-    : name (std::move (name_arg))
-    {}
-  Named* copy () const override
-    { return new Named (*this); } 
-	string getName () const override
-	  { return name; }
-
-
-  void qc () const override;
-	bool empty () const override
-	  { return name. empty (); }
-  void clear () override
-    { name. clear (); }
-	static bool lessPtr (const Named* x,
-	                     const Named* y)
-	  { return x->name < y->name; }
-};
-
-
-inline string named2name (const Named* n)
-  { return n ? n->name : "<anonymous>"; }
-
-
-
-
-///////////////////////////// Container extensions ////////////////////////////////////////////
 
 template <typename T>
   struct Vector : vector<T>
@@ -3186,33 +2582,6 @@ template <typename T /* : Root */>
         { P::operator<< (other); 
           return *this;
         }
-
-
-  #if 0
-    class Stack
-    {
-      VectorOwn<T> &vec;
-      const size_t size;
-      
-    public:
-      explicit Stack (VectorOwn<T> &vec_arg)
-        : vec (vec_arg)
-        , size (vec_arg. size ())
-        {}
-     ~Stack ()
-        { while (vec. size () > size)
-          { const T* t = vec. pop ();
-            delete t;
-          }
-        }
-        
-      void release (VectorPtr<T> &out)
-        { out. reserve (vec. size () - size);
-          while (vec. size () > size)
-            out << vec. pop ();
-        }
-    };
-  #endif
   };
 
 
@@ -3492,38 +2861,8 @@ public:
   string toString (const string& sep = noString) const;
   bool same (const StringVector &vec,
              const Vector<size_t> &indexes) const;
-  void to_xml (Xml::File &f,
-               const string &tag);
-    // XML: <tag> <item>at(0)</item> <item>at(1)</item> ... </tag>
-    // Invokes: sort(), clear()
-
-
-#if 0
-  struct Hasher 
-  {
-    size_t operator () (const StringVector& vec) const 
-    { size_t ret = 0;
-      for (const string& s : vec) 
-        ret ^= hash<string>() (s);
-      return ret;
-    }
-  };
-#endif
 };
 
-
-
-#if 0
-template <typename Key /*VirtNamed*/>
-  StringVector set2vec (const set<const Key*> &s)
-    { StringVector vec;  vec. reserve (s. size ());
-      for (const Key* key : s)
-      { assert (key);
-        vec << key->getName ();
-      }
-      return vec;
-    }
-#endif
 
 
 inline void aggregate (string& aggregation,
@@ -3539,6 +2878,39 @@ inline void aggregate (string& aggregation,
       aggregation = vec. toString (string (1, aggr_sep));
     }
   }
+
+
+
+struct Csv 
+// Line of Excel .csv-file
+{
+private:
+  const string &s;
+  size_t pos {0};
+public:
+
+  
+  explicit Csv (const string &s_arg)
+    : s (s_arg)
+    {}
+  
+  
+  bool goodPos () const
+    { return pos < s. size (); }
+  string getWord ();
+    // Return: Next word
+    // Requires: goodPos()
+private:
+  void findChar (char c)
+    { while (goodPos () && s [pos] != c)
+        pos++;
+    }
+};
+
+  
+  
+StringVector csvLine2vec (const string &line);
+  // Invokes: Csv
 
 
 
@@ -3601,39 +2973,6 @@ template <typename Key, typename Value>
           P::rehash (P::bucket_count () * 2);
       }
   };
-
-
-
-struct Csv 
-// Line of Excel .csv-file
-{
-private:
-  const string &s;
-  size_t pos {0};
-public:
-
-  
-  explicit Csv (const string &s_arg)
-    : s (s_arg)
-    {}
-  
-  
-  bool goodPos () const
-    { return pos < s. size (); }
-  string getWord ();
-    // Return: Next word
-    // Requires: goodPos()
-private:
-  void findChar (char c)
-    { while (goodPos () && s [pos] != c)
-        pos++;
-    }
-};
-
-  
-  
-StringVector csvLine2vec (const string &line);
-  // Invokes: Csv
 
 
 
@@ -3934,161 +3273,449 @@ template <typename T>
 
 
 
-
-///////////////////////////////////////////////////////////////////////////////
-
-// Verbosity
-
-bool verbose (int inc = 0);
-
-int getVerbosity ();
-
-inline bool getQuiet ()
-  { return ! verbose (1); }
-
-
-class Verbose
-{
-	const int verbose_old;
-public:
-
-	
-	explicit Verbose (int verbose_arg);
-	Verbose ();
-	  // Increase verbosity
- ~Verbose ();
-
- 
-  static bool enabled ()
-    { return isMainThread () /*Threads::empty ()*/; }
-};
-
-
-
-struct Unverbose 
-{
-	Unverbose ();
- ~Unverbose ();
-};
-  
-
-
-struct Chronometer_CPU : Nocopy
-// For profiling
-// CPU (not astronomical) time
-// Requires: no thread is used
-{
-  static constexpr clock_t noclock {(clock_t) -1};
-  static bool enabled;
-  const string name;
-  clock_t time {0};
-protected:
-  clock_t startTime {noclock};
-public:
-  static constexpr Color::Type color {Color::magenta};  // PAR
-
-
-  explicit Chronometer_CPU (const string &name_arg)
-    : name (name_arg)
-    {}
-
-
-  bool on () const
-    { return enabled && threads_max == 1; }
-  bool started () const
-    { return startTime != noclock; }
-  void start ();
-    // Requires: !started()
-  void stop ();
-    // Requires: started()
-  void cancel ()
-    { startTime = noclock; }
-  void print (ostream &os) const;
-};
-
-
-
-struct Chronometer_CPU_OnePass : Chronometer_CPU
-{
-  explicit Chronometer_CPU_OnePass (const string &name_arg)
-    : Chronometer_CPU (name_arg)
-    { start (); }
- ~Chronometer_CPU_OnePass ()
-    { stop (); 
-      print (cout); 
-    }
-};
-
-
-
-struct Chronometer_Wallclock_OnePass : Nocopy
-// Astronomical time
-{
-private:
-	const string name;
-  ostream &os;
-  const bool addNewLine;
-  const bool active;
-	const time_t start;
-public:
-  static constexpr Color::Type color {Color::magenta};  // PAR
-  
-	
-  explicit Chronometer_Wallclock_OnePass (const string &name_arg,
-                                          ostream &os_arg = cout,
-                                          bool addNewLine_arg = true,
-                                          bool active_arg = true);
- ~Chronometer_Wallclock_OnePass ();
-    // Print to os
-};
-
-
-	
-
-/////////////////////////////////////// cerr //////////////////////////////////////////
-
-struct Progress : Nocopy
-{
-private:
-	static size_t beingUsed;
-public:
-
-	const uint n_max {0};
-	  // 0 <=> unknown
-	const bool active;
-	const uint displayPeriod {0};
-	uint n {0};
-	string step;
-	  // To report in case of throw
-	
-
-	explicit Progress (uint n_max_arg = 0,
-	                   uint displayPeriod_arg = 1);
-	explicit Progress (size_t n_max_arg,
-	                   size_t displayPeriod_arg = 1)
-	  : Progress ((uint) n_max_arg, (uint) displayPeriod_arg)
-	  {}
- ~Progress ();
+template <typename T>
+  struct Enumerate
+  {
+    vector<T> num2elem;
+  private:
+    unordered_map<T,size_t> elem2num;
+  public:
     
 
-  bool operator() (const string& step_arg = noString);
-private:
-	void report () const;
-	  // Output: cerr
-	  // Time: ~0.01 sec.
-public:
-  void reset ()
-    { n = 0; 
-      step. clear ();
+    explicit Enumerate (size_t n)
+      { num2elem. reserve (n);
+        elem2num. rehash (n);
+      }
+
+      
+    size_t size () const
+      { return num2elem. size (); }
+    size_t find (const T &t) const
+      { if (const size_t* num = Common_sp::findPtr (elem2num, t))
+          return *num;
+        return no_index;
+      }
+    size_t add (const T &t)
+      { size_t num = find (t);
+        if (num == no_index)
+        { num2elem. push_back (t);
+          num = num2elem. size () - 1;
+          elem2num [t] = num;
+        }
+        return num;
+      }
+  };
+
+
+
+typedef  Enumerate<string>  Names;
+
+
+
+// File
+
+constexpr char fileSlash = 
+  #ifdef _MSC_VER
+    '\\'
+  #else  // UNIX
+    '/'
+  #endif
+  ;
+
+inline string getFileName (const string &path)  
+  { const size_t pos = path. rfind ('/');
+  	if (pos == string::npos)
+  		return path;
+  	return path. substr (pos + 1);
+  }
+
+inline string getDirName (const string &path)  
+  { const size_t pos = path. rfind ('/');
+  	if (pos == string::npos)
+  		return noString;
+  	return path. substr (0, pos + 1);
+  }
+
+inline bool isDirName (const string &path)
+  { return isRight (path, "/"); }
+
+
+inline void addDirSlash (string &dirName)
+  { if (! dirName. empty () && ! isDirName (dirName))
+    	dirName += "/";
+  }
+
+inline string shellQuote (string s)
+  { replaceStr (s, "\'", "\'\"\'\"\'");
+  	return "\'" + s + "\'";
+  }
+
+inline string getFileExtension (const string &path)  
+  { const size_t pos = path. rfind ('.');
+  	if (pos == string::npos)
+  		return noString;
+  	return path. substr (pos + 1);
+  }
+
+inline string trimExtension (const string &path)
+  {
+    const size_t pos = path. rfind ('.');
+    if (pos == string::npos)
+      return path;
+    return path. substr (0, pos);
+  }
+
+bool fileExists (const string &fName);
+
+inline void checkFile (const string &fName)
+  { if (! fileExists (fName))
+      throw runtime_error ("File " + strQuote (fName) + " does not exist");
+  }
+
+streamsize getFileSize (const string &fName);
+
+void copyText (const string &inFName,
+               size_t skipLines,
+               ostream &os);
+
+
+#ifndef _MSC_VER
+  inline void moveFile (const string &from,
+                        const string &to)
+    { if (const int code = ::rename (from. c_str (), to. c_str ()))
+        throw runtime_error ("Cannot move file + " + shellQuote (from) + " to " + shellQuote (to) + " (" + to_string (code) + ")");
     }
-	static void disable ()
-	  { beingUsed++; }
-	static bool isUsed ()
-	  { return beingUsed; }
-	static bool enabled ()
-	  { return ! beingUsed && ! Threads::isQuiet () && verbose (1); }
+
+  inline void removeFile (const string &fName)
+    { if (const int code = ::remove (fName. c_str ()))
+        throw runtime_error ("Cannot remove file + " + shellQuote (fName) + " (" + to_string (code) + ")");
+    }
+
+      
+  inline string path2canonical (const string &path)
+    { if (char* p = realpath (path. c_str (), nullptr))
+      { const string s (p);
+        free (p);
+        return s;
+      }
+      throw runtime_error ("path2canonical " + shellQuote (path));
+    }
+  
+  
+  enum class Filetype {none, dir, terminal, disk, file, pipe, link, socket};
+
+  string filetype2name (Filetype t);
+
+  Filetype getFiletype (const string &path,
+                        bool expandLink);
+#endif
+
+
+
+// Directory
+
+#ifndef _MSC_VER
+  inline bool directoryExists (const string &dirName)
+    { return getFiletype (dirName, true) == Filetype::dir; }
+  
+  void createDirectory (const string &dirName);
+
+  inline void removeDirectory (const string &dirName)
+    { std::filesystem::remove_all (dirName); }
+    // With its contents
+                        
+  string makeTempDir ();
+    // And test
+
+  void concatTextDir (const string &inDirName,
+                      const string &outFName);
+#endif
+
+
+
+struct Dir
+{
+  List<string> items;
+    // Simplified: contains no redundant "", ".", ".."
+    // items.front().empty (): root
+
+
+  explicit Dir (const string &dirName);
+  Dir () = default;
+
+    
+  string get () const
+    { return items. empty () 
+               ? string (1, '.') 
+               : nvl (list2str (items, string (1, fileSlash)), string (1, fileSlash)); 
+    }
+  string getParent () const
+    { if (items. empty ())
+        return "..";
+      if (items. size () == 1 && items. front (). empty ())
+        throw runtime_error ("Cannot get the parent directory of the root");
+      const Dir parent (get () + "/..");
+      return parent. get ();
+    }
+#ifndef _MSC_VER
+  size_t create ();
+    // Return: number of directories created
+    //         0 <=> complete directory exists
+#endif
 };
 
+
+
+void setSymlink (string fromFName,
+                 const string &toFName,
+                 bool fromPathIsAbsolute);
+
+
+
+
+/////////////////////////////////////// streams //////////////////////////////////////////
+
+// Binary streams
+// File content is platform-dependent
+
+template <typename T>
+  inline void writeBin (ostream &f,
+                        const T &t)
+    { f. write (reinterpret_cast <const char*> (& t), sizeof (t)); }
+
+template <typename T>
+  inline void readBin (istream &f,
+                       T &t)
+    { f. read (reinterpret_cast <char*> (& t), sizeof (t)); }
+
+  
+
+inline bool int2char (int i,
+                      char &c)
+  { c = EOF;
+    if (i == EOF)
+      return false;
+    if (! (i >= 0 && i <= 255))
+      throw runtime_error ("Invalid character: " + to_string (i));
+    c = static_cast<char> (i);    
+    return true;
+  }
+
+
+
+// istream
+
+bool getChar (istream &is,
+              char &c);
+  // Output: c if (bool)Return
+              
+void skipLine (istream &is);
+
+
+
+struct Istringstream final : istringstream
+{
+  Istringstream () = default;
+  void reset (const string &s)
+    { clear ();
+      str (s);
+    }
+};
+
+
+
+// ostream
+
+bool isRedirected (const ostream &os);
+
+template <typename T>
+  inline void report (ostream &os,
+			                const string &name,
+			                const T &value)
+    {	os << name << '\t' << value << endl; }
+  
+template <typename T, typename U>
+  inline ostream& operator<< (ostream &os,
+                              const pair<T,U> &p) 
+    { os << p. first << '\t' << p. second;
+      return os;
+    }
+
+
+
+
+struct IFStream : ifstream
+// Text file
+{
+  string pathName;
+  
+  
+  IFStream () = default;
+	explicit IFStream (const string &pathName_arg);
+};
+
+
+
+struct OFStream : ofstream
+// Text file
+{
+	OFStream () = default;
+	OFStream (const string &dirName,
+	          const string &fileName,
+	          const string &extension)
+	  { open (dirName, fileName, extension); }
+	explicit OFStream (const string &pathName)
+	  { open (noString, pathName, noString); }
+	  
+	  
+	static void create (const string &pathName)
+	  { try { OFStream f (pathName); }
+		    catch (...) { throw runtime_error ("Cannot create output file " + strQuote (pathName)); }
+	  }
+	static void prepare (const string &pathName)
+	  { if (! pathName. empty ())
+	    { create (pathName);
+        removeFile (pathName);
+      }
+	  }
+	void open (const string &dirName,
+	           const string &fileName,
+	           const string &extension);
+	  // Input: !fileName.empty()
+};
+
+
+
+struct Cout : Singleton<Cout>
+{
+  unique_ptr<OFStream> f;
+  
+  
+  explicit Cout (const string &fName)
+    { if (! fName. empty ())
+        f. reset (new OFStream (fName));
+    }
+    
+  
+  ostream& operator* ()
+    { if (f)
+        return *f;
+      return cout;
+    }
+};
+
+
+
+struct COutErr : Singleton<COutErr>
+{
+  const bool both;
+  
+  COutErr ()
+    : both (
+           #ifdef _MSC_VER
+             true
+           #else
+             sameFiles (fileno (stdout), fileno (stderr))
+           #endif
+           )
+    {}
+#ifndef _MSC_VER
+private:
+  static bool sameFiles (int fd1, 
+                         int fd2);
+public:
+#endif
+  template <typename T>
+    const COutErr& operator<< (const T &val) const
+      { cout << val;
+        if (! both)
+          cerr << val;
+        return *this;
+      }
+  const COutErr& operator<< (ostream& (*pfun) (ostream&)) const
+    { pfun (cout);
+      if (! both)
+        pfun (cerr);
+      return *this;
+    }
+};
+
+
+
+extern const COutErr couterr;
+
+
+
+class OColor
+// Output color
+{
+	ostream &o;
+	const bool active;
+public:
+  OColor (ostream &o_arg,
+          Color::Type color, 
+          bool bright,
+          bool active_arg)
+	  : o (o_arg)
+	  , active (active_arg && ! isRedirected (o_arg))
+    { if (active) 
+        o << Color::code (color, bright);
+    }
+ ~OColor ()    
+    { if (active) 
+        o << Color::code ();
+    }
+};
+
+
+
+class ONumber
+// Output number format
+{
+	ostream &o;
+  const streamsize prec_old;
+	const ios_base::fmtflags flags_old;
+public:
+	ONumber (ostream &o_arg,
+	         streamsize precision,
+	         bool scientific_arg)
+	  : o (o_arg)
+	  , prec_old (o. precision ())
+	  , flags_old (o. flags ())
+	  { if (scientific_arg)
+	  	  o << scientific;
+	  	else
+	  		o << fixed;
+      o. precision (precision);
+	  }
+ ~ONumber () 
+    { o. flags (flags_old); 
+      o. precision (prec_old); 
+    }
+};
+
+
+
+inline void section (const string &title,
+                     bool useAlsoCout)
+  { const Color::Type color = Color::cyan;
+    const bool bright = false;
+    if (useAlsoCout)
+    {
+      { const OColor oc1 (cout, color, bright, true);
+        const OColor oc2 (cerr, color, bright, true);
+        couterr << title /*<< " ..."*/;
+      }
+      couterr << endl;
+    }
+    else
+    {
+      { const OColor oc (cerr, color, bright, true);
+        cerr << title /*<< " ..."*/;
+      }
+      cerr << endl;
+    }
+  }
 
 
 
@@ -4131,26 +3758,318 @@ public:
 
 
 
-inline
-  void msgThrow (const string &msg,
-                 bool force)
-    { if (force)
-      { Stderr stderr;
-        const Common_sp::Warning warning (stderr);
-        stderr << msg;
-      }
-      else
-        throw runtime_error (msg);
-    }
-   
 
+//
 
-struct Chronometer_Wallclock_OnePass_cerr : Chronometer_Wallclock_OnePass
+struct Offset 
+// Linked to the ostream os
+// Not thread-safe
 {
-  explicit Chronometer_Wallclock_OnePass_cerr (const string &name_arg)
-    : Chronometer_Wallclock_OnePass (name_arg, cerr, false, qc_on && ! getQuiet ())
-    {}
+private:
+	static size_t size;
+public:
+	static constexpr size_t delta {2};
+
+
+	Offset ()
+  	{ size += delta; }
+ ~Offset () 
+  	{ size -= delta; }
+
+
+  static void newLn (ostream &os) 
+    { os << endl << string (size, ' '); }
 };
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////
+
+struct Xml
+{
+  struct File;
+
+
+  struct Tag
+  {
+  private:
+    File &f;
+  public:
+    const string name;
+    const bool active;
+
+    Tag (File &f_arg,
+         const string &name_arg,
+         bool active_arg = true);
+   ~Tag ();
+  };
+  
+  
+  struct File 
+  {
+    friend Tag;
+  protected:
+  	bool isText {false};
+  public:
+    unique_ptr<const Tag> rootTag;
+
+  protected:
+  	File () = default;
+  public:
+    virtual ~File () 
+      {}
+
+  private:
+    virtual void printRaw (const string &s) = 0;
+    virtual void printRawText (const string &s) = 0;
+    virtual void tagStart (const string &tag) = 0;
+    virtual void tagEnd   (const string &tag) = 0;
+  public:
+  	void print (const string &s)
+  	  { printRawText (s);
+  	  	isText = true;
+  	  }
+		void text (const string &s) 
+		  { const Tag xml (*this, "text");
+		    print (s);
+		 	}
+    template <typename T>
+      File& operator<< (const T &t)
+        { ostringstream oss;
+        	oss << t;
+        	print (oss. str ());
+          return *this;
+        }
+  };
+  
+  
+  struct TextFile final : File
+  // Tag::name: idenifier with possible '-'
+  {
+  private:
+    struct XmlStream : OFStream
+    { 
+      explicit XmlStream (const string &pathName)
+        : OFStream (pathName)
+        { *this << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" << endl; }  
+    };
+    XmlStream os;
+  public:
+
+    TextFile (const string &pathName,
+		          const string &rootTagName)
+      : os (pathName)
+      { if (! rootTagName. empty ())
+          rootTag. reset (new Tag (*this, rootTagName)); 
+      }
+   ~TextFile ()
+      { rootTag. reset (); }
+
+  private:
+    void printRaw (const string &s) final
+      { os << s; }
+    void printRawText (const string &s) final;
+    void tagStart (const string &tag) final;
+    void tagEnd (const string &tag) final;
+  };
+  
+  
+  struct BinFile final : File
+  // Binary XML
+  //   <Data> ::= <nameIndex> <Data>* 0 0 <text> 0
+  //     <nameIndex> ::= <byte> <byte>
+  //   Number of different Tag::name's <= 2^16
+  //   Tag::name: no '\0', '\n'
+  {
+  private:
+  	ofstream os;
+    Names names;
+  public:
+
+    BinFile (const string &pathName,
+             const string &rootTagName)
+      : os (pathName, ios_base::binary | ios_base::out)
+      , names (10000)  // PAR
+      { rootTag. reset (new Tag (*this, rootTagName)); }
+   ~BinFile ();
+
+  private:
+    void printRaw (const string &s) final;
+    void printRawText (const string &s) final
+      { printRaw (s); }
+    void tagStart (const string &tag) final;
+    void tagEnd (const string &tag) final;
+  };
+};
+
+
+
+extern unique_ptr<Xml::File> cxml;
+  
+
+
+void to_xml (StringVector& vec,
+             Xml::File &f,
+             const string &tag);
+  // XML: <tag> <item>at(0)</item> <item>at(1)</item> ... </tag>
+  // Update: vec: sort(), clear()
+
+
+
+//////////////////////////////////////// Root ///////////////////////////////////////////
+
+struct Json;
+struct JsonNull;
+struct JsonInt;
+struct JsonDouble;
+struct JsonString;
+struct JsonBoolean;
+struct JsonContainer;
+struct JsonArray;
+struct JsonMap;  
+
+
+
+struct Root
+{
+protected:
+  Root () = default;
+public:
+  virtual ~Root () 
+    {}
+    // A desrtructor should be virtual to be automatically invoked by a descendant class destructor
+  virtual Root* copy () const
+    { throwf ("Root::copy() is not implemented"); }
+    // Return: !nullptr; type is descendant of this->type    
+  virtual void qc () const
+    {}
+    // Input: qc_on
+  virtual void saveText (ostream& /*os*/) const 
+    { throwf ("Root::saveText() is not implemented"); }
+  void saveFile (const string &fName) const;
+    // if fName.empty() then do nothing
+    // Invokes: saveText()
+  string str () const
+    { ostringstream oss;
+      saveText (oss);
+      return oss. str ();
+    }
+  virtual void saveXml (Xml::File& /*f*/) const 
+    { throwf ("Root::saveXml() is not implemented"); }
+  virtual Json* toJson (JsonContainer* /*parent_arg*/,
+                        const string& /*name_arg*/) const
+    { throwf ("Root::toJson() is not implemented"); }
+	virtual bool empty () const
+	  { throwf ("Root::empty() is not implemented"); }
+  virtual void clear ()
+    { throwf ("Root::clear() is not implemented"); }
+    // Postcondition: empty()
+};
+
+ 
+
+inline ostream& operator<< (ostream &os,
+                            const Root &r) 
+  { r. saveText (os);
+    return os;
+  }  
+
+
+
+template <typename T /*Root*/> 
+  struct AutoPtr final : unique_ptr<T>  
+  {
+  private:
+  	typedef  unique_ptr<T>  P;
+  public:
+    
+  
+  	explicit AutoPtr (T* t = nullptr) 
+  	  : P (t)
+  	  {}
+  	AutoPtr (const AutoPtr<T> &t) 
+  	  : P (t. copy ())
+  	  {}
+  	AutoPtr (AutoPtr<T> &&t) 
+  	  : P (t. release ())
+  	  {}
+  	AutoPtr<T>& operator= (T* t)
+  	  { P::reset (t);
+  	  	return *this;
+  	  }
+  	AutoPtr<T>& operator= (const AutoPtr<T> &t)
+  	  { P::reset (t. copy ());
+  	  	return *this;
+  	  }
+  	AutoPtr<T>& operator= (AutoPtr<T> &&t)
+  	  { P::reset (t. release ());
+  	  	return *this;
+  	  }
+  	T* copy () const
+  	  { return P::get () ? static_cast<T*> (P::get () -> copy ()) : nullptr; }
+  };
+
+
+
+struct VirtNamed : Root
+{
+	virtual string getName () const = 0;
+  void saveText (ostream& os) const override
+    { os << getName (); }
+};
+
+
+template <typename ParentValue/*:VirtNamed*/, typename Value/*:ParentValue*/>
+  inline bool containsNamed (const map <string, const ParentValue*> &m,
+                             const Value* t)
+    { if (! t)
+        return false;
+      const auto& it = m. find (t->getName ());
+      if (it == m. end ())
+        return false;
+      return it->second == t;
+    }
+
+
+
+struct Named : VirtNamed
+{
+  string name;
+    // !empty(), no spaces at the ends, printable ASCII characeters
+
+
+  Named () = default;
+  explicit Named (const string &name_arg)
+    : name (name_arg) 
+    {}
+  explicit Named (string &&name_arg)
+    : name (std::move (name_arg))
+    {}
+  Named* copy () const override
+    { return new Named (*this); } 
+	string getName () const override
+	  { return name; }
+
+
+  void qc () const override;
+	bool empty () const override
+	  { return name. empty (); }
+  void clear () override
+    { name. clear (); }
+	static bool lessPtr (const Named* x,
+	                     const Named* y)
+	  { return x->name < y->name; }
+};
+
+
+inline string named2name (const Named* n)
+  { return n ? n->name : "<anonymous>"; }
+
+
+
+
+
 
 	
 
