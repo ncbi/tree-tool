@@ -513,9 +513,6 @@ template <typename T /*container of pointers*/>
 extern hash<string> str_hash;
 extern hash<size_t> size_hash;
 extern hash<const void*> ptr_hash;
-inline void hash_aggregate (size_t &aggr,
-                            size_t h)
-  { aggr ^= h + 0x9e3779b97f4a7c15ULL + (aggr << 6) + (aggr >> 2); }
 
 // PAR
 constexpr size_t small_hash_class_max = 1000;  
@@ -528,6 +525,33 @@ inline size_t str2hash_class (const string &s,
                              : small_hash_class_max
                           ); 
   }
+ 
+ 
+struct HashAggregate
+{
+private:
+  size_t aggr {0};
+public:
+  
+
+  HashAggregate& operator<< (size_t h)
+    { aggregate (size_hash (h));
+      return *this;
+    }
+  HashAggregate& operator<< (const string& h)
+    { aggregate (str_hash (h));
+      return *this;
+    }
+  HashAggregate& operator<< (const void* h)
+    { aggregate (ptr_hash (h));
+      return *this;
+    }
+  size_t operator() () const
+    { return aggr; }
+private:
+  void aggregate (size_t h)
+    { aggr ^= h + 0x9e3779b97f4a7c15ULL + (aggr << 6) + (aggr >> 2); }
+};
  
 
 
@@ -5356,11 +5380,11 @@ namespace std
     struct hash<Common_sp::StringVector>
     {
       size_t operator() (const Common_sp::StringVector& vec) const 
-      { size_t h = Common_sp::size_hash (vec. size ());
+      { Common_sp::HashAggregate a;
+        a << vec. size ();
         for (const string& s : vec) 
-        //h ^= hash<string>() (s);
-          Common_sp::hash_aggregate (h, Common_sp::str_hash (s));
-        return h;
+          a << s;
+        return a ();
       }
     };
 
@@ -5368,10 +5392,11 @@ namespace std
     struct hash<Common_sp::VectorPtr<T>>  
     {
       size_t operator() (const Common_sp::VectorPtr<T> &vec) const
-        { size_t h = Common_sp::size_hash (vec. size ());
+        { Common_sp::HashAggregate a;
+          a << vec. size ();
           for (const T* t : vec)
-            Common_sp::hash_aggregate (h, Common_sp::ptr_hash (t));
-          return h;
+            a << t;
+          return a ();
         }
     };
 }

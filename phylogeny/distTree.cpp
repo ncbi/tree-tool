@@ -8740,7 +8740,6 @@ VectorPtr<Leaf> DistTree::findDeformationOutliers (Real deformation_mean,
 namespace
 {
   
-
 struct TriangleType
 {
   const Leaf* parent1;
@@ -8756,9 +8755,15 @@ struct TriangleType
   struct Hash
   {
     size_t operator() (const TriangleType &tt) const
-      { static hash<const Leaf*> leafHash;
-        static hash<size_t>      sizeHash;
-        return leafHash (tt. parent1) ^ leafHash (tt. parent2) ^ sizeHash (tt. dissimType);
+      { 
+      //static hash<const Leaf*> leafHash;
+      //static hash<size_t>      sizeHash;
+        HashAggregate a;
+        a << tt. parent1
+          << tt. parent2
+          << tt. dissimType;
+        return a ();
+      //return leafHash (tt. parent1) ^ leafHash (tt. parent2) ^ sizeHash (tt. dissimType);
       }
   };
 };
