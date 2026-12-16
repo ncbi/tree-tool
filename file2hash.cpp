@@ -61,7 +61,7 @@ void process (const string &name,
   
   
   
-struct ThisApplication : Application
+struct ThisApplication final : Application
 {
   ThisApplication ()
     : Application ("Print file hash class 0.." + to_string (small_hash_class_max - 1) + " for small hashes or 0.." 
