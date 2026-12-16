@@ -1207,7 +1207,7 @@ public:
     // Requires: topology is unchanged
 
 private:
-  RASet<const Steiner*> unstableCut;
+  Enumerate<const Steiner*> unstableCut;
     // !Steiner::stable, but getParent()->stable
   size_t unstableProcessed {0};
     // For Progress

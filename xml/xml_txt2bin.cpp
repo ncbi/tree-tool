@@ -67,11 +67,11 @@ struct ThisApplication final : Application
 		QC_ASSERT (! toFName. empty ());
 	
 	
-	  Names names (10000);   // PAR
-	  
+	  Names names (10000);   // PAR	  
 	  VectorOwn<Xml_sp::Data> targetMarkupDeclarations;
 	  unique_ptr<const Xml_sp::Data> in (Xml_sp::Data::load (true /*PAR*/, names, fromFName, targetMarkupDeclarations));
     in->qc ();
+    names. qc ();
 
     cxml. reset (new Xml::BinFile (toFName, in->getName ()));
     for (const Xml_sp::Data* child : in->children)

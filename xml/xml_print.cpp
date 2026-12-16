@@ -68,6 +68,7 @@ struct ThisApplication final : Application
 	  VectorOwn<Xml_sp::Data> targetMarkupDeclarations;
 	  unique_ptr<const Xml_sp::Data> f (Xml_sp::Data::load (true/*PAR*/, names, inFName, targetMarkupDeclarations));
     f->qc ();
+    names. qc ();
 
     Xml::TextFile out (outFName, noString);  
     f->saveXml (out);

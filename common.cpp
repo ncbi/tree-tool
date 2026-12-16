@@ -1988,7 +1988,7 @@ void Xml::TextFile::tagEnd (const string &tag)
 Xml::BinFile::~BinFile ()
 {
 	rootTag. reset ();
-	for (const string& name : names. num2elem)
+	for (const string& name : names. getVec ())
 		os << name << '\n';
 }
 

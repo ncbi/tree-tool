@@ -67,10 +67,10 @@ struct ThisApplication final : Application
 		QC_ASSERT (! toFName. empty ());
 	
 	
-	  Names names (10000);   // PAR
-	  
+	  Names names (10000);   // PAR	  
 	  unique_ptr<const Xml_sp::Data> in (Xml_sp::Data::load (names, fromFName));
     in->qc ();
+    names. qc ();
 
     cxml. reset (new Xml::TextFile (toFName, in->getName ()));
     for (const Xml_sp::Data* child : in->children)

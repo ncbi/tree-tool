@@ -89,6 +89,7 @@ struct ThisApplication final : Application
       xml->saveXml (f);
     }
 
+    names. qc ();
     xml->qc ();
 
     unique_ptr<Xml_sp::Schema> sch (xml->createSchema (storeValues));

@@ -79,6 +79,7 @@ Text of query unifying with \"<\" variable_tag \">\" column_name \"</\" variable
 	  VectorOwn<Xml_sp::Data> targetMarkupDeclarations;
 	  unique_ptr<const Xml_sp::Data> target (Xml_sp::Data::load (true/*PAR*/, names, targetFName, targetMarkupDeclarations));
     target->qc ();
+    names. qc ();
     if (verbose ())
     {
       const string fName ("xml_find_target.xml");
@@ -90,6 +91,7 @@ Text of query unifying with \"<\" variable_tag \">\" column_name \"</\" variable
 	  VectorOwn<Xml_sp::Data> queryMarkupDeclarations;
 	  unique_ptr<const Xml_sp::Data> query (Xml_sp::Data::load (true /*??*/, names, queryFName, queryMarkupDeclarations));
     query->qc ();
+    names. qc ();
     if (verbose ())
     {
       const string fName ("xml_find_query.xml");

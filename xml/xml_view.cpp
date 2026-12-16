@@ -609,6 +609,7 @@ At line ends: [<# children>|<# nodes in subtree>]\
     }
     
     xml->qc ();
+    names. qc ();
     if (verbose ())
     {
       Xml::TextFile f ("xml_view.xml", "XML");

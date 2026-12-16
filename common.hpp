@@ -2976,58 +2976,80 @@ template <typename Key, typename Value>
 
 
 
-template <typename T>  
-  struct RASet
-  // Set stored in a vector for a random access
+template <typename T>
+  struct Enumerate
   {
   private:
-    Vector<T> vec;
-    unordered_map<T,size_t/*index in vec*/> um;
+    Vector<T> num2elem;
+    HashMap<T,size_t/*index in num2elem*/> elem2num;
     // Same elements
   public:
     
 
-    RASet () = default;
+    Enumerate () = default;
+    explicit Enumerate (size_t n)
+      { reset (n); }
     void reset (size_t num)
-      { vec. clear ();  vec. reserve (num);
-        um.  clear ();  um. rehash (num);
+      { num2elem. clear ();  num2elem. reserve (num);
+        elem2num. clear ();  elem2num. rehash (num);
       }
     void qc () const
       { if (! qc_on)
           return;
-        if (vec. size () != um. size ())
-          throwf ("RASet: qc");
+        if (num2elem. size () != elem2num. size ())
+          throwf ("Enumerate: qc");
       }
 
       
     // Time: O(1)
     bool empty () const
-      { return vec. empty (); }
+      { return num2elem. empty (); }
     size_t size () const
-      { return vec. size (); }
+      { return num2elem. size (); }
+    size_t find (const T &t) const
+      { if (const size_t* num = Common_sp::findPtr (elem2num, t))
+          return *num;
+        return no_index;
+      }
+    bool contains (const T &t) const
+      { return find (t) != no_index; }
+    size_t add (const T &t)
+      { size_t num = find (t);
+        if (num == no_index)
+        { num = num2elem. size ();
+          num2elem << t;
+          elem2num [t] = num;
+        }
+        return num;
+      }
     bool insert (const T &t)
-      { if (contains (um, t))
+      { if (contains (t))
           return false;
-        um [t] = vec. size ();;
-        vec << t;
+        add (t);
         return true;
       }
     bool erase (const T &t)
-      { if (vec. empty ())
+      { if (num2elem. empty ())
           return false;
-        const auto it = um. find (t);
-        if (it == um. end ())
+        const auto it = elem2num. find (t);
+        if (it == elem2num. end ())
           return false;
-        um [vec. back ()] = it->second;
-        vec [it->second] = vec. back ();
-        vec. pop_back ();
-        um. erase (t);
+        elem2num [num2elem. back ()] = it->second;
+        num2elem [it->second] = num2elem. back ();
+        num2elem. pop_back ();
+        elem2num. erase (t);
         return true;
       }
     const Vector<T>& getVec () const
-      { return vec; }
+      { return num2elem; }
+    T getElem (size_t num) const
+      { return num2elem [num]; }
   };
-  
+
+
+
+typedef  Enumerate<string>  Names;
+
 
 
 template <typename T>
@@ -3270,45 +3292,6 @@ template <typename T>
         return 0;
       }
   };
-
-
-
-template <typename T>
-  struct Enumerate
-  {
-    vector<T> num2elem;
-  private:
-    unordered_map<T,size_t> elem2num;
-  public:
-    
-
-    explicit Enumerate (size_t n)
-      { num2elem. reserve (n);
-        elem2num. rehash (n);
-      }
-
-      
-    size_t size () const
-      { return num2elem. size (); }
-    size_t find (const T &t) const
-      { if (const size_t* num = Common_sp::findPtr (elem2num, t))
-          return *num;
-        return no_index;
-      }
-    size_t add (const T &t)
-      { size_t num = find (t);
-        if (num == no_index)
-        { num2elem. push_back (t);
-          num = num2elem. size () - 1;
-          elem2num [t] = num;
-        }
-        return num;
-      }
-  };
-
-
-
-typedef  Enumerate<string>  Names;
 
 
 

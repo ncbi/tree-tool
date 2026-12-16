@@ -81,6 +81,7 @@ struct ThisApplication final : Application
 	  VectorOwn<Xml_sp::Data> markupDeclarations;
 	  unique_ptr<const Xml_sp::Data> xml (Xml_sp::Data::load (headerP, names, xmlFName, markupDeclarations));
     xml->qc ();
+    names. qc ();
     
     sch->setFlatTables (dirName, nullptr);
     sch->qc ();

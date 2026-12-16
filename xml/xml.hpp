@@ -263,7 +263,7 @@ public:
   void qc () const override;
   void saveXml (Xml::File &f) const override;
   string getName () const final
-    { return nameIndex == no_index ? noString : names. num2elem [nameIndex]; }
+    { return nameIndex == no_index ? noString : names. getElem (nameIndex); }
   
   
   size_t getDepth () const
