@@ -1127,7 +1127,9 @@ constexpr double NaN = numeric_limits<double>::quiet_NaN ();
   
 template <typename T> 
   inline bool isNan (T x)
-    { return x != x; }
+    { static_assert (! numeric_limits<T>::is_integer);
+      return x != x; 
+    }
 
 inline streamsize double2decimals (double r)
   { return r ? (streamsize) max<long> (0, (long) (ceil (- log10 (fabs (r)) + 1))) : 0; }
