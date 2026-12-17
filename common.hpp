@@ -3044,7 +3044,7 @@ template <typename T>
       }
     const Vector<T>& getVec () const
       { return num2elem; }
-    T getElem (size_t num) const
+    const T& getElem (size_t num) const
       { return num2elem [num]; }
   };
 
