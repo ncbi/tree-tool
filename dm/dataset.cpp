@@ -5571,7 +5571,7 @@ void Clustering::saveText (ostream &os) const
 { 
   if (mixt. getDim () == 1)
   {
-    TsvOut td (os);
+    TsvOut td (& os);
     td << "Cluster" << "Mean" << "SD" << "P";
     td. newLn ();
     FFOR (size_t, i, mixt. components. size ())

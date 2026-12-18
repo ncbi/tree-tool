@@ -262,7 +262,7 @@ struct ThisApplication final : Application
     if (verbose ())
     {
       {
-        TsvOut td (cout);
+        TsvOut td (& cout);
         td << "Start" << "End" << "ClassMult" << "mult" /*<< "grayZone_lo" << "grayZone_hi" << "merge"*/;
         td. newLn ();
         for (const Bin& bin : bins)
