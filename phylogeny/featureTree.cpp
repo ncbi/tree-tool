@@ -2125,7 +2125,7 @@ FeatureTree::FeatureTree (const string &treeFName,
 	 		  genomeVec << g;
 	  genomes = genomeVec. size ();
     vector<Notype> notypes;
-    arrayThreads (false, genomes_initDir, genomeVec. size (), notypes, cref (genomeVec), cref (featureDir), large, nominalSingletonIsOptional);
+    arrayThreads (false, true/*??*/, genomes_initDir, genomeVec. size (), notypes, cref (genomeVec), cref (featureDir), large, nominalSingletonIsOptional);
 	  ASSERT (genomes == genomes_);
 	}
 	QC_ASSERT (genomes);

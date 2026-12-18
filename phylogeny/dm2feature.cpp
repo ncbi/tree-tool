@@ -133,7 +133,7 @@ struct ThisApplication : Application
     }
 
     vector<Notype> notypes;
-	  arrayThreads (false, savePhen, ds. objs. size (), notypes, cref (featureDirName), cref (ds));
+	  arrayThreads (false, true/*??*/, savePhen, ds. objs. size (), notypes, cref (featureDirName), cref (ds));
   }
 };
 

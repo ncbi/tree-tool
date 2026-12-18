@@ -140,9 +140,7 @@ struct ThisApplication final : Application
 	void deleteHybrids (DistTree &tree,
 	                    bool optimizeLeafNeighbors,
 	                    OFStream *triangleParentPairsOs,
-	                    OFStream &hybridTrianglesOs,
-	                    Vector<Pair<const Leaf*>> *hybridDissimRequests) const
-	// Append: *hybridDissimRequests
+	                    OFStream &hybridTrianglesOs) const
 	{
 	#if 1
     tree. setLeafNormCriterion ();
@@ -151,9 +149,7 @@ struct ThisApplication final : Application
     tree. setNodeMaxDeformationDissimNum (); 
   #endif
 
-    const Vector<TriangleParentPair> triangleParentPairs (tree. findHybrids (1e0, hybridDissimRequests));  // PAR 
-    if (hybridDissimRequests)
-      cout << "# Hybrid dissimilarity requests: " << hybridDissimRequests->size () << endl;
+    const Vector<TriangleParentPair> triangleParentPairs (tree. findHybrids (1e0));  // PAR 
 
     Vector<Triangle> hybridTriangles;
     for (const TriangleParentPair& tpp : triangleParentPairs)
@@ -526,7 +522,6 @@ struct ThisApplication final : Application
     }
 
 
-    Vector<Pair<const Leaf*>> hybridDissimRequests;
     unique_ptr<OFStream> hybridParentPairsF;
     if (! hybrid_parent_pairs. empty ())
     	hybridParentPairsF. reset (new OFStream (hybrid_parent_pairs));
@@ -620,7 +615,6 @@ struct ThisApplication final : Application
               	              , iter + 1 == iter_max
               	              , hybridParentPairsF. get ()
               	              , *hybridF
-              	              , dissim_request. empty () ? nullptr : & hybridDissimRequests
               	              );
               tree->saveFile (output_tree_tmp); 
               iter++;
@@ -654,7 +648,7 @@ struct ThisApplication final : Application
       else
         if (hybridF)
         {
-          deleteHybrids (*tree, true, hybridParentPairsF. get (), *hybridF, dissim_request. empty () ? nullptr : & hybridDissimRequests);
+          deleteHybrids (*tree, true, hybridParentPairsF. get (), *hybridF);
           cout << endl;
         }
 
@@ -908,7 +902,6 @@ struct ThisApplication final : Application
       }
     #endif
     
-      pairs << hybridDissimRequests;      
       pairs. sort ();
       pairs. uniq ();            
       cout << "# Total dissimilarity requests: " << pairs. size () << endl;

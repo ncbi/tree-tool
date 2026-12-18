@@ -1651,10 +1651,8 @@ public:
     // Output: outlier_min_excl
     // Invokes: Leaf::getDeformation(), MaxDistribution::getQuantileComp()
     // Time: O(n log(n))  // sorting of result
-  Vector<TriangleParentPair> findHybrids (Real dissimOutlierEValue_max,
-	                                        Vector<LeafPair>* dissimRequests) const;
+  Vector<TriangleParentPair> findHybrids (Real dissimOutlierEValue_max) const;
     // ~Idempotent w.r.t. restoring hybrids in the tree
-    // Update (append): *dissimRequests if !nullptr  // Not implemented ??
     // After: setLeafNormCriterion() 
     // Invokes: RealAttr2::normal2outlier(), findCriterionOutliers()
     // Time: O(p^2/n)

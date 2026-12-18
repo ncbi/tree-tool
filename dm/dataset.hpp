@@ -1744,7 +1744,7 @@ template <typename T/*:Attr1*/>
 		    Unverbose unv;
 		  #if 0
 		    // thread_num depends on sqrt(sample.mult.size ())
-		    arrayThreads (setAttrSim_, space. size (), std::cref (space), std::cref (sample), std::ref (attrSim), vc);
+		    arrayThreads (setAttrSim_, false, space. size (), std::cref (space), std::cref (sample), std::ref (attrSim), vc);
 		  #else
 		    Progress prog (space. size ());  
 		    for (size_t attrNum1 = 0; attrNum1 < space. size (); attrNum1++)

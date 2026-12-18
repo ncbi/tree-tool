@@ -264,7 +264,7 @@ struct ThisApplication final : Application
 		
     matches. randomOrder ();
     vector<Notype> notypes;
-	  arrayThreads (false, runMatches, matches. size (), notypes, ref (matches));
+	  arrayThreads (false, false, runMatches, matches. size (), notypes, ref (matches));
 
 	  for (const Match& m : matches)
     {

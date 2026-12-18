@@ -1451,6 +1451,7 @@ public:
 
 template <typename Func, typename Res, typename... Args>
   void arrayThreads (bool quiet,
+                     bool useMainThread,
                      const Func& func,
                      size_t i_max,
                      vector<Res> &results,
@@ -1459,7 +1460,7 @@ template <typename Func, typename Res, typename... Args>
   // Optimial thread_num minimizes (Time_SingleCPU/thread_num + Time_openCloseThread * (thread_num - 1)), which is sqrt(Time_SingleCPU/Time_openCloseThread)
   {
   	if (threads_max < 1)
-  	  throwf ("threads_max < 1");
+  	  throw runtime_error ("threads_max < 1");
 		results. clear ();
 		results. reserve (threads_max);
   	if (threads_max == 1 || i_max <= 1 || ! Threads::empty ())
@@ -1468,13 +1469,16 @@ template <typename Func, typename Res, typename... Args>
     	func (0, i_max, results. front (), std::forward<Args>(args)...);
   		return;
   	}
-		size_t chunk = max<size_t> (1, i_max / threads_max);
-		if (chunk * threads_max < i_max)
+  	const size_t threads_max_ = threads_max - (! useMainThread);
+  	if (threads_max_ < 1)
+  	  throw runtime_error ("threads_max_ < 1");
+		size_t chunk = max<size_t> (1, i_max / threads_max_);
+		if (chunk * threads_max_ < i_max)
 			chunk++;
-		if (chunk * threads_max < i_max)
-		  throwf ("chunk * threads_max < i_max");
-		Threads th (threads_max - 1, quiet);
-		for (size_t tn = 0; tn < threads_max; tn++)
+		if (chunk * threads_max_ < i_max)
+		  throwf ("chunk * threads_max_ < i_max");
+		Threads th (threads_max_ - useMainThread, quiet);
+		for (size_t tn = 0; tn < threads_max_; tn++)
 	  {
 	    const size_t from = tn * chunk;
 	  	if (from >= i_max)
@@ -1482,12 +1486,13 @@ template <typename Func, typename Res, typename... Args>
 	    const size_t to = from + chunk;
 	    results. push_back (Res ());
 	    Res& res = results. back ();
-	    if (to >= i_max)
-	    {
-	    	func (from, i_max, res, std::forward<Args>(args)...);
-	    	break;
-	    }
-		  th << thread (func, from, to, ref (res), std::forward<Args>(args)...);
+	    if (to >= i_max)  // Last part
+	      if (useMainThread)
+  	    {
+  	    	func (from, i_max, res, std::forward<Args>(args)...);
+  	    	break;
+  	    }
+		  th << thread (func, from, min (to, i_max), ref (res), std::forward<Args>(args)...);
 		}
   }
 
@@ -2267,6 +2272,10 @@ template <typename T>
         }
         return n;
       }
+      // Symmetric
+    size_t getDifferenceSize (const Vector<T> &other) const
+      { return P::size () + other. size () - 2 * getIntersectionSize (other); }
+      // Symmetric
     Vector<T> getIntersection (const Vector<T> &other) const
       // Input: *this, vec: unique
       { Vector<T> res;

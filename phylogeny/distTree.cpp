@@ -2307,33 +2307,19 @@ void Subgraph::subPaths2tree ()
       subPathDissimsVec [subPath. dissimNum] = true;
     // Time: O(|area| (log(|boundary|) + p/n log(n)))  
     vector<Notype> notypes;
-    arrayThreads (true, subPath2tree_subPathDissimsVec_array, area. size (), notypes, cref (area), cref (boundary), cref (subPathDissimsVec));
+    arrayThreads (true, false/*??*/, subPath2tree_subPathDissimsVec_array, area. size (), notypes, cref (area), cref (boundary), cref (subPathDissimsVec));
   }
   else
   {
-  #if 0
-    if (useThreads)
-    {
-      Vector<unordered_set<uint>*> subPathDissimsSets;  subPathDissimsSets. reserve (threads_max);
-      arrayThreads (true, subPath2tree_subPathDissimsSets_array, subPaths. size (), subPathDissimsSets, cref (subPaths));
-      vector<Notype> notypes;
-      arrayThreads (true, subPath2tree_pathDissimNums_array, area. size (), notypes, cref (area), cref (boundary), cref (subPathDissimsSets));
-      for (unordered_set<uint>* s : subPathDissimsSets)
-        delete s;
-    }
-    else
-  #endif
-    {
-      // bad_alloc
-      unordered_set<uint> subPathDissimsSet;  
-      // Time: O(|subPaths|)
-      subPathDissimsSet. rehash (subPaths. size ());
-      for (const SubPath& subPath : subPaths)
-        subPathDissimsSet. insert (subPath. dissimNum);  
-      // Time: O(|area| (log(|boundary|) + p/n log(n)))  
-      vector<Notype> notypes;
-      arrayThreads (true, subPath2tree_subPathDissimsSet_array, area. size (), notypes, cref (area), cref (boundary), cref (subPathDissimsSet));
-    }
+    // bad_alloc
+    unordered_set<uint> subPathDissimsSet;  
+    // Time: O(|subPaths|)
+    subPathDissimsSet. rehash (subPaths. size ());
+    for (const SubPath& subPath : subPaths)
+      subPathDissimsSet. insert (subPath. dissimNum);  
+    // Time: O(|area| (log(|boundary|) + p/n log(n)))  
+    vector<Notype> notypes;
+    arrayThreads (true, false/*??*/, subPath2tree_subPathDissimsSet_array, area. size (), notypes, cref (area), cref (boundary), cref (subPathDissimsSet));
   }
   
   // Add subPaths in area to tree
@@ -2344,7 +2330,7 @@ void Subgraph::subPaths2tree ()
   if (useThreads)  // slow 
   {
     vector<Real> absCriteria;  absCriteria. reserve (threads_max);
-    arrayThreads (true, subPath2tree_dissim_array, subPaths. size (), absCriteria, ref (*this));
+    arrayThreads (true, false/*??*/, subPath2tree_dissim_array, subPaths. size (), absCriteria, ref (*this));
     for (const Real& absCriterion : absCriteria)
       tree_. absCriterion += absCriterion;
   }
@@ -5368,7 +5354,7 @@ Vector<DissimLine> DistTree::getDissimLines (const string& fName,
     dissimLines. uniq ();
   }
   vector<Notype> notypes;
-  arrayThreads (true, processDissimLine, dissimLines. size (), notypes, ref (dissimLines), cref (name2leaf));
+  arrayThreads (true, false/*??*/, processDissimLine, dissimLines. size (), notypes, ref (dissimLines), cref (name2leaf));
   
   return dissimLines;
 }
@@ -6093,7 +6079,7 @@ void DistTree::setPredictionAbsCriterion ()
   {
     absCriterion = 0.0;
     vector<Real> absCriteria;
-    arrayThreads (true, setPredictionAbsCriterion_thread, dissims. size (), absCriteria, ref (dissims)); 
+    arrayThreads (true, false/*??*/, setPredictionAbsCriterion_thread, dissims. size (), absCriteria, ref (dissims)); 
     for (const Real x : absCriteria)
       absCriterion += x;
     ASSERT (absCriterion < inf);
@@ -7116,7 +7102,7 @@ void DistTree::optimizeReinsert ()
   nodeVec. randomOrder ();
 
   vector<VectorPtr<Change>> results;
-  arrayThreads (false, reinsert_thread, nodeVec. size (), results, cref (*this), cref (nodeVec));
+  arrayThreads (false, false/*??*/, reinsert_thread, nodeVec. size (), results, cref (*this), cref (nodeVec));
 
   VectorOwn<Change> changes;  changes. reserve (256);  // PAR 
   for (const VectorPtr<Change>& threadChanges : results)
@@ -8498,7 +8484,7 @@ void DistTree::setErrorDensities ()
   nodeVec. randomOrder ();
 
   vector<Notype> notypes;
-  arrayThreads (false, setErrorDensity_array, nodeVec. size (), notypes, cref (nodeVec), c);
+  arrayThreads (false, false/*??*/, setErrorDensity_array, nodeVec. size (), notypes, cref (nodeVec), c);
 }
 
 
@@ -8576,7 +8562,7 @@ void DistTree::setNodeMaxDeformationDissimNum ()
   nodeVec. randomOrder ();
 
   vector<Notype> notypes;
-  arrayThreads (false, setNodeMaxDeformationDissimNum_array, nodeVec. size (), notypes, cref (nodeVec), cref (*this));
+  arrayThreads (false, false/*??*/, setNodeMaxDeformationDissimNum_array, nodeVec. size (), notypes, cref (nodeVec), cref (*this));
 }
 
 
@@ -8877,8 +8863,7 @@ void setTriangles_thread (size_t from,
 
 
 
-Vector<TriangleParentPair> DistTree::findHybrids (Real dissimOutlierEValue_max,
-                                                  Vector<LeafPair>* dissimRequests) const
+Vector<TriangleParentPair> DistTree::findHybrids (Real dissimOutlierEValue_max) const
 {
   ASSERT (! subDepth);
   ASSERT (optimizable ());
@@ -8977,7 +8962,7 @@ Vector<TriangleParentPair> DistTree::findHybrids (Real dissimOutlierEValue_max,
       badLeaves. randomOrder ();
     vector<Vector<Triangle>> resVec;
     // Time: O(n/log^2(n) * p^2/n^2 log^2(n) / threads_max) = O(p^2/n / threads_max)
-    arrayThreads (false, addHybridTriangles_thread, badLeaves_size, resVec, cref (badLeaves));
+    arrayThreads (false, false/*??*/, addHybridTriangles_thread, badLeaves_size, resVec, cref (badLeaves));
     for (const Vector<Triangle>& res : resVec)
       for (const Triangle& tr : res)  
         triangleParentPairs_init << TriangleParentPair ( tr. parents [0]. leaf
@@ -9000,7 +8985,7 @@ Vector<TriangleParentPair> DistTree::findHybrids (Real dissimOutlierEValue_max,
   {
     triangleParentPairs_init. randomOrder ();
     vector<Notype> notypes;  
-    arrayThreads (false, setTriangles_thread, triangleParentPairs_init. size (), notypes, ref (triangleParentPairs_init), cref (*this));
+    arrayThreads (false, false/*??*/, setTriangles_thread, triangleParentPairs_init. size (), notypes, ref (triangleParentPairs_init), cref (*this));
     triangleParentPairs_init. sort ();
   }
 
@@ -9073,40 +9058,6 @@ Vector<TriangleParentPair> DistTree::findHybrids (Real dissimOutlierEValue_max,
   triangleParentPairs. filterValue ([] (const TriangleParentPair& tpp) { return tpp. triangles. empty () || tpp. dissimError (); });
   
 
-  if (dissimRequests)  
-  {  
-  #if 0
-    ??
-    Vector<RequestCandidate> requests;  requests. reserve (name2leaf. size () / 10); // PAR
-    triangleParentPairs_init. filterValue ([] (const TriangleParentPair& tpp) { return ! tpp. triangles. empty (); });
-    triangleParentPairs_init. randomOrder ();
-    {
-      vector<Vector<RequestCandidate>> requests_vec;  
-      arrayThreads (true, hybrid2requests, leaves. size (), requests_vec, cref (triangleParentPairs_init));
-      for (const auto& requests_ : requests_vec)
-        requests << requests_;
-    }
-    if (verbose ())
-      cout << "# Requests: " << requests. size () << endl;  
-    for (RequestCandidate& req : requests)
-      if (req. leaf1->name > req. leaf2->name)
-        swap (req. leaf1, req. leaf2);
-    requests. sort ();
-    requests. uniq ();
-    for (const Dissim& dissim : dissims)    
-    {
-      const RequestCandidate req (dissim. leaf1, dissim. leaf2);
-      const size_t index = requests. binSearch (req);
-      if (index != no_index)
-        requests [index]. inDissims = true;
-    }
-    for (const RequestCandidate& req : requests)
-      if (! req. inDissims)
-        *dissimRequests << LeafPair (req. leaf1, req. leaf2);
-  #endif
-  }
-    
-  
   return triangleParentPairs;
 }
 
