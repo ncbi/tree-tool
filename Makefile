@@ -103,7 +103,7 @@ curl_easy_test: $(curl_easy_testOBJS)
 	$(CXX) -o $@ $(curl_easy_testOBJS) $(LIBS) -lcurl
 	$(ECHO)
 
-dir_size.o: $(COMMON_HPP)  
+dir_size.o: $(COMMON_HPP) $(TSV_DIR)/tsv.hpp
 dir_sizeOBJS=dir_size.o $(CPP_DIR)/common.o
 dir_size: $(dir_sizeOBJS)
 	$(CXX) -o $@ $(dir_sizeOBJS) $(LIBS)

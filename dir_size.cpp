@@ -33,8 +33,8 @@
 
 #undef NDEBUG
 
-#include "../cpp/common.hpp"
-#include "../cpp/tsv/tsv.hpp"
+#include "common.hpp"
+#include "tsv/tsv.hpp"
 using namespace Common_sp;
 
 #include <ftw.h>
