@@ -48,7 +48,7 @@ namespace
 {
 	
 	
-struct ThisApplication : Application
+struct ThisApplication final : Application
 {
   ThisApplication ()
     : Application ("Convert ORFs into proteins")
@@ -81,7 +81,7 @@ struct ThisApplication : Application
 	    dna. qc ();
 	    size_t translationStart = 0;
 	    Peptide pep (dna. makePeptide (1, gencode, true, true, translationStart));
-	    ASSERT (translationStart == 0);
+	    QC_ASSERT (translationStart == 0);
 	    pep. name = dna. name;
 	  //trimSuffix (pep. name, ".fr1");
 	    pep. saveText (cout);

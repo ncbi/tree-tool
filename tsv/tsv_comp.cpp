@@ -144,11 +144,13 @@ struct ThisApplication final : Application
     const Vector<TextTable::ColNum> commonCols1 (getCommonCols (t1, t2, missingColNames1));
     cout << "# Columns added: " << missingColNames1. size () << endl;
     save (cout, missingColNames1, '\n');
+    cout << '\n';
 
     StringVector missingColNames2;
     const Vector<TextTable::ColNum> commonCols2 (getCommonCols (t2, t1, missingColNames2));
     cout << "# Columns deleted: " << missingColNames2. size () << endl;
     save (cout, missingColNames2, '\n');
+    cout << '\n';
 
     ASSERT (commonCols1. size () == commonCols2. size ());
         

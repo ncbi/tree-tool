@@ -46,7 +46,7 @@ using namespace Common_sp;
 namespace 
 {
 
-struct ThisApplication : Application
+struct ThisApplication final : Application
 {
   ThisApplication ()
     : Application ("Extract lists of core objects for each cluster made by mds or pca")

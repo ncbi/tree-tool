@@ -199,6 +199,7 @@ struct TextTable : Named
     // Rows where number of columns < header size are added empty values
   static constexpr const char* syn_format {"Column synonyms file with the format: {<main synonym> <eol> {<synonym> <eol>}* {<eol>|<eof>}}*"};
   TextTable () = default;
+  TextTable (const TextTable &other) = default;
   TextTable (bool pound_arg,
              const Vector<Header> &header_arg)
     : pound (pound_arg)
