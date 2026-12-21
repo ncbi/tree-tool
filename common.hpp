@@ -2929,6 +2929,7 @@ StringVector csvLine2vec (const string &line);
 
 template <typename T>
   struct HashSet : unordered_set<T>
+  // Self-extending bucket_count()
   {
   private:
     typedef unordered_set<T> P;
@@ -2960,6 +2961,7 @@ template <typename T>
 
 template <typename Key, typename Value>
   struct HashMap : unordered_map<Key,Value>
+  // Self-extending bucket_count()
   {
   private:
     typedef unordered_map<Key,Value> P;
