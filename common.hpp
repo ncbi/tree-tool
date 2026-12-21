@@ -685,14 +685,14 @@ size_t powInt (size_t a,
 
 // int_dist
 
-typedef size_t int_dist;  
+typedef  unsigned short  int_dist;  
 
 constexpr int_dist int_dist_inf {numeric_limits<int_dist>::max ()};  
   
 inline string int_dist2str (int_dist dist)
   { if (dist == int_dist_inf)
       return "INF";
-    return to_string (dist);
+    return to_string ((int) dist);
   }
   
 int_dist add1 (int_dist d);
@@ -2240,9 +2240,11 @@ template <typename T>
   	void uniq ()
   	  { uniq ([] (const T& a, const T& b) { return a == b; }); }
   	bool checkUniq () const
-  	  { Vector<T> other (*this);
-  	    other. sort ();
-  	    return other. isUniq ();
+  	  { unordered_set<T> h (P::size ());
+        for (const T& t : *this)
+          if (! h. insert (t). second)
+            return false;
+        return true;
   	  }
   	bool addUniq (const T &value)
   	  { if (contains (value))
@@ -2954,7 +2956,7 @@ template <typename T>
       }
   };
 	
-	
+
 
 template <typename Key, typename Value>
   struct HashMap : unordered_map<Key,Value>
