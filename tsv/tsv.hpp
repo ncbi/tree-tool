@@ -347,6 +347,7 @@ private:
   size_t fields {0};
 public:
   bool usePound {true};
+  bool flushP {false};
   
   
   explicit TsvOut (ostream* os_arg,
@@ -356,13 +357,6 @@ public:
 	  , on (os_arg ? new ONumber (*os_arg, precision, scientific) : nullptr)
 	  {}
 	  // !os_arg <=> disabled
-#if 0
-  explicit TsvOut (ostream &os_arg,
-                   streamsize precision = 6,
-	                 bool scientific = false)
-	  : TsvOut (& os_arg, precision, scientific)
-	  {}
-#endif
  ~TsvOut ()
     { if (fields)
         errorExitStr ("TsvOut: unfinished line with " + to_string (fields) + " fields"); 
@@ -393,7 +387,10 @@ public:
   void newLn ()
     { if (! os)
         return;
-      *os << '\n';
+      if (flushP)
+        *os << endl;
+      else
+        *os << '\n';
       if (! lines)
         fields_max = fields;
       lines++;
