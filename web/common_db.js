@@ -29,9 +29,9 @@ const authentication = '\
 
 var str2sql = function (s)  // ??
 {
-  var s1 = '';
+  let s1 = '';
   if (s && s.length)
-    for (var i = 0; i < s.length; i++)
+    for (const i = 0; i < s.length; i++)
       s1 += s[i] == "'" ? "''" : s[i];
   return s1;
 }
@@ -60,9 +60,9 @@ var sqlInjected = function (sql)  // ??
 /*
 var str2html = function (s)
 {
-  var s1 = '';
+  let s1 = '';
   if (s && s.length)
-    for (var i = 0; i < s.length; i++)
+    for (const i = 0; i < s.length; i++)
     {
       c = s[i];
       switch (c)
@@ -195,6 +195,8 @@ var table2select = function (table, defaultVal)
 {
   let s = "<select id='" + table + "'>";
   const rs = query ("select id from " + table + " order by id");
+  if (! defaultVal)
+    s += "<option value='?'>?</option>";
   for (const row_num in rs)
   {
     const row = rs [row_num];
@@ -236,7 +238,7 @@ var query_ = function ( server
 // Returns: map: 0-based numbers as strings -> map (columns -> values)
 //            numbers with very large precision are converted to strings
 {  
-  var rs = [];  
+  let rs = [];  
   if (offline) 
     alert (sql);  
   else
@@ -332,7 +334,7 @@ var query = function ( sql
   
 var check_credentials_ = function (server, dbuser, dbpassword, database)
 {
-  var rs = query_ (server, dbuser, dbpassword, database, 3, "select 1");
+  let rs = query_ (server, dbuser, dbpassword, database, 3, "select 1");
   if (rs.length == 1)
     return true;    
   alert ("Cannot connect to the database " + database + " on the server " + server);
@@ -373,7 +375,7 @@ var dml_ = function ( server
 //        par_<i>: string parameters "@par_<i>" in sql; null is encoded by "@NULL"
 // Return: number of rows affected or -1 if there is an error
 {
-  var count = -1;
+  let count = -1;
   if (offline) 
     alert (sql);  
   else
@@ -429,7 +431,7 @@ var dml_ = function ( server
                   pars += " @par_9: " + par_9;
                 if (par_10 != null)
                   pars += " @par_10: " + par_10;
-                alert (res.msg + "\n\n" + sql + "\n" + pars);
+                alert (res.msg + "\n\n" + sql + "\nwhere:\n" + pars);
               }
               else
                 count = res.count;

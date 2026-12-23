@@ -169,7 +169,7 @@ var numberWithCommas = function (x)
 var int2hex = function (i)
 // Input: i: between 0 and 255
 {
-  var hex = Math.round(i).toString(16);
+  let hex = Math.round(i).toString(16);
   if (hex.length == 1)
     hex = '0' + hex;
   return hex;
@@ -708,7 +708,7 @@ var createPlot = function (plotName, innerHeightFrac_arg, square_arg/*Boolean*/)
   document.writeln("<p><canvas id='" + plotName + "' style=\"border:1px solid #000000;\"></canvas>");
   
   
-  var plot =
+  let plot =
   {
     // init
     canvas: null,
@@ -1187,7 +1187,7 @@ var getMinutes = function ()
 var tickets2url = function (tickets)
 // Input: tickets: space- or comma-separated
 {
-  var s = '';
+  let s = '';
   if (! tickets)
     return s;
   const arr = tickets. replaceAll ('  ', ' '). replaceAll (',', ' '). split (' ');
