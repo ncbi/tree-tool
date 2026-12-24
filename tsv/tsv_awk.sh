@@ -12,4 +12,4 @@ P="$2"
 
 
 head -1 $F
-tail -n +2 $F | awk -F '\t' "$P"
+awk -F '\t' "NR > 1 && $P" $F

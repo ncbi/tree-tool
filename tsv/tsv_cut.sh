@@ -23,8 +23,8 @@ fi
 
 AWKCOL=$( echo $C | sed 's/,/,$/g' | sed 's/^/$/1' )
 
-head -1 $F    | awk -F '\t' '{OFS="\t"; print '$AWKCOL'};' 
-tail -n +2 $F | awk -F '\t' '{OFS="\t"; print '$AWKCOL'};' > $TMP
+head -1 $F | awk -F '\t' '{OFS="\t"; print '$AWKCOL'};' 
+awk -F '\t' 'NR > 1 {OFS="\t"; print '$AWKCOL'};' $F > $TMP
 if [ $UNIQ == 1 ]; then
   sort -u $TMP | grep -v '^\t*$'
 else

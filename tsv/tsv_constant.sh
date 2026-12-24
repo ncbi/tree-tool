@@ -22,7 +22,7 @@ if grep -x "$COL" $TMP; then
 fi
 
 head -1 $F | sed "s/$/\t$COL/1"
-tail -n +2 $F | awk -F '\t' '{OFS="\t"; print $0, "'$VAL'"};'
+awk -F '\t' 'NR > 1 {OFS="\t"; print $0, "'$VAL'"};' $F
 
 
 rm $TMP*

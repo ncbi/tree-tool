@@ -2,7 +2,7 @@
 THIS=$( dirname $0 )
 source $THIS/../bash_common.sh
 if [ $# -ne 2 ]; then
-  echo "Print row fields in sepaeate rows with headers"
+  echo "Print row fields in separate rows with headers"
   echo "#1: tsv-file name"
   echo "#2: row key"
   exit 1
