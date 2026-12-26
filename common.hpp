@@ -2933,15 +2933,20 @@ template <typename T>
   {
   private:
     typedef unordered_set<T> P;
+    size_t size_max {16};
   public:
     
     
-    HashSet () = default;
     explicit HashSet (size_t size_init)
-      : unordered_set<T> (size_init)
+      : unordered_set<T> (max<size_t> (16, size_init))  // PAR
+      , size_max (P::bucket_count ())
       {}
     
 
+    void rehash (size_t size)
+      { P::rehash (size);
+        size_max = size;
+      }
     bool insert (const T& t)
       { check ();
         return P::insert (t). second;
@@ -2952,8 +2957,12 @@ template <typename T>
       }        
   private:
     void check ()
-      { if ((double) P::size () / (double) P::bucket_count () > 0.7)   // PAR
-          P::rehash (P::bucket_count () * 2);
+      { if (P::size () <= size_max)
+          return;
+        const size_t size_max_old = size_max;
+        rehash (2 * size_max);  // PAR
+        if (size_max_old >= size_max)
+          throwf ("Out of fmemory: " + to_string (size_max_old) + " " + to_string (size_max));  
       }
   };
 	
@@ -2965,15 +2974,20 @@ template <typename Key, typename Value>
   {
   private:
     typedef unordered_map<Key,Value> P;
+    size_t size_max {0};
   public:
     
     
-    HashMap () = default;
     explicit HashMap (size_t size_init)
-      : unordered_map<Key,Value> (size_init)
+      : unordered_map<Key,Value> (max<size_t> (16, size_init))  // PAR
+      , size_max (P::bucket_count ())
       {}
     
 
+    void rehash (size_t size)
+      { P::rehash (size);
+        size_max = size;
+      }
     Value& operator [] (const Key& key)
       { check ();
         return P::operator[] (key);
@@ -2984,8 +2998,12 @@ template <typename Key, typename Value>
       }        
   private:
     void check ()
-      { if ((double) P::size () / (double) P::bucket_count () > 0.7)   // PAR
-          P::rehash (P::bucket_count () * 2);
+      { if (P::size () <= size_max)
+          return;
+        const size_t size_max_old = size_max;
+        rehash (2 * size_max);  // PAR
+        if (size_max_old >= size_max)
+          throwf ("Out of fmemory: " + to_string (size_max_old) + " " + to_string (size_max));  
       }
   };
 
@@ -3001,12 +3019,12 @@ template <typename T>
   public:
     
 
-    Enumerate () = default;
-    explicit Enumerate (size_t n)
-      { reset (n); }
-    void reset (size_t num)
-      { num2elem. clear ();  num2elem. reserve (num);
-        elem2num. clear ();  elem2num. rehash (num);
+    explicit Enumerate (size_t size = 0)
+      : elem2num (size)
+      { num2elem. reserve (size); }
+    void reset (size_t size)
+      { num2elem. clear ();  num2elem. reserve (size);
+        elem2num. clear ();  elem2num. rehash  (size);
       }
     void qc () const
       { if (! qc_on)

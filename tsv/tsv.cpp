@@ -818,8 +818,8 @@ StringVector TextTable::col2values (ColNum col) const
 TextTable::Key::Key (const TextTable &tab,
                      const StringVector &columns)
 : colNums (tab. columns2nums (columns))
+, data (tab. rows. size ())
 {
-  data. rehash (tab. rows. size ());
   StringVector values;  
   FFOR (RowNum, i, tab. rows. size ())
   {
@@ -843,8 +843,8 @@ TextTable::Key::Key (const TextTable &tab,
 TextTable::Index::Index (const TextTable &tab,
                          const StringVector &columns)
 : colNums (tab. columns2nums (columns))
+, data (tab. rows. size ())
 {
-  data. rehash (tab. rows. size ());
   StringVector values;  
   FFOR (RowNum, i, tab. rows. size ())
   {
