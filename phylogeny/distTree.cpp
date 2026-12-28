@@ -3068,7 +3068,7 @@ bool Image::apply ()
 {
   if (! tree)
     return false;
-    
+
   subgraph. qc ();
   
   
