@@ -2954,7 +2954,17 @@ template <typename T>
     bool insert (T&& t)
       { check ();
         return P::insert (std::move (t)). second;
-      }        
+      } 
+    HashSet<T> operator<< (const T& t)
+      { insert (t);
+        return *this;
+      }
+    HashSet<T> operator<< (T&& t)
+      { insert (std::move (t));
+        return *this;
+      }
+    bool contains (const T& t) const
+      { return Common_sp::contains (*this, t); }
   private:
     void check ()
       { if (P::size () <= size_max)
