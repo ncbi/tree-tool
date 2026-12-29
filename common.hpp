@@ -3147,8 +3147,8 @@ template <typename T>
 template <typename T>
   struct Queue
   {
-    const List<const T*> q;
   private:
+    const List<const T*> q;
     typedef bool& (*GetFlag) (T &item);
       // Return: <=> in q
     const GetFlag getFlag {nullptr};
@@ -3163,6 +3163,10 @@ template <typename T>
     // Time: O(1)
     bool empty () const
       { return q. empty (); }
+    size_t size () const
+      { return q. size (); }
+    List<const T*> getList () const
+      { return q; } 
     bool push (T* item)
       { assert (item);
         bool& f = getFlag (*item);
