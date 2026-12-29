@@ -99,3 +99,10 @@ function differ
 }
 
 
+function check_var
+{
+  local V="$1"
+  if [ -z "$V" ]; then
+    error "Variable $V is empty"
+  fi
+}
