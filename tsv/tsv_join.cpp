@@ -68,10 +68,10 @@ struct ThisApplication final : Application
 		const string tab2FName   = getArg ("tsv2");
 		const string synFName    = getArg ("syn");
 		const bool   leftjoin    = getFlag ("left");
-    const bool   remove      = getFlag ("remove");  
+    const bool   removeP     = getFlag ("remove");  
     const string commonFName = getArg ("common");
     
-    QC_IMPLY (remove, ! leftjoin);
+    QC_IMPLY (removeP, ! leftjoin);
 		
 
     const TextTable t1 (tab1FName, synFName);
@@ -124,7 +124,7 @@ struct ThisApplication final : Application
     tOut. name = "Output";
     {
       Vector<TextTable::ColNum> addedColNums;
-      if (! remove)
+      if (! removeP)
         FOR (TextTable::ColNum, colNum, t2. header. size ())
         {
           const TextTable::Header& h = t2. header [colNum];
@@ -150,7 +150,7 @@ struct ThisApplication final : Application
         if (const Vector<TextTable::RowNum>* rowNums2 = index. find (indexValues))
         {
           ASSERT (! rowNums2->empty ());
-          if (! remove)
+          if (! removeP)
             for (TextTable::RowNum rowNum2 : *rowNums2)
             {
               t2. colNumsRow2values (addedColNums, rowNum2, values2);
@@ -161,7 +161,7 @@ struct ThisApplication final : Application
         }
         else 
         {
-          if (remove || leftjoin)
+          if (removeP || leftjoin)
           {
             tOut. rows << std::move (t1. rows [rowNum1]);
             if (leftjoin)
