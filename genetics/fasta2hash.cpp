@@ -131,6 +131,7 @@ struct ThisApplication final : Application
     const string target_seq    =               getArg ("target_seq");
     QC_ASSERT (! out. empty ()); 
     QC_IMPLY (cds, ! segment);
+    QC_IMPLY (pseudo, ! cds);
     QC_IMPLY (kmer, ! segment);
     QC_IMPLY (translate, cds);
     QC_IMPLY (reduce, ! cds || translate);
