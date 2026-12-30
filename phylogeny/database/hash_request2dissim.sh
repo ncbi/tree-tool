@@ -25,7 +25,7 @@ function pair2file
 {
   local N=$1
   cut -f $N $PAIRS > $TMP.$N
-  $THIS/../../file2hash $TMP.$N -file -append | awk '{printf "'$DIR'/%s/%s/%s.'$TYPE'\n", $1, $2, $2};' > $TMP.out.$N
+  $THIS/../../name2hash $TMP.$N -file -append | awk '{printf "'$DIR'/%s/%s/%s.'$TYPE'\n", $1, $2, $2};' > $TMP.out.$N
 }
 
 

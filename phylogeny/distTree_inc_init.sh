@@ -10,7 +10,7 @@ if [ $# -ne 13 ]; then
   echo "#5: dissim_boundary (> 0 or NAN)"
   echo "#6: genogroup_barrier (> 0 or NAN)"
   echo "#7: complete path to a 'phenotype' directory or ''"
-  echo "#8: large (0/1): 1 - files in #1/new/ and #7/ are grouped into subdirectories named file2hash(<file name>)"
+  echo "#8: large (0/1): 1 - files in #1/new/ and #7/ are grouped into subdirectories named name2hash(<file name>)"
   echo "#9: object2closest.sql (0/1): 1 - object2closest.sh queries an SQL database and the number of concurrent connections is restricted to 30"
   echo "#10: SQL server name or ''"
   echo "#11: database name on the SQL server or ''"

@@ -23,7 +23,6 @@ ALL=	\
   dir_size \
   effectiveSize \
   extractPairs \
-  file2hash \
   fstream_test \
   graph_test \
   gzip_test \
@@ -33,6 +32,7 @@ ALL=	\
   mergePairs \
   min_spanning_forest \
   multilist2subset \
+  name2hash \
 	numeric_test \
   objHash_find \
   random_words \
@@ -121,12 +121,6 @@ extractPairs:	$(extractPairsOBJS)
 	$(CXX) -o $@ $(extractPairsOBJS) $(LIBS)
 	$(ECHO)
 
-file2hash.o:  $(COMMON_HPP)  
-file2hashOBJS=file2hash.o $(CPP_DIR)/common.o
-file2hash:	$(file2hashOBJS)
-	$(CXX) -o $@ $(file2hashOBJS) $(LIBS)
-	$(ECHO)
-
 fstream_test.o: $(COMMON_HPP)  
 fstream_testOBJS=fstream_test.o $(CPP_DIR)/common.o
 fstream_test: $(fstream_testOBJS)
@@ -179,6 +173,12 @@ multilist2subset.o:  $(COMMON_HPP)
 multilist2subsetOBJS=multilist2subset.o $(CPP_DIR)/common.o
 multilist2subset:  $(multilist2subsetOBJS)
 	$(CXX) -o $@ $(multilist2subsetOBJS) $(LIBS)
+	$(ECHO)
+
+name2hash.o:  $(COMMON_HPP)  
+name2hashOBJS=name2hash.o $(CPP_DIR)/common.o
+name2hash:	$(name2hashOBJS)
+	$(CXX) -o $@ $(name2hashOBJS) $(LIBS)
 	$(ECHO)
 
 ncurses_key_test.o: $(COMMON_HPP) $(CPP_DIR)/ncurses.hpp

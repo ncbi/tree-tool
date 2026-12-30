@@ -24,8 +24,8 @@ TMP=$( mktemp )
 NAME1=$( basename $ASM1 )
 NAME2=$( basename $ASM2 )
 
-HASH1=$( $THIS/../../file2hash $NAME1 )
-HASH2=$( $THIS/../../file2hash $NAME2 )
+HASH1=$( $THIS/../../name2hash $NAME1 )
+HASH2=$( $THIS/../../name2hash $NAME2 )
 
 $THIS/../../setIntersect.sh $GENOME_DIR/$HASH1/$NAME1/$NAME1.hash-PRT $GENOME_DIR/$HASH2/$NAME2/$NAME2.hash-PRT 1 > $TMP.hash_common
 wc -l $TMP.hash_common

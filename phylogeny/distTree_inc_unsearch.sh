@@ -13,7 +13,7 @@ OBJ=$2
 
 H=""
 if [ -e $INC/large ]; then
-  H=$( $THIS/../file2hash $OBJ )
+  H=$( $THIS/../name2hash $OBJ )
   H="$H/"
 fi
 touch $INC/new/$H$OBJ

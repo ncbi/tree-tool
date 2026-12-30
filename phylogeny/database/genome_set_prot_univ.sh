@@ -16,7 +16,7 @@ SUF=$3
 # $F
 H=""
 if [ $LARGE -eq 1 ]; then
-  H=$( $THIS/../../file2hash $G )
+  H=$( $THIS/../../name2hash $G )
 fi
 F=genome/$H/$G/$G.prot-univ
 

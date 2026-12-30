@@ -13,7 +13,7 @@ G=$1
 TMP=$( mktemp )
 
 
-H=$( $THIS/../../file2hash $G )
+H=$( $THIS/../../name2hash $G )
 
 grep -v '^#' genome/$H/$G/$G.busco.tsv | cut -f 1,2 > $TMP
 C=$( awk -F '\t' '$2 == "Complete"'   $TMP | cut -f 1 | sort -u | wc -l )

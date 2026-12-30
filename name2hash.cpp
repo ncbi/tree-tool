@@ -1,4 +1,4 @@
-// file2hash.cpp
+// name2hash.cpp
 
 /*===========================================================================
 *
@@ -64,13 +64,13 @@ void process (const string &name,
 struct ThisApplication final : Application
 {
   ThisApplication ()
-    : Application ("Print file hash class 0.." + to_string (small_hash_class_max - 1) + " for small hashes or 0.." 
+    : Application ("Print name hash class 0.." + to_string (small_hash_class_max - 1) + " for small hashes or 0.." 
                                                + to_string (large_hash_class_max - 1) + " for large hashes")
     {
       version = VERSION;
-      addPositional ("name", "File name");
+      addPositional ("name", "Name");
       addFlag ("file", "<file> is a file with names");
-      addFlag ("append", "Append the file name");
+      addFlag ("append", "Append the name");
       addFlag ("large_hash", "Large hash class");
     }
 

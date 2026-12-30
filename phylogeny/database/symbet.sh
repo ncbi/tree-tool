@@ -24,7 +24,7 @@ function prepare
   ASM=$1
   OUT=$2
   #
-  H=$( $THIS/../../file2hash $ASM )
+  H=$( $THIS/../../name2hash $ASM )
   DIR=$GENOME/$H/$ASM
   gunzip $DIR/$ASM.prot.gz -c > $TMP.fa
   cut -f 1 $DIR/$ASM.univ > $TMP.univ

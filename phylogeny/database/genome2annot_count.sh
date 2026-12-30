@@ -10,6 +10,6 @@ G=$1
 SUF=$2
 
 
-H=$( $THIS/../../file2hash $G )
+H=$( $THIS/../../name2hash $G )
 N=$( < genome/$H/$G/$G.hash-$SUF  wc -l )
 echo $G $N

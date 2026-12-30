@@ -17,8 +17,8 @@ TYPE=$4
 OUT="$5"
 
 
-H1=$( $THIS/../../file2hash $G1 )
-H2=$( $THIS/../../file2hash $G2 )
+H1=$( $THIS/../../name2hash $G1 )
+H2=$( $THIS/../../name2hash $G2 )
 F1=$DIR/$H1/$G1/$G1.hash-$TYPE
 F2=$DIR/$H2/$G2/$G2.hash-$TYPE
 N1=$( < $F1  wc -l )

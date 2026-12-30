@@ -13,7 +13,7 @@ ASM=$1
 
 LOG=$PWD/log/$ASM
 
-HASH=$( $THIS/../../file2hash $ASM )
+HASH=$( $THIS/../../name2hash $ASM )
 cd genome/$HASH/$ASM/
 
 if [ ! -e $ASM.prot ]; then
