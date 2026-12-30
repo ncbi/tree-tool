@@ -39,6 +39,7 @@ work $CPP_DIR/phylogeny
 #work $CPP_DIR/phylogeny/database
 work $CPP_DIR/tsv
 work $CPP_DIR/web
+work $CPP_DIR/wgMLST
 work $CPP_DIR/xml
 
 
