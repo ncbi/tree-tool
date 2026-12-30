@@ -120,7 +120,7 @@ struct ThisApplication final : Application
     const TextTable::Index index (t2, commonCols);        
 
 
-    TextTable tOut (t1. pound, t1. header);
+    TextTable tOut (t1. pound, t1. header);  // --> TsvOut ??!
     tOut. name = "Output";
     {
       Vector<TextTable::ColNum> addedColNums;
