@@ -92,7 +92,8 @@ struct ThisApplication final : Application
   	// Input
 	  addPositional ("in", "Multi-FASTA file");
 	  addKey ("gene_finder", "Gene finder used to find CDSs: " + gene_finders. toString (", "));
-	  addFlag ("cds", "Are input sequences CDSs? If not then proteins");
+	  addFlag ("cds", "Input sequences are CDSs, otherwise proteins");
+	  addFlag ("pseudo", "Input protein sequences may be pseudogenes");
 	  addFlag ("segment", "Sequences are not full-length");  
 	  addFlag ("translate", "Translate CDSs to proteins");
 	  addFlag ("reduce", "Reduce 20 amino acids to 13 characters");
@@ -115,6 +116,7 @@ struct ThisApplication final : Application
     const string in            =               getArg ("in");  
     const string gene_finder   =               getArg ("gene_finder");
     const bool cds             =               getFlag ("cds");
+    const bool pseudo          =               getFlag ("pseudo");
     const bool segment         =               getFlag ("segment");
     const bool translate       =               getFlag ("translate");
     const bool reduce          =               getFlag ("reduce");
@@ -210,6 +212,7 @@ struct ThisApplication final : Application
     		{
   		    Peptide pep (f, 1000, false);  // PAR
   		    seqId = pep. getId ();
+  		    pep. pseudo = pseudo;
   		    pep. qc ();
   		    if (! segment)
   		    {
@@ -226,7 +229,7 @@ struct ThisApplication final : Application
   		    QC_IMPLY (! segment, pep. seq. front () == 'M');
   		    if (pep. getXs () > ambig)
   		      continue;
-  		    if (contains (pep. seq, '*'))
+  		    if (! pep. pseudo && contains (pep. seq, '*'))
   		      throw runtime_error ("Protein " + pep. name + " contains a stop codon");
    	      pep. name += " " + to_string (str_hash (pep. seq));
   		    if (protF)
