@@ -200,7 +200,7 @@ struct ThisApplication final : Application
     }
 		if (targetStart >= targetStop)
 		  throw runtime_error ("No alignment");
-		cout << "ref_match: " << targetStart + 1 << ' ' << targetStop << endl;
+		cout << "ref_match: " << targetStart + 1 << ' ' << targetStop << '\n';
   		
 
 		if (! mutFName. empty ())
@@ -239,7 +239,7 @@ struct ThisApplication final : Application
     		      if (   noambig == no_index 
     		          || (! mut. ambig && ambigClear (align->sparse1, mismatchStart, len, noambig, aa))
     		         )
-    		      f << mut. geneMutation << endl;
+    		      f << mut. geneMutation << '\n';
     		    }
   		      mismatchStart = no_index;
   		      refStart = no_index;
@@ -258,7 +258,7 @@ struct ThisApplication final : Application
     }
 
 
-    cout << endl;
+    cout << '\n';
     align->printStats (cout);
     align->printDistances (cout);
     if (printAlignment)

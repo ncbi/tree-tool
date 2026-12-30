@@ -78,9 +78,9 @@ struct ThisApplication : Application
         prog ();
         findSplit (s);
         trim (s);
-        ofs << "ACC\t" << s << endl;
+        ofs << "ACC\t" << s << '\n';
       }
-      ofs << li. line << endl;
+      ofs << li. line << '\n';
     }
   }
 };

@@ -64,7 +64,7 @@ void test_write (const char data [],
       ofile. write (data, BUFFER_SIZE);
       n += BUFFER_SIZE;
     }
-    cout << "Bytes written: " << n << endl;
+    cout << "Bytes written: " << n << '\n';
   }
 }
 #endif
@@ -256,7 +256,7 @@ struct ThisApplication final : Application
         cout << n << ' ';
       }    
 
-      cout << endl;
+      cout << '\n';
     }
 
     {

@@ -116,44 +116,6 @@ bool isStopCodon (const char triplet [3])
 
 
 
-#if 0  
-// not used
-bool hasSynonymy (const char triplet [3])
-{
-  switch (triplet [0])
-  {
-    case 'A':
-      switch (triplet [1])
-      {
-        case 'T': return false;  // ATA Ile, Met
-        default:  return true;
-      }
-    case 'T':
-      switch (triplet [1])
-      {
-        case 'A':
-          switch (triplet [2])
-          {
-            case 'A': return false;  // stop codon
-            case 'G': return false;  // stop codon
-            default:  return true;
-          }
-        case 'G':
-          switch (triplet [2])
-          {
-            case 'A': return false;  // srop codon
-            case 'G': return false;  // Trp
-            default:  return true;
-          }
-        default: return true;
-      }
-    default: return true;
-  } 
-}
-#endif
-
-
-
 bool hasRedundant3 (const char triplet [3])
 {
   switch (triplet [0])
@@ -336,7 +298,7 @@ public:
         if (c. orfLen && c. toCount)
           cout << ' ' << i + 1;
       }
-      cout << endl;
+      cout << '\n';
     }
 };
 
@@ -396,7 +358,7 @@ private:
       ASSERT (windowMismatches <= windowSize);
       if (windowMismatches < window_mismatches_max)
         continue;
-    //cout << "density at: " << i + 1 << endl;
+    //cout << "density at: " << i + 1 << '\n';
       for (size_t j = i + windowSize; j + 2 * windowSize > i; j--)
       {
         if (j < dense. size ())
@@ -431,12 +393,12 @@ private:
     {
       k++;
       p *= lambda / (Real) k;
-    //cout << "Poisson[" << k << "] = " << p << endl; 
+    //cout << "Poisson[" << k << "] = " << p << '\n'; 
     }
     ASSERT (p >= 0);
     ASSERT (p < 1);
     ASSERT (k <= windowSize + 1);
-  //cout << lambda << ' ' << k << endl;  
+  //cout << lambda << ' ' << k << '\n';  
     return k;
   }
 public:
@@ -587,7 +549,7 @@ struct Hsp
          << ' ' << jukesCantor ()
          << ' ' << jc_ave ()
          << ' ' << jc_sd ()
-         << endl;
+         << '\n';
     }
 
 
@@ -715,13 +677,13 @@ Print: <jc_whole> [<jc_ave> <jc_sd/jc_ave>] <jc_cluster_ave>")
         for (size_t i = 0; i + pieceLen <= length; i += pieceLen)  // tail is ignored; different results if pieceLen = 10000 ??
         {
         #if 0
-          cout << endl;
+          cout << '\n';
           for (size_t j = i; j < i + pieceLen && j < length; j++) 
             cout << seg [0]. seq [j];
-          cout << endl;
+          cout << '\n';
           for (size_t j = i; j < i + pieceLen && j < length; j++) 
             cout << seg [1]. seq [j];
-          cout << endl;
+          cout << '\n';
         #endif
           size_t nidentAl = 0;
           size_t len = 0;
@@ -747,15 +709,7 @@ Print: <jc_whole> [<jc_ave> <jc_sd/jc_ave>] <jc_cluster_ave>")
                 nidentAl++;
               //cout << 1;  
               }
-            #if 0
-              else
-                cout << 0; 
-            #endif
             }
-          #if 0
-            else
-              cout << ' ';
-          #endif
           #ifdef INTERVAL_STAT
             if (seg [0]. seq [j] != seg [1]. seq [j])
               intervalMismatches++;
@@ -770,23 +724,9 @@ Print: <jc_whole> [<jc_ave> <jc_sd/jc_ave>] <jc_cluster_ave>")
               intervalPos++;
           #endif
           }
-        #if 0
-          cout << endl;  
-          exit (2); 
-        #endif
           for (const bool b : {false, true})
           {
-          #if 0
-            cout << "Before: ";
-            pieces [b]. saveName (cout);
-            cout << "  by " << segLen [b] << "  "; 
-          #endif
             pieces [b]. setRelEnd (segLen [b]);
-          #if 0
-            cout << "  After: ";
-            pieces [b]. saveName (cout);
-            cout << "   ";
-          #endif
             pieces [b]. qc ();
           }
           if (len >= 100)  // PAR
@@ -829,7 +769,7 @@ Print: <jc_whole> [<jc_ave> <jc_sd/jc_ave>] <jc_cluster_ave>")
           s      +=  jc       * (Real) hsp. len;
           s2     += (jc * jc) * (Real) hsp. len;
         }
-      //cout << hsp. nident << ' ' << hsp. len << endl;  
+      //cout << hsp. nident << ' ' << hsp. len << '\n';  
       }
       const Real ani = (Real) nident / (Real) len;
       const Real jc_whole = jukesCantor (ani, p_chance);
@@ -847,44 +787,6 @@ Print: <jc_whole> [<jc_ave> <jc_sd/jc_ave>] <jc_cluster_ave>")
   //if (cut)
     {
       sort (hsps. begin (), hsps. end (), compareMatches);
-    #if 0  // A little better for Mycobacterium tuberculosis group 
-      size_t cluster_start = 0;
-      size_t cluster_stop = 0;
-      {
-        Real jc_range_min = (Real) len;
-        size_t i = 0;
-        size_t clusterLen = 0;
-        for (size_t j = 0; j < hsps. size (); j++)
-        {
-          const Hsp& hsp2 = hsps. at (j);
-          clusterLen += hsp2. len;
-          while ((Real) clusterLen / (Real) len >= 0.75)  // PAR
-          {
-            const Hsp& hsp1 = hsps. at (i);
-            const Real jc_range =   hsp2. jukesCantor () 
-                                    - hsp1. jukesCantor ();
-            if (jc_range_min > jc_range)
-            {
-              jc_range_min = jc_range;
-              cluster_start = i;
-              cluster_stop  = j;
-            }
-            clusterLen -= hsp1. len;
-            i++;
-          }
-        }
-      }
-      // Cluster average
-      size_t clusterLen = 0;
-      Real s = 0;
-      for (size_t i = cluster_start; i <= cluster_stop; i++)
-      {
-        const Hsp& hsp = hsps. at (i);
-        clusterLen += hsp. len;
-        s += hsp. jukesCantor () * (Real) hsp. len;
-      }
-      const Real jc_cluster_ave = s / (Real) clusterLen;
-    #else
       const Hsp* prev = nullptr;
       for (Hsp& hsp : hsps)
       {
@@ -903,22 +805,21 @@ Print: <jc_whole> [<jc_ave> <jc_sd/jc_ave>] <jc_cluster_ave>")
       while (stop > 0 && hsps [stop]. isOutlier (4.0))  // PAR
         stop--;
       if (verbose ())
-        cout << endl << "jc_max = " << stop << ' ' << hsps [stop]. jukesCantor () << endl; 
+        cout << '\n' << "jc_max = " << stop << ' ' << hsps [stop]. jukesCantor () << '\n'; 
       const Real jc_cluster_ave = hsps [stop]. jc_ave ();  
       ASSERT (jc_cluster_ave >= 0);   
-    #endif
       cout << ' ' << jc_cluster_ave;
     }
-    cout << endl;
+    cout << '\n';
 
 
     if (cut && printMatches)
       for (const auto& it : pair2num)
-        cout << it. first. first << ' ' << it. first. second << ' ' << it. second << endl;
+        cout << it. first. first << ' ' << it. first. second << ' ' << it. second << '\n';
         
   #ifdef INTERVAL_STAT
     for (size_t i = 0; i <= intervalLen; i++)
-      cout << i << ' ' << intervalMatches [i] << endl;
+      cout << i << ' ' << intervalMatches [i] << '\n';
   #endif
   }
 };

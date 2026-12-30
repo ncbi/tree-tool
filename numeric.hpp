@@ -468,7 +468,7 @@ struct WeightedMeanVar
     { os         << weightedSum 
          << '\t' << weightedSum2 
          << '\t' << weights
-         << endl; 
+         << '\n'; 
     }
   void add (Real x,
             Real weight = 1.0);

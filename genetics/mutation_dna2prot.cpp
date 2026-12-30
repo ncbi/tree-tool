@@ -222,8 +222,8 @@ struct ThisApplication final : Application
           if (! annot. overlap (dnaMut))
             continue;
           if (verbose ())
-            cout << annot << endl
-                 << dnaMut << endl;
+            cout << annot << '\n'
+                 << dnaMut << '\n';
           overlappedAnnots << & annot;
           const Mutation dnaMutTrimmed (annot. trimMutation (dnaMut));
           if (dnaMutTrimmed. reference == dnaMutTrimmed. allele)  // Not a mutation
@@ -296,7 +296,7 @@ struct ThisApplication final : Application
             {
               if (printDnaMut)
                 cout << dnaMut << '\t';
-              cout << protMut << endl;
+              cout << protMut << '\n';
             }
           protMut_prev = protMut;
         }
@@ -308,7 +308,7 @@ struct ThisApplication final : Application
           for (const Annot* annot : overlappedAnnots)
             add (s, ",", annot->name);
           ASSERT (! s. empty ());
-          cout << dnaMut << '\t' << s << endl;
+          cout << dnaMut << '\t' << s << '\n';
         }
       }
     }

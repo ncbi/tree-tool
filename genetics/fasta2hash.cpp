@@ -78,7 +78,7 @@ void addHash (const string &s,
   if (   targetSeqF
       && targetHashes. containsFast (h)
      )
-  	*targetSeqF << seqId << endl;
+  	*targetSeqF << seqId << '\n';
 }
   
 
@@ -144,7 +144,7 @@ struct ThisApplication final : Application
       LineInput f (target_hashes);  
   	  while (f. nextLine ())
     	  targetHashes << str2<size_t> (f. line);
-    	cout << "# Target hashes: " << targetHashes. size () << endl;
+    	cout << "# Target hashes: " << targetHashes. size () << '\n';
     }
     targetHashes. sort ();
     QC_ASSERT (targetHashes. isUniq ());
@@ -249,28 +249,28 @@ struct ThisApplication final : Application
           }
         else
           if (named)
-            fOut << seqId << '\t' << str_hash (s) << endl;
+            fOut << seqId << '\t' << str_hash (s) << '\n';
           else
             addHash (s, seqId, hashes, targetHashes);
 	    }
     }
-    cout << "Good sequences: " << sequences << endl;
+    cout << "Good sequences: " << sequences << '\n';
       
     if (! named)
     {
-      cout << "All hashes: " << hashes. size () << endl;
+      cout << "All hashes: " << hashes. size () << '\n';
       hashes. sort ();
       hashes. uniq ();
-      cout << "Unique hashes: " << hashes. size () << endl;    
+      cout << "Unique hashes: " << hashes. size () << '\n';    
       if (hashes_max)
       {
         const size_t size = min (hashes. size (), hashes_max);
         FOR (size_t, i, size)
-          fOut << hashes [i] << endl;
+          fOut << hashes [i] << '\n';
       }
       else
         for (const size_t h : hashes)
-          fOut << h << endl;
+          fOut << h << '\n';
     }
   }  
 };

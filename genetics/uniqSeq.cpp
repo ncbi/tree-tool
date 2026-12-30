@@ -129,7 +129,7 @@ struct ThisApplication : Application
           ASSERT (! s. empty ());
           if (first. empty ())
             first = s;
-          *pairF << s << '\t' << first << endl;
+          *pairF << s << '\t' << first << '\n';
         }
       }
 		}

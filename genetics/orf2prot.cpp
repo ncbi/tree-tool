@@ -100,7 +100,7 @@ struct ThisApplication final : Application
 	      if (pep. seq [0] != 'm')
 	        err += "\tno start codon";
 	      if (! err. empty ())
-          *fOut << pep. name << err << endl;
+          *fOut << pep. name << err << '\n';
 	    }
 	  }
   }

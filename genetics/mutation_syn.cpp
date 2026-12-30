@@ -64,8 +64,8 @@ void process (const Mutation &mut,
 
   if (verbose ())
   {
-    cout << gapS << endl;  
-    cout << fullS << endl;  
+    cout << gapS << '\n';  
+    cout << fullS << '\n';  
   }
 
   bool toFix = false;
@@ -93,7 +93,7 @@ void process (const Mutation &mut,
       cout << str2upper (fullS. substr (start, gapLen), ! mut. prot)
            << pos 
            << "del";
-    cout << endl;
+    cout << '\n';
   }
   
   for (;;)
@@ -124,7 +124,7 @@ void process (const Mutation &mut,
       cout << str2upper (fullS. substr (start, gapLen), ! mut. prot)
            << pos 
            << "del";
-    cout << endl;
+    cout << '\n';
   }
 }
 

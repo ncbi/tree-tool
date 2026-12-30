@@ -85,7 +85,7 @@ Text of query unifying with \"<\" variable_tag \">\" column_name \"</\" variable
       const string fName ("xml_find_target.xml");
       Xml::TextFile f (fName, "XML");  
       target->saveXml (f);
-      cerr << "XML file " << strQuote (fName) << " is saved" << endl;
+      cerr << "XML file " << strQuote (fName) << " is saved" << '\n';
     }
 
 	  VectorOwn<Xml_sp::Data> queryMarkupDeclarations;
@@ -97,7 +97,7 @@ Text of query unifying with \"<\" variable_tag \">\" column_name \"</\" variable
       const string fName ("xml_find_query.xml");
       Xml::TextFile f (fName, "XML");  
       query->saveXml (f);
-      cerr << "XML file " << strQuote (fName) << " is saved" << endl;
+      cerr << "XML file " << strQuote (fName) << " is saved" << '\n';
     }
           
     TextTable tt (target->unify (*query, rowTag, variableTag));  

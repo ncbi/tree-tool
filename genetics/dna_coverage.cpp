@@ -270,7 +270,7 @@ void reportSubjects (const string &qseqid,
           /*12*/ << '\t' << double (scoverage_sum) / double (slen_sum) * 100.0
           /*13*/ << '\t' << sseqids. size ()        
           /*14*/ << '\t' << sseqids. toString (" ");        
-        cout << endl;
+        cout << '\n';
       }
       break;
       
@@ -299,7 +299,7 @@ void reportSubjects (const string &qseqid,
             hsp. saveText (cout);
             cout << '\t' << (double) hsp. qLen () / (double) qlen * 100.0
                  << '\t' << (double) hsp. sLen () / (double) slen * 100.0;
-            cout << endl;
+            cout << '\n';
           }
         }
       }
@@ -411,7 +411,7 @@ all: report all covered segments", "all");
       default: 
         NEVER_CALL;
     }
-    cout << endl;
+    cout << '\n';
     
     
     if (inFName. empty ())
@@ -429,7 +429,7 @@ all: report all covered segments", "all");
       {
         replace (f. line, ' ', '_');  // For stitle processing
         if (verbose (-1))
-          cerr << f. line << endl;
+          cerr << f. line << '\n';
         istringstream iss (f. line);
         size_t length, nident, qstart, qend, qlen, sstart, send, slen;
         slen = 0;

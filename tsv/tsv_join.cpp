@@ -103,15 +103,15 @@ struct ThisApplication final : Application
       }
       if (commonFName. empty ())
       {
-        cerr << "Common columns:" << endl;
+        cerr << "Common columns:" << '\n';
         save (cerr, commonCols, '\n');
-        cerr << endl;
+        cerr << '\n';
       }
       else
       {
         OFStream f (commonFName);
         save (f, commonCols, '\n');
-        f << endl;
+        f << '\n';
       }
     }
     ASSERT (commonCols. size () <= t1. header. size ());

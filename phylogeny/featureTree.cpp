@@ -218,7 +218,7 @@ void Phyl::qc () const
 		    if (! eqReal (weight_ [i] [j], weight [i] [j], 1e-3))
 		    {
 		    	ONumber oNum (cout, 5, false);
-		      cout << getName () << ": w[" << (int) i << "][" << (int) j << "]=" << weight_ [i] [j] << " " << weight [i] [j] << endl;
+		      cout << getName () << ": w[" << (int) i << "][" << (int) j << "]=" << weight_ [i] [j] << " " << weight [i] [j] << '\n';
 		    	ERROR;
 		    }
 	}
@@ -332,12 +332,12 @@ float Phyl::getDistance () const
 #ifndef NDEBUG
   if (d == inf)
   {
-  	cout << getName () << "  " << endl;
+  	cout << getName () << "  " << '\n';
   	saveContent (cout);
-  	cout << endl;
+  	cout << '\n';
   	for (const bool i : {false, true})
     	for (const bool j : {false, true})
-	  	  cout << "weight [" << (int) i << "][" << (int) j << "] = " << weight [i] [j] << endl;
+	  	  cout << "weight [" << (int) i << "][" << (int) j << "] = " << weight [i] [j] << '\n';
   	ERROR;
   }
 #endif
@@ -380,13 +380,13 @@ float Phyl::getPooledDistance () const
   
   if (! (d >= 0))
   {
-    cout << getName () << " " << d << endl;
+    cout << getName () << " " << d << '\n';
   	for (const bool thisCore : {false, true})
     	for (const bool parentCore : {false, true})
-        cout << "parent2corePooled [" << (int) thisCore << "] [" << (int) parentCore << "] = " << parent2corePooled [thisCore] [parentCore] << endl;
+        cout << "parent2corePooled [" << (int) thisCore << "] [" << (int) parentCore << "] = " << parent2corePooled [thisCore] [parentCore] << '\n';
   	for (const bool thisCore : {false, true})
     	for (const bool parentCore : {false, true})
-        cout << "feature2weight ["    << (int) thisCore << "] [" << (int) parentCore << "] = " << feature2weight (thisCore, parentCore) << endl;
+        cout << "feature2weight ["    << (int) thisCore << "] [" << (int) parentCore << "] = " << feature2weight (thisCore, parentCore) << '\n';
     ERROR;
   }
   return d;
@@ -1201,11 +1201,11 @@ void Genome::qc () const
 	if (getFeatureTree (). coreSynced && coreNonSingletons < getCoreSize ())
 	{
 	  saveText (cout);
-	  cout << endl;
-	  cout << coreNonSingletons << ' ' << getCoreSize () << ' ' << singletons. size () << endl;
+	  cout << '\n';
+	  cout << coreNonSingletons << ' ' << getCoreSize () << ' ' << singletons. size () << '\n';
     FFOR (size_t, i, getFeatureTree (). features. size ())
       if (core [i])
-      	cout << getFeatureTree (). features [i]. name << endl;
+      	cout << getFeatureTree (). features [i]. name << '\n';
 	  ERROR;
 	}
 */
@@ -1506,9 +1506,9 @@ bool ChangeTo::better (const Change* other) const
   if (to == c->to)
   {
  	  saveText (cout);
- 	  cout << endl;
+ 	  cout << '\n';
  	  other->saveText (cout);
- 	  cout << endl;    
+ 	  cout << '\n';    
     ERROR;
   }
   return to->index_init < c->to->index_init;
@@ -2257,7 +2257,7 @@ FeatureTree::FeatureTree (const string &treeFName,
     }
     features. ascending = etrue;
     ASSERT (features. size () == nonSingletons. size ());
-    cerr << "# Features: " << features. size () << endl;
+    cerr << "# Features: " << features. size () << '\n';
   }
   IMPLY (oneFeatureInTree, feature2index. empty ());
   IMPLY (! oneFeatureInTree, feature2index. size () == features. size ());
@@ -2754,7 +2754,7 @@ void FeatureTree::qc () const
   			         << " " << len 
   			       //<< " " << root_->pooledSubtreeDistance 
   			         << " " << root_->getDistance ()
-  			         << endl;
+  			         << '\n';
   			ERROR;
   		}
   	}
@@ -2771,9 +2771,9 @@ void FeatureTree::saveText (ostream& os) const
   {
   	ONumber oN (os, 6, true);  // PAR
     if (! timeOptimWhole ())
-  	  os << timeOptimFracS << timeOptimFrac << endl;
-  	os << lambda0S       << lambda0       << endl;
-  	os << time_initS     << time_init     << endl;
+  	  os << timeOptimFracS << timeOptimFrac << '\n';
+  	os << lambda0S       << lambda0       << '\n';
+  	os << time_initS     << time_init     << '\n';
   }
   
 	Tree::saveText (os); 
@@ -2784,14 +2784,14 @@ void FeatureTree::saveText (ostream& os) const
 #if 0
 void FeatureTree::print (ostream& os) const
 { 
-	os << "TREE" << endl;
+	os << "TREE" << '\n';
 	saveText (os);
 #if 0
   if (! taxNamePrefix. empty ())
   { 
-  	os << endl;
-    os << "Legend:" << endl;
-    os << abbreviationLegend () << endl;
+  	os << '\n';
+    os << "Legend:" << '\n';
+    os << abbreviationLegend () << '\n';
   }
 #endif
 }
@@ -2811,7 +2811,7 @@ void FeatureTree::deleteLeaf (TreeNode* node,
   const Genome* leaf = static_cast <Phyl*> (node) -> asGenome ();
   ASSERT (leaf);
   if (verbose ())
-    cout << "Deleting: " << leaf->getName () << endl;
+    cout << "Deleting: " << leaf->getName () << '\n';
 
   const Phyl* parent_ = static_cast <const Phyl*> (leaf->getParent ());
   ASSERT (parent_);
@@ -2843,43 +2843,43 @@ void FeatureTree::deleteLeaf (TreeNode* node,
 
 void FeatureTree::printInput (ostream& os) const
 {
-  os << "Tree from file: " << inputTreeFName << endl;
+  os << "Tree from file: " << inputTreeFName << '\n';
 	  
   const size_t genomes = root->getLeavesSize ();
-  os << "# Objects:              " << genomes << endl;
-  os << "# Interior nodes:       " << nodes. size () - 2 * genomes << endl;  // Fossil's
-  os << "# Common core features: " << commonCore. size () << endl;
-  os << "# Singleton features:   " << globalSingletonsSize << endl;
-  os << "# Other features:       " << features. size () << endl;
-  os << "Genome size ave.:       " << genomeFeatures_ave << endl;
+  os << "# Objects:              " << genomes << '\n';
+  os << "# Interior nodes:       " << nodes. size () - 2 * genomes << '\n';  // Fossil's
+  os << "# Common core features: " << commonCore. size () << '\n';
+  os << "# Singleton features:   " << globalSingletonsSize << '\n';
+  os << "# Other features:       " << features. size () << '\n';
+  os << "Genome size ave.:       " << genomeFeatures_ave << '\n';
 
-  os << "Time: " << (allTimeZero ? "Not used" : "Used") << endl;
+  os << "Time: " << (allTimeZero ? "Not used" : "Used") << '\n';
   if (allTimeZero)
   {
     if (nominalSingletonIsOptional)
-      os << "Nominal singletons are optional" << endl;
+      os << "Nominal singletons are optional" << '\n';
     if (preferGain)
-      os << "Gains are preferred over losses" << endl;
+      os << "Gains are preferred over losses" << '\n';
   }
   else
   {
   	ONumber oNum (os, 3, true);  // PAR
-    os << "Lambda_0          = " << lambda0 << endl;
-    os << "Initial time      = " << time_init << endl;
-    os << "timeOptimFrac     = " << timeOptimFrac << endl;
+    os << "Lambda_0          = " << lambda0 << '\n';
+    os << "Initial time      = " << time_init << '\n';
+    os << "timeOptimFrac     = " << timeOptimFrac << '\n';
     if (! superRootCore. empty ())
     {
       size_t n = commonCore. size ();
       FFOR (size_t, i, features. size ())
         if (superRootCore [i])
           n++;
-      os << "# Root core features = " << n << endl;
+      os << "# Root core features = " << n << '\n';
     }
   }
   
  	ONumber oNum (os, 0, false);  // PAR
-  os << "Tree length min.  = " << len_min << endl;
-  os << "Tree length       = " << len << endl;
+  os << "Tree length min.  = " << len_min << '\n';
+  os << "Tree length       = " << len << '\n';
 }
 
 
@@ -2942,19 +2942,19 @@ void FeatureTree::optimizeTime ()
 	while (len_old > len + len_delta) 
 	{
 		len_old = len;
-	//cout << "Before: len = " << len << endl;  
+	//cout << "Before: len = " << len << '\n';  
 		setTimeWeight ();
 		setLenGlobal ();
-	//cout << "After:  len = " << len << endl;  
+	//cout << "After:  len = " << len << '\n';  
 		if (verbose ())
 		{
-	  	cout << "len (time optimized) = " << len << endl;
+	  	cout << "len (time optimized) = " << len << '\n';
 			qc ();
 		}
 	#if 0
 		if (timeOptimWhole () && ! leReal (len, len_old + len_delta)) 
 		{
-			cout << len << " " << len_old << endl;
+			cout << len << " " << len_old << '\n';
 			ERROR;
 		}
 	#endif
@@ -3024,7 +3024,7 @@ void FeatureTree::optimizeLambdaTime ()
 	  ONumber oNum (cout, 3, true);  // PAR
 	  cout << "lambda0 = " << lambda0
          << "  len = " << len
-         << endl;
+         << '\n';
   }
 }
 #endif
@@ -3049,7 +3049,7 @@ void FeatureTree::useTime (const string &coreFeaturesFName)
 	if (verbose ())
   	for (const bool i : {false, true})
     	for (const bool j : {false, true})
-        cout << "parent2core[" << (int) i << "][" << (int) j << "]=" << parent2core [i] [j] << endl;
+        cout << "parent2core[" << (int) i << "][" << (int) j << "]=" << parent2core [i] [j] << '\n';
 
   float len_old;  
   float len1 = (float) inf;
@@ -3060,12 +3060,12 @@ void FeatureTree::useTime (const string &coreFeaturesFName)
 
     time_init = coreChange2time (*this, parent2core);
     if (verbose ())
-      cout << "time_init = " << time_init << endl;
+      cout << "time_init = " << time_init << '\n';
     ASSERT (time_init > 0);
   
     lambda0 = getLambda0_commonTime (parent2core, time_init);  
     if (verbose ())
-      cout << "lambda0 = " << lambda0 << endl;
+      cout << "lambda0 = " << lambda0 << '\n';
   
    	for (DiGraph::Node* node : nodes)  
    	{
@@ -3077,10 +3077,10 @@ void FeatureTree::useTime (const string &coreFeaturesFName)
    	
    	len1 = static_cast <const Phyl*> (root) -> getSubtreeLength ();
 	  if (verbose ())  
-	  	cout << "len1 = " << len1 << endl;
+	  	cout << "len1 = " << len1 << '\n';
 		if (! leReal (len1, len_old + len_delta, 1e-3))  // PAR
 		{
-			cout << len1 << " " << len_old << endl;
+			cout << len1 << " " << len_old << '\n';
 			ERROR;
 		}
 	}
@@ -3105,7 +3105,7 @@ void FeatureTree::useTime (const string &coreFeaturesFName)
   len_min = getLength_min ();
 
   if (verbose ())
-    cout << "Use time: on" << endl;
+    cout << "Use time: on" << '\n';
   qc ();
 }
 
@@ -3336,7 +3336,7 @@ bool FeatureTree::applyChanges (VectorOwn<Change> &changes)
 	  if (verbose ())
 	  {
   	  ONumber on (cout, 0, false);
-  	  cout << "len = " << len << endl;
+  	  cout << "len = " << len << '\n';
   	}
 	  IMPLY (first, eqTreeLen (len, len_old - ch->improvement));  // Should be: old improvement ??
 	  if (verbose ())
@@ -3346,7 +3346,7 @@ bool FeatureTree::applyChanges (VectorOwn<Change> &changes)
 	  	setLenGlobal ();
 	  	if (! eqReal (len, len_old1, len_delta)) 
 	  	{
-	  		cout << len << " " << len_old1 << endl;
+	  		cout << len << " " << len_old1 << '\n';
 	  		ch->restore ();
 	  	//setCore ();
 	  	//print (cout);
@@ -3361,8 +3361,8 @@ bool FeatureTree::applyChanges (VectorOwn<Change> &changes)
 	    len = getLength ();
 	    if (verbose ())
 	    {
-  	    cout << "restore" << endl;
-  		  cout << "len = " << len << endl;
+  	    cout << "restore" << '\n';
+  		  cout << "len = " << len << '\n';
   		}
 	  	break;  // ??
 	  }
@@ -3384,14 +3384,14 @@ bool FeatureTree::applyChanges (VectorOwn<Change> &changes)
   	len_old = len;
     optimizeTime (); 
     if (verbose ())
-	    cout << "len = " << len << endl;
+	    cout << "len = " << len << '\n';
   //if (! leReal (len, len_old + len_delta)) 
     if (len > len_old + len_delta)
     {
     #if 0
     	if (timeOptimWhole ())
     	{
-	    	cout << len << " " << len_old << endl;
+	    	cout << len << " " << len_old << '\n';
 	    	ERROR;
 	    }
 	  #endif
@@ -3404,8 +3404,8 @@ bool FeatureTree::applyChanges (VectorOwn<Change> &changes)
   
 
   const float improvement = max<float> (0.0, len_init - len);
-  cout << "Improvement = " << improvement << endl;
-  cout << "len = " << len << endl;
+  cout << "Improvement = " << improvement << '\n';
+  cout << "len = " << len << '\n';
   IMPLY (timeOptimWhole (), geReal (improvement, - len_delta));
 
   const Prob improvementRel = improvement / (len_init - len_min);
@@ -3423,7 +3423,7 @@ bool FeatureTree::applyChanges (VectorOwn<Change> &changes)
     	optimizeLambda0 ();  
   		timeOptimFrac += 0.1;  // PAR 
   		minimize (timeOptimFrac, 1.0);
-	  	cout << endl << "timeOptimFrac = " << timeOptimFrac << endl;
+	  	cout << '\n' << "timeOptimFrac = " << timeOptimFrac << '\n';
 	  	cout. flush ();
     	optimizeTime ();
     	finishChanges ();
@@ -3627,7 +3627,7 @@ void FeatureTree::saveSuperRootCore (const string &coreFeaturesFName) const
       
   OFStream f (coreFeaturesFName);
   for (const Feature::Id& fId : s)
-    f << fId << endl;
+    f << fId << '\n';
 }
 
 
@@ -3762,7 +3762,7 @@ void FeatureTree::tryChange (Change* ch,
     setLenGlobal ();
     if (! eqReal (len, len_old, 0.1))  // PAR
     {
-      cout << "len = " << len << "  len_old = " << len_old << endl;
+      cout << "len = " << len << "  len_old = " << len_old << '\n';
       ERROR;
     }
   }
@@ -3792,7 +3792,7 @@ void FeatureTree::finishChanges ()
 {
   if (const size_t n = deleteTimeZero ())
     if (verbose ())
-      cout << "# Nodes deleted = " << n << endl;
+      cout << "# Nodes deleted = " << n << '\n';
   toDelete. deleteData ();
   qc ();
 }
@@ -3819,7 +3819,7 @@ size_t FeatureTree::deleteTimeZero ()
  				 )
  			{
  			  if (verbose ())
- 			    cout << "To delete:" << f->getName () << endl;
+ 			    cout << "To delete:" << f->getName () << '\n';
  				var_cast (f) -> detachChildrenUp ();
  				delayDelete (var_cast (f));
  				n++;
@@ -3830,7 +3830,7 @@ size_t FeatureTree::deleteTimeZero ()
  	if (qc_on)
  	  if (! eqReal (len, len_old, 1e-3))
  	  {
- 	  	cout << len << " " << len_old << endl;
+ 	  	cout << len << " " << len_old << '\n';
  	  	ERROR;
  	  }
  				

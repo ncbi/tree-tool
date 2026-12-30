@@ -200,7 +200,7 @@ Time: O(L1 " /*"ln(L1) "*/ "+ L2 " /*"ln(L2) "*/ ") where L1=|list1|, L2=|list2|
 	    {
 	      if (subset)
 	        throw runtime_error (it1. name ());
-        cout << it1. name () << endl;
+        cout << it1. name () << '\n';
 		  }
 	  }
 	}

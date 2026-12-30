@@ -117,7 +117,7 @@ struct ThisApplication : Application
     }
     
     for (const string& s : words)
-      cout << s << endl;
+      cout << s << '\n';
 	}
 };
 

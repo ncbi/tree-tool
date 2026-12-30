@@ -95,12 +95,12 @@ void DissimParam::transform (Real &dissim) const
 
 #define BAD_CRITERION(func)  \
   { \
-    couterr << "!!" #func << endl;  \
+    couterr << "!!" #func << '\n';  \
     const ONumber on (cout, absCriterionDecimals, true); \
     PRINT (absCriterion); \
     PRINT (absCriterion_old); \
     PRINT (subDepth); \
-    cout << endl; \
+    cout << '\n'; \
   }
 
 
@@ -224,7 +224,7 @@ void Triangle::print (ostream &os) const
      << '\t' << p2. hybrid;
   if (dissimType != no_index)
     os << '\t' << dissimType;
-  os << endl; 
+  os << '\n'; 
 }
 
 
@@ -252,7 +252,7 @@ void Triangle::qcMatchHybrids (const VectorPtr<Leaf> &hybrids) const
 {
   if (! qc_on)
     return;
-  #define QC_MATCH_HYBRIDS(leaf,isHybrid)  if ((isHybrid) != hybrids. containsFast (leaf)) { cout << (leaf)->getName () << endl; print (cout); ERROR; } 
+  #define QC_MATCH_HYBRIDS(leaf,isHybrid)  if ((isHybrid) != hybrids. containsFast (leaf)) { cout << (leaf)->getName () << '\n'; print (cout); ERROR; } 
   QC_MATCH_HYBRIDS (child, child_hybrid);
   QC_MATCH_HYBRIDS (parents [0]. leaf, parents [0]. hybrid);
   QC_MATCH_HYBRIDS (parents [1]. leaf, parents [1]. hybrid);
@@ -579,7 +579,7 @@ void TriangleParentPair::print (ostream &os) const
      << '\t' << getBest (). parents [0]. hybrid 
      << '\t' << getBest (). parents [1]. hybrid
      << '\t' << (int) dissimType
-     << endl;
+     << '\n';
 }
 
 
@@ -851,12 +851,12 @@ void DTNode::saveFeatureTree (ostream &os,
   os << s << ": ";
   if (withTime)
     os << " t=" << (isNan (len) ? 0 : len);
-  os << "  C=0  dC=+0-0" << endl;
+  os << "  C=0  dC=+0-0" << '\n';
   if (asLeaf ())
   {
     FOR (size_t, i, offset + 2)
       os << ' ';
-    os << 'g' << getName () << ": " << endl;
+    os << 'g' << getName () << ": " << '\n';
   }
   else
     for (const DiGraph::Arc* arc : arcs [false])
@@ -1610,7 +1610,7 @@ void Leaf::qc () const
     if (getParent () && discernible != static_cast <const DTNode*> (getParent ()) -> childrenDiscernible ())
     {
       cout << getName () << " " << discernible << " " << getParent () -> getName () 
-               << " " << static_cast <const DTNode*> (getParent ()) -> childrenDiscernible () << endl;
+               << " " << static_cast <const DTNode*> (getParent ()) -> childrenDiscernible () << '\n';
       ERROR;
     }
     for (const uint dissimNum : pathDissimNums)
@@ -1623,7 +1623,7 @@ void Leaf::qc () const
 //QC_IMPLY (DistTree_sp::variance_min, discernible);
   if (! isNan (len) && ! discernible && len)
   {
-    cout << getName () << " " << len << endl;
+    cout << getName () << " " << len << '\n';
     ERROR;
   }  
   QC_ASSERT (getReprLeaf (0) == this);
@@ -2481,7 +2481,7 @@ bool Change::apply ()
 
     subgraph. node2dissimNums (from);
     subgraph. node2dissimNums (to);
-  //cout << "Change::apply: " << from << " -> " << to << endl;  
+  //cout << "Change::apply: " << from << " -> " << to << '\n';  
     subgraph. dissimNums2subPaths ();
 
     subgraph. qc ();
@@ -2895,7 +2895,7 @@ void Image::processSmall (const DTNode* center_arg,
   ASSERT (area. containsFast (center));
   if (boundary. size () > boundary_size_max_std)
   //throw runtime_error (FUNC "Boundary size " + to_string (boundary. size ()) + " > " + to_string (boundary_size_max_std));
-    couterr << "!!Boundary size = " << boundary. size () << endl;
+    couterr << "!!Boundary size = " << boundary. size () << '\n';
 #ifndef NDEBUG
   for (const auto& it : new2old)
   {
@@ -2994,7 +2994,7 @@ void Image::processLarge (const Steiner* subTreeRoot,
   else
     static_cast <const Steiner*> (wholeTree. root) -> getSubtreeArea (possibleBoundary, area, boundary);
   subgraph. removeIndiscernibles ();
-//cout << "Subgraph size: " << subgraph. area. size () << endl;
+//cout << "Subgraph size: " << subgraph. area. size () << '\n';
   
   try
   {
@@ -3536,7 +3536,7 @@ DistTree::DistTree (const DissimParam &dissimParam_arg,
       pairs. uniq ();
       if (pairs. size () != size_init)
       {
-        cout << size_init << " -> " << pairs. size () << endl;
+        cout << size_init << " -> " << pairs. size () << '\n';
         throw runtime_error (FUNC + fName + ": non-unique pairs");
       }
     }
@@ -3615,7 +3615,7 @@ DistTree::DistTree (const DissimParam &dissimParam_arg,
             const DTNode* dtNode = static_cast <const DTNode*> (node);
             if (dtNode->isTransient ())
             {
-              cout << dtNode << endl;
+              cout << dtNode << '\n';
               dtNode->getParent () -> saveText (cout);
               ERROR;
             }
@@ -3708,7 +3708,7 @@ private:
       f. get (c);
       pos++;
       if (verbose ())
-        cout << pos << ' ' << c << endl;
+        cout << pos << ' ' << c << '\n';
       if (   c != '\n'
           && c != '\r'
          )
@@ -4015,7 +4015,7 @@ DistTree::DistTree (Subgraph &subgraph,
         ASSERT (inter == root);
         ASSERT (nodes. size () == area. size () + 1/*inter*/);
         if (verbose ())
-          cout << "area_root -> " << leaf->getName () << endl;
+          cout << "area_root -> " << leaf->getName () << '\n';
         ASSERT (static_cast <const DTNode*> (findPtr (old2new, area_root)) -> asLeaf ());
       }
       else
@@ -4312,7 +4312,7 @@ bool DistTree::loadLines (const StringVector &lines,
     return false;
   if (offset != expectedOffset)
   {
-    cout << "Line " << lineNum + 1 << ": " << line << endl;
+    cout << "Line " << lineNum + 1 << ": " << line << '\n';
     throw runtime_error (FUNC "Tree file is damaged");
   }
   
@@ -4407,7 +4407,7 @@ void checkPositiveAttr2 (PositiveAttr2& attr)
       cout << "maxCorrection = " << maxCorrection 
            << " at " << attr. ds. objs [row_bad] -> name 
            << ", "   << attr. ds. objs [col_bad] -> name 
-           << endl;
+           << '\n';
   }
 }
 
@@ -4616,8 +4616,8 @@ bool DistTree::getConnected ()
   for (const auto& it : cluster2leaves)
     if (it. first != cluster_main)
     {
-      cout << endl;
-      cout << "Non-main cluster:" << endl;
+      cout << '\n';
+      cout << "Non-main cluster:" << '\n';
       for (const Leaf* leaf : it. second)
         cout << leaf->name << '\n';
     }
@@ -5127,13 +5127,13 @@ void DistTree::neighborJoin ()
           
     if (verbose (-2))  
     {
-      cout << endl << "Nodes and sum:" << endl;
+      cout << '\n' << "Nodes and sum:" << '\n';
       for (const DiGraph::Arc* arc : root->arcs [false])
       {
         const DTNode* node = static_cast <const DTNode*> (arc->node [false]);
         cout << node->getLcaName () << ": " << node->len << '\n';
       }     
-      cout << endl << "Pairs:" << endl;
+      cout << '\n' << "Pairs:" << '\n';
       for (const NodePair& leafPair : leafPairs)
         leafPair. print (cout);
     }
@@ -5155,7 +5155,7 @@ void DistTree::neighborJoin ()
         leafPair_best = leafPairs [i_best];
         if (verbose (-1))
         {
-          cout << endl << "Best: ";
+          cout << '\n' << "Best: ";
           leafPair_best. print (cout);
         }
         dissim_min = leafPair_best. getParentDissim (n);
@@ -5178,7 +5178,7 @@ void DistTree::neighborJoin ()
         a->setParent (newNode);
         b->setParent (newNode);
         if (verbose (-1))
-          cout << "New: " << newNode->getLcaName () << " " << a->len << " " << b->len << " " << newNode->len << endl;
+          cout << "New: " << newNode->getLcaName () << " " << a->len << " " << b->len << " " << newNode->len << '\n';
       }
     }
     ASSERT (newNode);
@@ -5383,7 +5383,7 @@ bool DistTree::addDissim (Leaf* leaf1,
      )
   {
     if (verbose ())
-      cout << leaf1->name << " - " << leaf2->name << ": " << target << endl;
+      cout << leaf1->name << " - " << leaf2->name << ": " << target << '\n';
     return false;  
   }
   
@@ -5531,10 +5531,10 @@ void DistTree::setPaths (bool setDissimMultP)
   
       // Due to tree disbalance, time reduction is < 10% 
       // ??
-      cout << "root->lcaNum:" << static_cast <const Steiner*> (root) -> lcaNum << endl; 
-      cout << "root->subTreeWeight:" << static_cast <const Steiner*> (root) -> subTreeWeight << endl; 
+      cout << "root->lcaNum:" << static_cast <const Steiner*> (root) -> lcaNum << '\n'; 
+      cout << "root->subTreeWeight:" << static_cast <const Steiner*> (root) -> subTreeWeight << '\n'; 
       for (const Steiner* st : cut_best)
-        cout << st->subTreeWeight << endl;
+        cout << st->subTreeWeight << '\n';
     
       Vector<Vector<size_t>> subTrees (cut_best. size () + 1);
       for (Vector<size_t>& subTree : subTrees)
@@ -5549,10 +5549,10 @@ void DistTree::setPaths (bool setDissimMultP)
       }
       
       // ??
-      cout << endl;
-      cout << "dissims:" << dissims. size () << endl;
+      cout << '\n';
+      cout << "dissims:" << dissims. size () << '\n';
       for (const auto& subTree: subTrees)
-        cout << subTree. size () << endl;  
+        cout << subTree. size () << '\n';  
       
       vector<thread> threads;  threads. reserve (cut_best. size () - 1);
       MVector absCriteria (cut_best. size () - 1, 0);
@@ -5812,7 +5812,7 @@ void DistTree::deleteLeaf (TreeNode* node,
   ASSERT (leaf);
 
   if (verbose ())
-    cout << "Deleting: " << leaf->name << endl;
+    cout << "Deleting: " << leaf->name << '\n';
   const DTNode* parent_ = static_cast <const DTNode*> (leaf->getParent ());
   ASSERT (parent_);
   const Steiner* parent = parent_->asSteiner ();
@@ -5908,26 +5908,26 @@ void DistTree::setGoodLeaves (const string &goodFName)
 
 void DistTree::printInput (ostream &os) const
 {
-  os << "INPUT:" << endl;
-  os << "# Leaves: " << name2leaf. size () << endl;
+  os << "INPUT:" << '\n';
+  os << "# Leaves: " << name2leaf. size () << '\n';
   const size_t discernibles = getDiscernibles (). size ();
-  os << "# Discernible leaves: " << discernibles << endl;
-  os << "# Nodes: " << nodes. size () << endl;
+  os << "# Discernible leaves: " << discernibles << '\n';
+  os << "# Nodes: " << nodes. size () << '\n';
   if (! optimizable ())
     return;
   {
     const ONumber on (os, 2, false);  // PAR
-    os << "# Dissimilarities: " << dissims. size () << " (" << (Real) dissims. size () / (Real) getDissimSize_max () * 100 << " %)" << endl; 
-    os << "Dissimilarities factor: " << (Real) dissims. size () / ((Real) dissimTypesNum () * (Real) discernibles * log ((Real) discernibles)) << endl;
+    os << "# Dissimilarities: " << dissims. size () << " (" << (Real) dissims. size () / (Real) getDissimSize_max () * 100 << " %)" << '\n'; 
+    os << "Dissimilarities factor: " << (Real) dissims. size () / ((Real) dissimTypesNum () * (Real) discernibles * log ((Real) discernibles)) << '\n';
   }
   {
     const ONumber on (os, dissimDecimals, false);
-    os << "Ave. dissimilarity = " << getDissim_ave () << endl;
+    os << "Ave. dissimilarity = " << getDissim_ave () << '\n';
   }
   if (! dissimTypes. empty ())
-    os << "# Dissimilarity types = " << dissimTypes. size () << endl;
+    os << "# Dissimilarity types = " << dissimTypes. size () << '\n';
   if (multFixed)
-    os << "Variance is fixed" << endl;
+    os << "Variance is fixed" << '\n';
   reportErrors (os);
 }
 
@@ -5940,7 +5940,7 @@ void DistTree::saveDissimCoeffs (const string &fName) const
         
   OFStream f (fName);
   for (const DissimType& dt : dissimTypes)
-    f << dt. name << '\t' << dt. scaleCoeff << endl;
+    f << dt. name << '\t' << dt. scaleCoeff << '\n';
 }
 
 
@@ -6107,7 +6107,7 @@ void DistTree::qcPredictionAbsCriterion () const
       && fabs (log (absCriterion / absCriterion_)) > 1e-3  // PAR
      )  
   {
-    cout << absCriterion << " " << absCriterion_ << endl;
+    cout << absCriterion << " " << absCriterion_ << '\n';
     ERROR;
   }
 }
@@ -6128,7 +6128,7 @@ Real DistTree::path2prediction (const VectorPtr<TreeNode> &path)
       cout << node 
            << ' ' << static_cast <const DTNode*> (node) -> name
            << ' ' << static_cast <const DTNode*> (node) -> len 
-           << endl;
+           << '\n';
     static_cast <const DTNode*> (path. front ()) -> getDistTree (). saveFile ("aa.tree");  // ??
     ERROR;
   }
@@ -6560,7 +6560,7 @@ void DistTree::quartet2arcLen ()
 
   #if 0
     const ONumber on (cout, dissimDecimals, true); 
-    cout << a->getName () << ": " << len_old << " -> " << a->len << " " << (a->len - len_old) / len_old * 100 << " %" << endl;  
+    cout << a->getName () << ": " << len_old << " -> " << a->len << " " << (a->len - len_old) / len_old * 100 << " %" << '\n';  
   #endif
   }
   
@@ -6632,7 +6632,7 @@ bool DistTree::optimizeLenWhole ()
   if (! leRealRel (absCriterion, absCriterion_old, 1e-3))  // PAR
   {
     PRINT (absCriterionSum_old. get ());
-    cout << endl;
+    cout << '\n';
     BAD_CRITERION (optimizeLenWhole);
   }
 #endif
@@ -6739,7 +6739,7 @@ size_t DistTree::optimizeLenArc ()
     }
   #if 0
     if (Progress::enabled ())
-      cerr << endl;
+      cerr << '\n';
   #endif
   }
 
@@ -6891,7 +6891,7 @@ size_t DistTree::optimizeLenNode ()
         BAD_CRITERION (optimizeLenNode);
     #if 0
       { 
-        cout << "!!optimizeLenNode1" << endl;  
+        cout << "!!optimizeLenNode1" << '\n';  
         PRINT (absCriterion_lr_init);
         PRINT (lr. absCriterion);
         PRINT (absCriterion_old);
@@ -6899,10 +6899,10 @@ size_t DistTree::optimizeLenNode ()
         PRINT (subDepth);
         PRINT (star. center);
         PRINT (star. center->getParent ());
-        cout << "beta_init:" << endl;
+        cout << "beta_init:" << '\n';
         FFOR (size_t, attrNum, arcNodes. size ())
           PRINT (beta_init [attrNum]);
-        cout << "beta result:" << endl;
+        cout << "beta result:" << '\n';
         FFOR (size_t, attrNum, arcNodes. size ())
           PRINT (lr. beta [attrNum]);
         OFStream ofs ("optimizeLenNode.dm");
@@ -7060,7 +7060,7 @@ void reinsert_thread (size_t from,
     const size_t arcDist = Tree::getPath (fromNode, toNode, nullptr, lca, buf). size ();
     ASSERT (arcDist > 1);
     if (verbose ())
-      cout << fromNode->getLcaName () << " -> " << toNode->getLcaName () << ' ' << improvement << ' ' << arcDist << endl;
+      cout << fromNode->getLcaName () << " -> " << toNode->getLcaName () << ' ' << improvement << ' ' << arcDist << '\n';
     if (arcDist < areaRadius_std)  // PAR 
       continue;
     arcDist_prev = arcDist;
@@ -7128,7 +7128,7 @@ void DistTree::optimizeWholeIter (uint iter_max,
   {
     iter++;
     if (verbose (1))
-      cout << endl << "Topology optimization iter = " << iter << endl;
+      cout << '\n' << "Topology optimization iter = " << iter << '\n';
     if (! optimizeWhole ())
       break;      
     saveFile (output_tree);
@@ -7218,7 +7218,7 @@ bool DistTree::applyChanges (const VectorOwn<Change> &changes,
   
   
   if (verbose (1))
-    cout << "# Changes: " << changes. size () << endl;
+    cout << "# Changes: " << changes. size () << '\n';
 
 
   const Real absCriterion_init = absCriterion;
@@ -7262,11 +7262,11 @@ bool DistTree::applyChanges (const VectorOwn<Change> &changes,
       {
         cout << "Apply " << nChange << "/" << changes. size () << ": ";
         ch->saveText (cout);  
-        cout << endl;
+        cout << '\n';
       }
       const bool success = ch->apply (); 
       if (verbose (1))
-        cout << "Success: " << success << "  improvement = " << ch->improvement << endl;
+        cout << "Success: " << success << "  improvement = " << ch->improvement << '\n';
       IMPLY (first && ! byNewLeaf, success && ch->improvement > 0.0);
         // byNewLeaf => not all dissimilarities have been used to create Change
 
@@ -7284,7 +7284,7 @@ bool DistTree::applyChanges (const VectorOwn<Change> &changes,
       {
       //ASSERT (! first);
         if (verbose (1))
-          cout << "Restore" << endl;
+          cout << "Restore" << '\n';
         ch->restore (); 
       }
       else
@@ -7293,7 +7293,7 @@ bool DistTree::applyChanges (const VectorOwn<Change> &changes,
         commits++;
         if (verbose ())
         {
-          cout << "absCriterion = " << absCriterion << endl;
+          cout << "absCriterion = " << absCriterion << '\n';
           Unverbose unv;
           if (verbose ())
             qc ();
@@ -7318,8 +7318,8 @@ bool DistTree::applyChanges (const VectorOwn<Change> &changes,
   if (verbose (1))
   {
     const ONumber on (cout, absCriterionDecimals, true);
-    cout << "# Commits = " << commits << endl;
-    cout << "Improvement = " << improvement /*<< "  from: " << absCriterion_init << " to: " << absCriterion*/ << endl;
+    cout << "# Commits = " << commits << '\n';
+    cout << "Improvement = " << improvement /*<< "  from: " << absCriterion_init << " to: " << absCriterion*/ << '\n';
   }
   IMPLY (! commits, ! improvement);
 
@@ -7355,7 +7355,7 @@ void DistTree::tryChange (Change* ch,
   if (verbose ())
   {
     ch->saveText (cout); 
-    cout << endl;
+    cout << '\n';
     ch->qc ();
   }
 
@@ -7367,7 +7367,7 @@ void DistTree::tryChange (Change* ch,
   if (verbose ())
   {
     ch->saveText (cout); 
-    cout << endl;
+    cout << '\n';
   }
   
   if (Change::strictlyBetter (ch, bestChange))
@@ -7727,7 +7727,7 @@ void DistTree::delayDeleteRetainArcs (DTNode* node)
   ASSERT (node->graph == this);
 
   if (verbose ())
-    cout << "To delete: " << node->getName () << endl;
+    cout << "To delete: " << node->getName () << '\n';
     
   if (const Leaf* leaf = node->asLeaf ())
     name2leaf. erase (leaf->name);
@@ -7765,7 +7765,7 @@ size_t DistTree::finishChanges ()
 {
   const size_t n = deleteLenZero ();
   if (n && verbose ())
-    cout << "# Nodes with zero arcs deleted = " << n << endl;
+    cout << "# Nodes with zero arcs deleted = " << n << '\n';
 
   toDelete. deleteData ();
   
@@ -7997,7 +7997,7 @@ void DistTree::optimizeDissimCoeffs ()
     }    
 
 
-  cerr << absCriterion2str () << endl;
+  cerr << absCriterion2str () << '\n';
   ASSERT (leRealRel (absCriterion / absCriterion_old, 1.0, 1e-3));  // PAR
   qcPredictionAbsCriterion ();
 }
@@ -8353,7 +8353,7 @@ Real DistTree::reroot (bool topological)
   Real bestDTNodeLen_new = NaN;
 
   root_->setSubtreeLenUp (topological);
-//cout << "Old radius: " << root_->getHeight_ave () << endl;  
+//cout << "Old radius: " << root_->getHeight_ave () << '\n';  
   
   WeightedMeanVar bestGlobalLen;
   root_->setGlobalLenDown (topological, bestDTNode, bestDTNodeLen_new, bestGlobalLen);
@@ -9412,7 +9412,7 @@ void DistTree::findTopologicalClusters ()
     f << static_cast <const Leaf*> (it. first) -> name << '\t' <<  it. second. size () << '\t';
     for (const Leaf* leaf : it. second)
       f << ' ' << leaf->name;
-    f << endl;
+    f << '\n';
   }
 }
 #endif
@@ -9882,7 +9882,7 @@ void NewLeaf::process (bool init,
 
   if (fileExists (requestFName))
   {
-    cout << "File " << strQuote (requestFName) << " exists" << endl;
+    cout << "File " << strQuote (requestFName) << " exists" << '\n';
     return;
   }
   
@@ -9972,7 +9972,7 @@ void NewLeaf::saveLeaf (const string &leafFName) const
   OFStream f (leafFName); 
   f << name << '\t';
   location. saveText (f);
-  f << endl;
+  f << '\n';
 }
 
 
@@ -10095,7 +10095,7 @@ void NewLeaf::optimizeAnchor (Location &location_best,
     if (name == "111838")
     {
       location. saveText (cout);
-      cout << endl;
+      cout << '\n';
     }
   #endif
   }

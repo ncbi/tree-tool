@@ -59,7 +59,7 @@ void search (const Dna &hay,
     pos = hay. seq. find (needle. seq, pos);
     if (pos == string::npos)
       break;
-    cout << hay. getId () << '\t' << pos + 1 << '\t' << pos + needle. seq. size () << '\t' << strand << endl;
+    cout << hay. getId () << '\t' << pos + 1 << '\t' << pos + needle. seq. size () << '\t' << strand << '\n';
     pos++;
   }  	    	    
 }

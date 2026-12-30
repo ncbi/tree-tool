@@ -96,10 +96,7 @@ struct ThisApplication final : Application
   	  size_t row;
   	  size_t col;
   	  if (sim->matr. existsMissing (false, row, col))
-      {
-        cout << attrName << '[' << ds. objs [row] -> name << "," << ds. objs [col] -> name << "] is missing" << endl;
-        exit (1);
-      }  
+        throw runtime_error (attrName + '[' + ds. objs [row] -> name + "," + ds. objs [col] -> name + "] is missing");
     }
 	
 

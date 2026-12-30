@@ -72,7 +72,7 @@ struct ThisApplication : Application
   	    ASSERT (! seq. name. empty ());
   	    string s (seq. name);
 		    s = findSplit (s);
-		    cout << s << '\t' << seq. seq << endl;
+		    cout << s << '\t' << seq. seq << '\n';
   	  }
   	}
 	}

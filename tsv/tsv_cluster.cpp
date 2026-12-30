@@ -143,7 +143,6 @@ struct ThisApplication final : Application
               if (! isNan (dissim))
               {
                 ASSERT (dissim >= 0.0);              
-              //cout << dissim << endl;  // to determine dissim_max ??
                 if (dissim <= dissim_max)
                 {
                   var_cast (it1) -> merge (var_cast (*it2));
@@ -154,8 +153,8 @@ struct ThisApplication final : Application
               }
             }
       }
-      cout << "dissim_below_max" << '\t' << dissim_below << endl;
-      cout << "dissim_above_min" << '\t' << dissim_above << endl;
+      cout << "dissim_below_max" << '\t' << dissim_below << '\n';
+      cout << "dissim_above_min" << '\t' << dissim_above << '\n';
     }
     
     FFOR (size_t, i, tt. rows. size ())

@@ -72,9 +72,9 @@ struct BpNode : DiGraph::Node
           const string &name_arg);
   void qc () const override;
   void saveText (ostream &os) const override
-    { os << nvl (name, "auxiliary") << endl;
+    { os << nvl (name, "auxiliary") << '\n';
       for (const DiGraph::Arc* arc : arcs [! out])
-        os << "  " << *arc << endl;
+        os << "  " << *arc << '\n';
     }
 };
 

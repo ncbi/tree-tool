@@ -93,7 +93,7 @@ struct Feature final : Named
 	    { os << "\t" << getLambda (false)
 	         << "\t" << getLambda (true);
 	    }
-	    os << endl; 
+	    os << '\n'; 
 	  }
 
 	
@@ -680,12 +680,12 @@ public:
 	void qc () const override;
 	  // Invokes: valid()
   void saveText (ostream& os) const override;
-    // W/o endl
+    // W/o '\n'
     // Requires: tree topology has not changed after loading the tree
 	virtual void print (ostream& os) const
 	  { os << from->getName () << " -> " << type () << "  improvement = ";
 	    ONumber oNum (os, 1, false);  // PAR
-	    os << improvementDeinflated () << endl; 
+	    os << improvementDeinflated () << '\n'; 
 	  }
 protected:
   void clear () override
@@ -774,7 +774,7 @@ public:
   void saveText (ostream& os) const override;
 	void print (ostream& os) const override
 	  { os << from->getName () << " ->(" << type () << ") " << to->getName ()
-	  	   << "  improvement = " << improvementDeinflated () << endl; 
+	  	   << "  improvement = " << improvementDeinflated () << '\n'; 
 	  }
 
 

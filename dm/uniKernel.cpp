@@ -89,8 +89,8 @@ struct ThisApplication : Application
     else
       uniKernel. estimate ();
     uniKernel. qc ();
-    cout << uniKernel. nameParam () << endl;    
-    cout << "Mode: " << (*attr) [uniKernel. getModeObjNum ()] << endl;
+    cout << uniKernel. nameParam () << '\n';    
+    cout << "Mode: " << (*attr) [uniKernel. getModeObjNum ()] << '\n';
 
     if (uniKernel. halfWindow)
     {
@@ -98,7 +98,7 @@ struct ThisApplication : Application
       Real x = uniKernel. attr_min - step;
       while (x <= uniKernel. attr_max + step)
       {
-        cout << x << "\t" << uniKernel. pdf (x) << endl;
+        cout << x << "\t" << uniKernel. pdf (x) << '\n';
         x += step;
       }
     }

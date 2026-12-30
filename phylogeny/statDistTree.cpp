@@ -159,22 +159,22 @@ struct ThisApplication final : Application
 
     {
       const ONumber on (cout, relCriterionDecimals, false);
-      cout << "# Objects = " << tree. name2leaf. size () << endl;
+      cout << "# Objects = " << tree. name2leaf. size () << '\n';
       const size_t discernibles = tree. getDiscernibles (). size ();
-      cout << "# Discernible objects = " << discernibles << endl;
-      cout << "# Interior nodes (with root) = " << tree. countInteriorNodes () << endl;
-      cout << "# Interior undirected arcs = " << tree. countInteriorUndirectedArcs () << endl;
+      cout << "# Discernible objects = " << discernibles << '\n';
+      cout << "# Interior nodes (with root) = " << tree. countInteriorNodes () << '\n';
+      cout << "# Interior undirected arcs = " << tree. countInteriorUndirectedArcs () << '\n';
       {
       	const ONumber on1 (cout, dissimDecimals, true); 
-        cout << "Tree length = " << tree. getLength () << endl;
-        cout << "Min. discernible leaf length = " << tree. getMinLeafLen () << endl;
+        cout << "Tree length = " << tree. getLength () << '\n';
+        cout << "Min. discernible leaf length = " << tree. getMinLeafLen () << '\n';
           // = 0 => epsilon2_0 > 0
-        cout << "Ave. arc length = " << tree. getAveArcLength () << endl;
+        cout << "Ave. arc length = " << tree. getAveArcLength () << '\n';
           // Check exponential distribution ??
       }
-      cout << "Height ignoring indiscernibles = " << tree. getInteriorHeight () << endl;
+      cout << "Height ignoring indiscernibles = " << tree. getInteriorHeight () << '\n';
       const Real bifurcatingInteriorBranching = tree. getBifurcatingInteriorBranching ();
-      cout << "Bifurcating interior branching = " << bifurcatingInteriorBranching << endl;
+      cout << "Bifurcating interior branching = " << bifurcatingInteriorBranching << '\n';
       // #dissimilarities = 2 #discernibles log_2(#discernibles) #sparsing_leaves
 
       { 
@@ -206,15 +206,15 @@ struct ThisApplication final : Application
             stableLeaves++;
         }
         
-        cout << "Max. degree = " << degree_max << endl;
+        cout << "Max. degree = " << degree_max << '\n';
         
         // Depend on root ??
-        cout << "# Frequent children interior nodes = " << freqChildrenInteriors << endl;
-        cout << "# Frequent children leaves = "         << freqChildrenLeaves << endl;
+        cout << "# Frequent children interior nodes = " << freqChildrenInteriors << '\n';
+        cout << "# Frequent children leaves = "         << freqChildrenLeaves << '\n';
         
-        cout << "# Frequent interior nodes = "          << stableInteriors << endl;
-        cout << "# Frequent leaves = "                  << stableLeaves << endl;
-        cout << "Rareness threshold = " << rareProb * 100 << " %" << endl;
+        cout << "# Frequent interior nodes = "          << stableInteriors << '\n';
+        cout << "# Frequent leaves = "                  << stableLeaves << '\n';
+        cout << "Rareness threshold = " << rareProb * 100 << " %" << '\n';
       }      
     }
 
@@ -327,7 +327,7 @@ struct ThisApplication final : Application
       const ONumber on (f, dissimDecimals, true);
  	    for (const DiGraph::Node* node : tree. nodes)
         if (const Steiner* st = static_cast <const DTNode*> (node) -> asSteiner ())
-      	  f << st->getLcaName () << '\t' << st->getHeight_ave () << endl;
+      	  f << st->getLcaName () << '\t' << st->getHeight_ave () << '\n';
     }
     
     
@@ -346,7 +346,7 @@ struct ThisApplication final : Application
           f << leaf->name;
           for (const Tree::TreeNode::NodeDist& nd : neighbors)
             f << '\t' << nd. node->getName () << '\t' << nd. dist;
-          f << endl;
+          f << '\n';
         }
     }
     
@@ -358,13 +358,13 @@ struct ThisApplication final : Application
       while (outlier_EValue_max >= 1e-6)
       {
         const VectorPtr<DTNode> tooLongArcs (tree->findOutlierArcs (outlier_EValue_max, arcLen_min));
-        cout << endl;
+        cout << '\n';
         {
           ONumber on (cout, 1, true);  // PAR
-          cout << "outlier_EValue_max: " << outlier_EValue_max << endl;
+          cout << "outlier_EValue_max: " << outlier_EValue_max << '\n';
         }
-        cout << "# Too long arcs: " << tooLongArcs. size () << endl;
-        cout << "Min. length of too long arcs: " << arcLen_min << endl;
+        cout << "# Too long arcs: " << tooLongArcs. size () << '\n';
+        cout << "Min. length of too long arcs: " << arcLen_min << '\n';
         outlier_EValue_max /= 10;
       }
     }
@@ -376,7 +376,7 @@ struct ThisApplication final : Application
       while (outlier_EValue_max >= 1e-10)
       {
         ONumber on (cout, 1, true);  // PAR
-        cout << "outlier_EValue_max: " << outlier_EValue_max << endl;
+        cout << "outlier_EValue_max: " << outlier_EValue_max << '\n';
         tree->findDepthOutliers (outlier_EValue_max);  
         outlier_EValue_max /= 10;
       }

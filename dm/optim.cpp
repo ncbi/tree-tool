@@ -73,8 +73,8 @@ Real Func1::findZero (Real x_min,
   ASSERT (x_min < x_max);
 		
   if (verbose ())
-    cout << "x_min=" << x_min << "  f(x_min) = " << f (x_min) << endl
-         << "x_max=" << x_max << "  f(x_max) = " << f (x_max) << endl;
+    cout << "x_min=" << x_min << "  f(x_min) = " << f (x_min) << '\n'
+         << "x_max=" << x_max << "  f(x_max) = " << f (x_max) << '\n';
 
 	if (f (x_min) > 0.0)  
 	  return NaN /*x_min*/;
@@ -92,7 +92,7 @@ Real Func1::findZero (Real x_min,
   	const Real y = f (x);
   	ASSERT (! isNan (y));
     if (verbose ())
-      cout << "x =" << x << "  y = " << y << endl;  
+      cout << "x =" << x << "  y = " << y << '\n';  
   	if (y < 0.0)
   		x_min = x;
   	else
@@ -124,7 +124,7 @@ Real Func1::findZeroPositive (Real x_init,
     }
   //ASSERT (f (x_min) <= 0.0);
     if (verbose ())
-      cout << "x_init=" << x_init << "  x_min=" << x_min << "  f(x_min)=" << f (x_min) << endl;  
+      cout << "x_init=" << x_init << "  x_min=" << x_min << "  f(x_min)=" << f (x_min) << '\n';  
     if (x_min < x_prev)
     	return findZero (x_min, x_prev, precision);
   }
@@ -140,7 +140,7 @@ Real Func1::findZeroPositive (Real x_init,
   }
 //ASSERT (f (x_max) >= 0.0);
   if (verbose ())
-    cout << "x_init=" << x_init << "  x_max=" << x_max << "  f(x_max)=" << f (x_max) << endl;   
+    cout << "x_init=" << x_init << "  x_max=" << x_max << "  f(x_max)=" << f (x_max) << '\n';   
   ASSERT (x_max > x_init);
   ASSERT (x_prev < x_max);
   return findZero (x_prev, x_max, precision);
@@ -274,7 +274,7 @@ bool Func1::minimizeConvex (Real x_min,
     ASSERT (x_min <= x_max);
     ASSERT (between (x1, x_min, x_max));
     if (verbose ())
-    	cout << "f1=" << f1 << endl;
+    	cout << "f1=" << f1 << '\n';
 
     if (x_max - x_min <= dX)
     {
@@ -418,7 +418,7 @@ Real FuncMult::optimizeLinear (bool           Min,
   }
   
   if (verbose ())      
-    cerr << endl << "  Y-YPrev=" << Y - YPrev << "  K=" << K << endl;
+    cerr << '\n' << "  Y-YPrev=" << Y - YPrev << "  K=" << K << '\n';
 
   unsigned short iter;
   for (iter = 0; iter < MaxIter; iter++)
@@ -440,7 +440,7 @@ Real FuncMult::optimizeLinear (bool           Min,
       return K;
 
     if (verbose ())      
-      cerr << "  Y=" << Y << "  K=" << K << endl;
+      cerr << "  Y=" << Y << "  K=" << K << '\n';
   }
   ASSERT (Common_sp::finite (YPrev));
   
@@ -459,7 +459,7 @@ Real FuncMult::optimizeLinear (bool           Min,
       const Real M = (KU + KL) / 2.0;
       const Real YM = MF->f (M);
       if (verbose ())      
-        cerr << "  YM=" << YM << "  M=" << M << "  KL=" << KL << "  KU=" << KU << endl;
+        cerr << "  YM=" << YM << "  M=" << M << "  KL=" << KL << "  KU=" << KU << '\n';
       ASSERT (! isNan (YM));
       if (Common_sp::finite (YM))
         KL = M;
@@ -469,7 +469,7 @@ Real FuncMult::optimizeLinear (bool           Min,
     K = KL;
     Y = MF->f (K);
     if (verbose ())      
-      cerr << "  Y=" << Y << "  K=" << K << endl;
+      cerr << "  Y=" << Y << "  K=" << K << '\n';
   }
   ASSERT (! isNan (Y));
   ASSERT (Common_sp::finite (Y));
@@ -543,7 +543,7 @@ bool FuncMult::optimizeGradient (bool         Min,
 
     if (verbose ())
     {
-      cerr << endl << iter + 1 << ": Y = " << f (X) << "  K = " << K << ";  ";
+      cerr << '\n' << iter + 1 << ": Y = " << f (X) << "  K = " << K << ";  ";
 
       cerr << "X [] =";
       X. printRow (true, 0, cerr);
@@ -551,11 +551,11 @@ bool FuncMult::optimizeGradient (bool         Min,
       cerr << ";  Gradient [] =";
       Gradient. printRow (true, 0, cerr);
 
-      cerr << endl;
+      cerr << '\n';
     }
   }
   if (verbose ())
-    cerr << endl;
+    cerr << '\n';
   
 
   return (iter < MaxIter);
@@ -625,7 +625,7 @@ bool FuncMult::optimizeMarquardt (bool          Min,
 
 
 #if 0
-  cout << "dX:" << endl;
+  cout << "dX:" << '\n';
   dX. saveText (cout);
 #endif
 
@@ -657,18 +657,18 @@ bool FuncMult::optimizeMarquardt (bool          Min,
     getHessian (X, Hessian);
 
   #if 0
-    cout << "gradient:" << endl;
+    cout << "gradient:" << '\n';
     Gradient. saveText (cout);
-    cout << "Hessian:" << endl;
+    cout << "Hessian:" << '\n';
     Hessian. saveText (cout);
-    cout << "dX:" << endl;
+    cout << "dX:" << '\n';
     dX. saveText (cout);
   #endif
 
     if (! getMarquardtX (Min, PracticalOptimum, X, Gradient, Hessian, dX, XNew))
     {
       if (verbose ())
-        cerr << endl << "Marquardt is inapplicable" << endl;
+        cerr << '\n' << "Marquardt is inapplicable" << '\n';
       return false;
     }
 
@@ -682,7 +682,7 @@ bool FuncMult::optimizeMarquardt (bool          Min,
 
     if (verbose ())
     {
-      cerr << endl << iter + 1 << ": Y = " << f (X) << ";  ";
+      cerr << '\n' << iter + 1 << ": Y = " << f (X) << ";  ";
 
       cerr << ";  Gradient [] =";
       Gradient. printRow (true, 0, cerr);
@@ -690,11 +690,11 @@ bool FuncMult::optimizeMarquardt (bool          Min,
       cerr << ";  X [] =";
       X. printRow (true, 0, cerr);
 
-      cerr << endl;
+      cerr << '\n';
     }
   }
   if (verbose ())
-    cerr << endl;
+    cerr << '\n';
   
 
   return (iter < MaxIter);
@@ -797,7 +797,7 @@ bool FuncMult::getMarquardtX (bool         Min,
       maximize (A, fabs (Gradient [ArgNum] / (Hessian. getDiag (ArgNum) * dX [ArgNum])));
     const Real dK = 1.0 / A;
 
-  //cout << "dK = " << dK << endl;
+  //cout << "dK = " << dK << '\n';
 
     if (! Common_sp::finite (dK))  // Marquardt method is inapplicable
       return false;  
@@ -851,7 +851,7 @@ bool FuncMult::optimizeHypercube (bool         Min,
 
 
   if (verbose ())
-    cerr << endl;
+    cerr << '\n';
   bool Changed = false;
   FOR (unsigned short, iter, MaxIter)
   {
@@ -862,7 +862,7 @@ bool FuncMult::optimizeHypercube (bool         Min,
       X. printRow (true, 0, cerr);
       cerr << "   XStep [] =";
       XStep. printRow (true, 0, cerr);
-      cerr << endl;
+      cerr << '\n';
     }
 
 
@@ -1014,7 +1014,7 @@ bool FuncMult::optimizeHypercubeDepth (bool Min,
       X. printRow (true, 0, cerr);
       cerr << "  _XStep [] =";
       _XStep. printRow (true, 0, cerr);
-      cerr << endl;
+      cerr << '\n';
     }
   }
       

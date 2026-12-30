@@ -96,7 +96,7 @@ struct ThisApplication final : Application
     sch->qc ();
     cout << xml->getName ();
     sch->saveText (cout);
-    cout << endl;
+    cout << '\n';
 	}
 };
 

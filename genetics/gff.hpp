@@ -89,7 +89,7 @@ struct Locus
          << ' ' << crossOrigin 
          << ' ' << gene 
          << ' ' << product 
-         << endl; 
+         << '\n'; 
     }
   bool operator< (const Locus& other) const;
   size_t size () const

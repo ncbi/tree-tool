@@ -95,7 +95,7 @@ struct ThisApplication final : Application
           }
     dist_ave /= (double) (SubstMat::sim_size * (SubstMat::sim_size - 1));
     if (verbose ())
-      cout << "dist_ave (not on diagonal) = " << dist_ave << endl;
+      cout << "dist_ave (not on diagonal) = " << dist_ave << '\n';
     
     FOR (size_t, i, SubstMat::sim_size)
     {
@@ -119,14 +119,14 @@ struct ThisApplication final : Application
         QC_ASSERT (dist [i] [j] == dist [j] [i]);
         // dist = 0
         if (dist [i] [j] <= 0.0)
-          cout << "dist(" << char(i) << ',' << char(j) << ") <= 0" << endl;
+          cout << "dist(" << char(i) << ',' << char(j) << ") <= 0" << '\n';
         // Triangle inequality
         FOR (size_t, k, SubstMat::sim_size + 1)
           if (k == SubstMat::sim_size || charInSet (char (k), peptideAlphabet))
             if (dist [i] [j] > dist [i] [k] + dist [k] [j] - (k == SubstMat::sim_size ? gap_open_sim : 0.0))  // ??
             {
               const char ck = (k == SubstMat::sim_size ? '-' : char (k));
-              cout << "dist(" << char(i) << ',' << char(j) << ") > dist(" << char(i) << ',' << ck << ") + dist(" << ck << ',' << char(j) << ")" << endl;
+              cout << "dist(" << char(i) << ',' << char(j) << ") > dist(" << char(i) << ',' << ck << ") + dist(" << ck << ',' << char(j) << ")" << '\n';
             }
       }
     }

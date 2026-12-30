@@ -157,7 +157,7 @@ struct ThisApplication : Application
 
     FOR (size_t, i, 10)  // PAR
     {
-      cerr << endl << "Iteration " << i + 1 << endl;
+      cerr << '\n' << "Iteration " << i + 1 << '\n';
       size_t changes = 0;
       Real dissim_total = 0.0;
       {
@@ -189,8 +189,8 @@ struct ThisApplication : Application
           }
         }
       }
-      cerr << "Changes: " << changes << endl;
-      cerr << "Average dissimilarity: " << dissim_total / (Real) genomes. size () << endl;
+      cerr << "Changes: " << changes << '\n';
+      cerr << "Average dissimilarity: " << dissim_total / (Real) genomes. size () << '\n';
       if (! changes)
         break;
     }

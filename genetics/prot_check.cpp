@@ -79,7 +79,7 @@ struct ThisApplication final : Application
   	  }
   	  catch (const exception &e)
   	  {
-  	    cout << pep. name << '\t' << e. what () << endl;
+  	    cout << pep. name << '\t' << e. what () << '\n';
   	  }
   	}
   }

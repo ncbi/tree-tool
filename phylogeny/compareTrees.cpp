@@ -253,19 +253,19 @@ struct ThisApplication : Application
     {  
       const Leaves leaves1 (tree2leaves (*tree1));
       const Leaves leaves2 (tree2leaves (*tree2));
-      cout << "# Leaves in " << input_tree1 << ": " << leaves1. size () << endl;
-      cout << "# Leaves in " << input_tree2 << ": " << leaves2. size () << endl;
-      cout << endl;
+      cout << "# Leaves in " << input_tree1 << ": " << leaves1. size () << '\n';
+      cout << "# Leaves in " << input_tree2 << ": " << leaves2. size () << '\n';
+      cout << '\n';
       
-      cout << "Deleting from " << input_tree1 << endl;
+      cout << "Deleting from " << input_tree1 << '\n';
       const size_t n1 = tree1->restrictLeaves (leaves2, true);
-      cout << "# Deleted: " << n1 << endl;
-      cout << endl;
+      cout << "# Deleted: " << n1 << '\n';
+      cout << '\n';
       
-      cout << "Deleting from " << input_tree2 << endl;
+      cout << "Deleting from " << input_tree2 << '\n';
       const size_t n2 = tree2->restrictLeaves (leaves1, true);
-      cout << "# Deleted: " << n2 << endl;
-      cout << endl;
+      cout << "# Deleted: " << n2 << '\n';
+      cout << '\n';
       
       // Problem with Leaf::discernible
     //tree1->qc ();
@@ -364,12 +364,12 @@ struct ThisApplication : Application
       	   << '\t' << node2leaves [node1]. size ()
       	   << '\t' << node1->getParentDistance ()
       	   << '\t' << node1->getRootDistance ();
-      cout << endl;
+      cout << '\n';
       mv << node1->getRootDistance ();
     }
-    cout << endl << "Depth" << '\t';
+    cout << '\n' << "Depth" << '\t';
     mv. saveText (cout);
-    cout << endl;
+    cout << '\n';
         
       
     // ??

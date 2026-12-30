@@ -81,7 +81,7 @@ struct ThisApplication : Application
       seq->qc ();
         
       const string newId = prefix + to_string (n);
-      matchF << seq->getId () << '\t' << newId << endl;
+      matchF << seq->getId () << '\t' << newId << '\n';
       var_cast (seq. get ()) -> name = newId + seq->name. substr (seq->getIdSize ());
       seq->qc ();
       n++;

@@ -109,10 +109,10 @@ struct ThisApplication final : Application
       else if (isLeft (s, "STATS LOCAL MSV "))
       {
       //ASSERT (cutoff > 0);
-        ofs << type << "\t" << cutoff << ' ' << 0 << ';' << endl;
+        ofs << type << "\t" << cutoff << ' ' << 0 << ';' << '\n';
         cutoff = 0;
       }
-      ofs << li. line << endl;
+      ofs << li. line << '\n';
     }
   }
 };

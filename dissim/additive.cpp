@@ -140,7 +140,7 @@ struct ThisApplication : Application
         additive++;
     }
     ASSERT (additive <= quartets);
-    cout << additive << " / " << quartets << " = " << Real (additive) / Real (quartets) << endl;
+    cout << additive << " / " << quartets << " = " << Real (additive) / Real (quartets) << '\n';
 	}
 };
 

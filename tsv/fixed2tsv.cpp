@@ -117,7 +117,7 @@ struct ThisApplication final : Application
   		    if (i)
   		      cout << '\t';
   		  }
-  		  cout << endl;
+  		  cout << '\n';
   		}
     }
 	}

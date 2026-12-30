@@ -77,10 +77,10 @@ struct ThisApplication : Application
     Prob res = bin. cdf (m);
     if (reverse)
       res = 1 - res;
-    cout << res << endl;    
+    cout << res << '\n';    
 
     if (add_pmf)
-      cout << "pmf = " << bin. pdf (m) << endl;
+      cout << "pmf = " << bin. pdf (m) << '\n';
 	}
 };
 

@@ -148,7 +148,7 @@ public:
                       bool indexP,
                       const string &sqlSchema) const
     { printTableDdl (os, dataP, indexP, sqlSchema, nullptr); 
-      os << "go" << endl;
+      os << "go" << '\n';
     }
 private:
   void printTableDdl (ostream &os,

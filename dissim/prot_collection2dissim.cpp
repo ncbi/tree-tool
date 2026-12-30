@@ -130,7 +130,7 @@ struct ThisApplication final : Application
 
 
     PositiveAverageModel pam (prot_infoFName, ! separate);  
-    cout << "# Targets: " << pam. components. size () << endl;
+    cout << "# Targets: " << pam. components. size () << '\n';
     if (! separate)
       pam. qc ();
     
@@ -193,7 +193,7 @@ struct ThisApplication final : Application
     	      {
     	        al. setAlignment (pep1->seq, pep2->seq); 
     	        al. printAlignment (cout, 60);  // PAR
-    	        cout << "dissim = " << dissim << endl;
+    	        cout << "dissim = " << dissim << '\n';
     	      }
     	    }
     	    catch (const exception &e)
@@ -223,7 +223,7 @@ struct ThisApplication final : Application
     		  pam. saveText (cout);
       }
     		
-      out << endl;
+      out << '\n';
     }
   }
 };

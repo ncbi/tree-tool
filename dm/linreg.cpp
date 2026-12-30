@@ -98,39 +98,39 @@ struct ThisApplication : Application
   #endif
     const bool solved = lr. solveUnconstrainedFast (nullptr, true/*??*/, 10, 0.01);  // PAR
     if (! solved)
-      cout << "Not solved" << endl;
+      cout << "Not solved" << '\n';
   #endif    
     lr. qc ();
-    cout << "Abs. criterion = " << lr. absCriterion << endl;
-    cout << "Abs. error = " << lr. absCriterion2Error () << endl;
+    cout << "Abs. criterion = " << lr. absCriterion << '\n';
+    cout << "Abs. error = " << lr. absCriterion2Error () << '\n';
     Real scatter = NaN;
     const Real constTarget = lr. getConstTarget (scatter);
-    cout << "Const target = " << constTarget << endl;
-    cout << "Rel. error = " << lr. getRelTargetCriterion (constTarget) << endl;
+    cout << "Const target = " << constTarget << '\n';
+    cout << "Rel. error = " << lr. getRelTargetCriterion (constTarget) << '\n';
 
-    cout << endl;
-    cout << "beta: value" << endl;
+    cout << '\n';
+    cout << "beta: value" << '\n';
     FOR (size_t, i, lr. space. size ())
-      cout << lr. space [i] -> name << ": " << lr. beta [i] << endl;
+      cout << lr. space [i] -> name << ": " << lr. beta [i] << '\n';
 
   #if 0   // From LogisticRegression
-    cout << endl;
+    cout << '\n';
     section ("Importance", false);
-    cout << "beta: importance" << endl;
+    cout << "beta: importance" << '\n';
     lr. setAttrImportance ();
     FOR (size_t, i, lr. space. size ())
-      cout << lr. space [i] -> name << ": " << lr. attrImportance [i] << endl;
+      cout << lr. space [i] -> name << ": " << lr. attrImportance [i] << '\n';
       
 
-    cout << endl;
+    cout << '\n';
     Space1 sp0 (ds, false);
     sp0 << unitAttr << targetAttr;
     LogisticRegression lr0 (sp0, *targetAttr);
     section ("Solving control", false);
     lr0. solve ();
     lr0. qc ();    
-    cout << "-logL = " << lr0. negLogLikelihood << endl;
-    cout << "P(Correct) = " << lr0. getCorrectPredictionFrac () << endl;
+    cout << "-logL = " << lr0. negLogLikelihood << '\n';
+    cout << "P(Correct) = " << lr0. getCorrectPredictionFrac () << '\n';
   #endif
 	}
 };

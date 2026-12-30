@@ -77,9 +77,9 @@
 #define ERROR_MSG(msg)                     \
   { if (! std::uncaught_exceptions ())     \
       throwf (std::string ("\"" __FILE__ "\", line ") + to_string (__LINE__) + ", in " + (FUNC) + (msg));  \
-    exit (1);                              \
+    Common_sp::exit (1);                              \
   }
-#define ERROR            { cout << endl; ERROR_MSG ("ERROR"); }
+#define ERROR            { cout << '\n'; ERROR_MSG ("ERROR"); }
 #define NOT_IMPLEMENTED  ERROR_MSG ("NOT IMPLEMENTED")
 #define NEVER_CALL       ERROR_MSG ("NEVER CALL")
 
@@ -132,7 +132,7 @@ namespace
 
 #define PRINT(x)  { Offset::newLn (cout); cout << #x << " = " << (x); }
 
-#define LOG(x)  { if (logPtr) *logPtr << (x) << endl; }
+#define LOG(x)  { if (logPtr) {*logPtr << (x) << '\n'; logPtr->flush ();} }
 
 #define XSTR(s) STR(s)
 #define STR(s)  #s

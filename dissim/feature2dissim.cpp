@@ -98,9 +98,9 @@ struct ThisApplication : Application
       }
     }
     ASSERT (ds. objs. size () == obj2features. size ());
-    cerr << "# Objects: " << ds. objs. size () << endl;
-    cerr << "Min. features: " << features_min << endl;
-    cerr << "Max. features: " << features_max << endl;
+    cerr << "# Objects: " << ds. objs. size () << '\n';
+    cerr << "Min. features: " << features_min << '\n';
+    cerr << "Max. features: " << features_max << '\n';
     QC_ASSERT (features_min);
 
 

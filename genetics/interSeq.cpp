@@ -113,7 +113,7 @@ struct ThisApplication : Application
 		    
 		    const size_t h = str_hash (seq->seq);
 		    if (const string* s = findPtr (hash2id, h))
-		      cout << *s << '\t' << seq->name << endl;
+		      cout << *s << '\t' << seq->name << '\n';
 		  }
 		}
 

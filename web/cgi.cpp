@@ -69,10 +69,10 @@ KeyValue unCgi ()
   {
     const string lenS (getEnv ("CONTENT_LENGTH"));
     if (verbose ())
-      cout << lenS << endl;
+      cout << lenS << '\n';
     len = str2<size_t> (lenS);
     if (verbose ())
-      cout << len << endl;
+      cout << len << '\n';
   }
   else
     len = queryString. size ();
@@ -95,7 +95,7 @@ KeyValue unCgi ()
     else
       c = queryString [i];
     if (verbose ())
-      cout << i << ' ' << c << endl;
+      cout << i << ' ' << c << '\n';
     QC_ASSERT (c);
   //QC_ASSERT (c != '\'' && c != '\"');
 

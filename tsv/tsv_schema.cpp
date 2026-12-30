@@ -67,7 +67,7 @@ struct ThisApplication final : Application
     tt. qc ();
     if (sql)
     {
-      cout << "create table " << trimExtension (getFileName (fName)) << endl;
+      cout << "create table " << trimExtension (getFileName (fName)) << '\n';
       cout << "( ";
       bool first = true;
       for (const TextTable::Header& h : tt. header)
@@ -77,7 +77,7 @@ struct ThisApplication final : Application
         h. saveSql (cout);
         first = false;
       }
-      cout << ")" << endl;
+      cout << ")" << '\n';
     }
     else
       tt. printHeader (cout);      

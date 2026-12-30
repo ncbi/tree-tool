@@ -157,7 +157,7 @@ struct ThisApplication : Application
 	                              , 50.0   // PAR
 	                              , 0.5    // PAR
 	                              , true)  
-	       << endl; 
+	       << '\n'; 
 	}
 };
 

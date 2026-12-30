@@ -85,7 +85,7 @@ struct ThisApplication final : Application
         {
           if (skipBad)
           {
-            cerr << li. line << ": " << e. what () << endl;
+            cerr << li. line << ": " << e. what () << '\n';
             continue;
           }
           throw;

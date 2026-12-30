@@ -93,9 +93,9 @@ Time: O(n), where n is the number of sequences, assuming constant average length
 		  }
 		}
     kmi. qc ();
-		cout << "# Sequences: " << n << endl;
-		cout << "Average # k-mers per sequence: "          << (double) kmers_total         / (double) n << endl;
-		cout << "Average # rejected k-mers per sequence: " << (double) kmersRejected_total / (double) n << endl;
+		cout << "# Sequences: " << n << '\n';
+		cout << "Average # k-mers per sequence: "          << (double) kmers_total         / (double) n << '\n';
+		cout << "Average # rejected k-mers per sequence: " << (double) kmersRejected_total / (double) n << '\n';
   }
 };
 

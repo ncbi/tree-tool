@@ -120,7 +120,7 @@ template <typename T /*:Prediction*/>
       t->solve ();
       t->qc ();
       if (verbose ())
-        cerr << t->negLogLikelihood_ave << endl;  
+        cerr << t->negLogLikelihood_ave << '\n';  
       t->setAttrImportance ();
       const typename T::Predictor* attr_bad = nullptr;
       size_t i_bad = no_index;
@@ -136,7 +136,7 @@ template <typename T /*:Prediction*/>
       }
       prog (attr_bad->name);
       if (verbose ())
-        cerr << attr_bad->name << ": " << importance_min << endl;  
+        cerr << attr_bad->name << ": " << importance_min << '\n';  
       space. eraseAt (i_bad);
     }
     return nullptr;
@@ -174,14 +174,14 @@ struct LogisticRegression final : Prediction<NumAttr1,BoolAttr1>
   void qc () const override;
     // Requires: space[0] = ds.addNumAttrUnit()
   void saveText (ostream &os) const override
-    { os << "-logL = " << negLogLikelihood_ave << endl;
-      os << "P(Correct) = " << getCorrectPredictionFrac () << endl;
-      os << "Target_score_min = " << target_score_min << endl;
-      os << "Other_score_max  = " << non_target_score_max << endl;
-      os << "------------------------------" << endl;
-      os << "beta: value" << endl;
+    { os << "-logL = " << negLogLikelihood_ave << '\n';
+      os << "P(Correct) = " << getCorrectPredictionFrac () << '\n';
+      os << "Target_score_min = " << target_score_min << '\n';
+      os << "Other_score_max  = " << non_target_score_max << '\n';
+      os << "------------------------------" << '\n';
+      os << "beta: value" << '\n';
       for (size_t i = 0; i < space. size (); i++)
-        os << space [i] -> name << ": " << beta [i] << endl;
+        os << space [i] -> name << ": " << beta [i] << '\n';
     }
 
 

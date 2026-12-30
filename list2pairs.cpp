@@ -81,7 +81,7 @@ struct ThisApplication : Application
 	    	  	const string* p2 = & w2;
 	    	  	if (*p1 > *p2)
 	    	  		swap (p1, p2);
-	    	  	cout << *p1 << '\t' << *p2 << endl;
+	    	  	cout << *p1 << '\t' << *p2 << '\n';
 	    	  }
 	    }
 	  }

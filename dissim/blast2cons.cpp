@@ -135,7 +135,7 @@ struct Hsp
       { assert (nident <= size (b));
         if (size (b) > length)
         {
-          cout << (int) b << endl;
+          cout << (int) b << '\n';
           print (cout);
           throw runtime_error ("ERROR");
         }
@@ -158,7 +158,7 @@ struct Hsp
          << ' ' << length
          << ' ' << size (false)
          << ' ' << size (true)
-         << endl; 
+         << '\n'; 
     }
   size_t size (bool b) const
     { return end [b] - start [b]; }
@@ -267,12 +267,12 @@ Print: conservation dissimilarity\
     assert (jaccard >= 0);
     assert (jaccard <= 1);
     const double dist = - log (jaccard);  // PAR  // was: 10 *
-    cout << dist << endl;
+    cout << dist << '\n';
   }
   catch (const exception &e)
   {
-    cout << e. what () << endl;
-    cout << "Line: " << lineNum << endl;
+    cout << e. what () << '\n';
+    cout << "Line: " << lineNum << '\n';
     return 1;
   }
   

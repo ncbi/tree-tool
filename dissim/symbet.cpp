@@ -283,7 +283,7 @@ struct ThisApplication : Application
                            , true);
     }
   	
-	  cout << dissim << endl; 
+	  cout << dissim << '\n'; 
 	}
 };
 

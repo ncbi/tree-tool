@@ -123,8 +123,8 @@ struct ThisApplication : Application
 	  }
 
 
-    cout << "# Sequences = " << nSeq << endl;
-    cout << "# Short sequences = " << nShort << endl;
+    cout << "# Sequences = " << nSeq << '\n';
+    cout << "# Short sequences = " << nShort << '\n';
 	  
 	  const size_t nLong = nSeq - nShort;
 	  FOR (size_t, i, alphabet. size ())
@@ -135,7 +135,7 @@ struct ThisApplication : Application
 	    	         << alphabet [j]
 	    	         << alphabet [k]
 	    	         << " " << scientific << (double) triplets [i] [j] [k] / (double) nLong
-	    	         << endl;
+	    	         << '\n';
   }
 };
 

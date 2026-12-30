@@ -149,7 +149,7 @@ struct ThisApplication : Application
    	if (use_time && tree. allTimeZero)
     {
    		tree. useTime (input_core);
-      cout << endl;
+      cout << '\n';
       tree. printInput (cout);
     }
     
@@ -167,8 +167,8 @@ struct ThisApplication : Application
           if (iter >= optim_iter_max)
           	break;
           iter++;
-    	    cout << endl;
-    	    cout << "Iter = " << iter << endl;
+    	    cout << '\n';
+    	    cout << "Iter = " << iter << '\n';
           if (! tree. optimize ())
           	break;	    
         }
@@ -177,7 +177,7 @@ struct ThisApplication : Application
       }
       else
       {
-   	    cout << endl;
+   	    cout << '\n';
   	  	section ("Optimizing time", true);
         tree. optimizeTime ();
       }
@@ -186,11 +186,11 @@ struct ThisApplication : Application
     
     if (! output_core. empty ())
     {
- 	    cout << endl;
+ 	    cout << '\n';
       if (tree. allTimeZero)
       {
         // 63 sec./50K genomes
-        cout << "Old root: " << tree. root->getLcaName () << endl;
+        cout << "Old root: " << tree. root->getLcaName () << '\n';
         string newRootName;
         if (save_mem)
         {
@@ -204,7 +204,7 @@ struct ThisApplication : Application
          		  var_cast (sp) -> setMiddleCoreSize ();
          	newRootName = tree. changeRoot ();
         }
-        cout << "New root: " << newRootName << endl;
+        cout << "New root: " << newRootName << '\n';
         tree. sort ();
       }
       else
@@ -214,12 +214,12 @@ struct ThisApplication : Application
         tree. setCore ();
         size_t coreChange [2/*core2nonCore*/];
         tree. resetSuperRootCore (coreChange);
-        cout << "# Core to non-core: " << coreChange [true]  << endl;
-        cout << "# Non-core to core: " << coreChange [false] << endl;
+        cout << "# Core to non-core: " << coreChange [true]  << '\n';
+        cout << "# Non-core to core: " << coreChange [false] << '\n';
       }
       // Output
       if (save_mem)
-        cout << "FILE WITH ROOT CORE FEATURE IDS IS NOT SAVED!" << endl;
+        cout << "FILE WITH ROOT CORE FEATURE IDS IS NOT SAVED!" << '\n';
       else
         tree. saveSuperRootCore (output_core);
     }
@@ -250,10 +250,10 @@ struct ThisApplication : Application
 	    }
 	
       OFStream out (qual);
-      out << "#Feature\tgains\tlosses\tcriterion\tobjects\toptional" << endl;
+      out << "#Feature\tgains\tlosses\tcriterion\tobjects\toptional" << '\n';
       // Input: Feature::{genomes,gains,losses}
-      cout << endl;
-      cout << "Feature statistics:" << endl;
+      cout << '\n';
+      cout << "Feature statistics:" << '\n';
       size_t monophyletics = 0;     // In an unrooted tree
       size_t nonMonophyletics = 0;  // In an unrooted tree
       size_t extraMutations = 0;
@@ -292,12 +292,12 @@ struct ThisApplication : Application
         }
       }
       const ONumber on (cout, 3, false);  // PAR
-      cout << "# Monophyletic features:          " << monophyletics    << " (" << (Real) monophyletics    / (Real) genomes << ") ^" << endl;  
-      cout << "# Non-monophyletic features:      " << nonMonophyletics << " (" << (Real) nonMonophyletics / (Real) genomes << ") V" << endl;  
-      cout << "# Non-monophyletic disagreements: " << extraMutations   << " (" << (Real) extraMutations   / (Real) genomes << ") V !" << endl;  // = Taxonomy miscongruence for taxonomy features
-      cout << "# Common features:                " << commons << endl;
-      cout << "# Single features:                " << singles << endl;
-      cout << "# Optional features:              " << optionals << endl;
+      cout << "# Monophyletic features:          " << monophyletics    << " (" << (Real) monophyletics    / (Real) genomes << ") ^" << '\n';  
+      cout << "# Non-monophyletic features:      " << nonMonophyletics << " (" << (Real) nonMonophyletics / (Real) genomes << ") V" << '\n';  
+      cout << "# Non-monophyletic disagreements: " << extraMutations   << " (" << (Real) extraMutations   / (Real) genomes << ") V !" << '\n';  // = Taxonomy miscongruence for taxonomy features
+      cout << "# Common features:                " << commons << '\n';
+      cout << "# Single features:                " << singles << '\n';
+      cout << "# Optional features:              " << optionals << '\n';
       ASSERT (optionals + commons + singles + monophyletics + nonMonophyletics == features. size ());
       if (   ! qual_nonredundant 
           && tree. allTimeZero  
@@ -351,7 +351,7 @@ struct ThisApplication : Application
                    << ' ' << feature_singles
                    << ' ' << f. gains. contains (static_cast <const Phyl*> (tree. root))
                    << ' ' << f. rootGain
-                   << endl;
+                   << '\n';
               ERROR;
             }
             s += feature_len;
@@ -363,7 +363,7 @@ struct ThisApplication : Application
                << ' ' << extraMutations 
                << ' ' << singles
                << ' ' << s
-               << endl;
+               << '\n';
         }
       #endif
         ERROR;
@@ -384,14 +384,14 @@ struct ThisApplication : Application
           f << phyl->getLcaName () << '\t' << feature. name;
           if (gain_loss_leaves)
             f << '\t' << feature. getLeaves (phyl, true);
-          f << endl; 
+          f << '\n'; 
         }
         if (feature. rootGain)
         {
           f << tree. root->getLcaName () << '\t' << feature. name;
           if (gain_loss_leaves)
             f << '\t' << feature. getLeaves (static_cast <const Phyl*> (tree. root), true);
-          f << endl;
+          f << '\n';
         }
       }
   	 	for (const DiGraph::Node* node : tree. nodes)
@@ -402,7 +402,7 @@ struct ThisApplication : Application
   	 		      f << g->getLcaName () << '\t' << featureId;
               if (gain_loss_leaves)
                 f << '\t' << 1;
-  	 		      f << endl;
+  	 		      f << '\n';
   	 		    }
     }
     
@@ -415,7 +415,7 @@ struct ThisApplication : Application
           f << phyl->getLcaName () << '\t' << feature. name;
           if (gain_loss_leaves)
             f << '\t' << feature. getLeaves (phyl, false);
-          f << endl;
+          f << '\n';
         }
     }
 
@@ -427,9 +427,9 @@ struct ThisApplication : Application
         if (! feature. monophyletic ())
         {
           for (const Phyl* phyl : feature. gains)
-            f << phyl->getLcaName () << '\t' << feature. name << "\tgain" << endl;
+            f << phyl->getLcaName () << '\t' << feature. name << "\tgain" << '\n';
           for (const Phyl* phyl : feature. losses)
-            f << phyl->getLcaName () << '\t' << feature. name << "\tloss" << endl;
+            f << phyl->getLcaName () << '\t' << feature. name << "\tloss" << '\n';
         }
     }
 
@@ -459,7 +459,7 @@ struct ThisApplication : Application
         f         << patr. leaf1->getName ()
           << '\t' << patr. leaf2->getName ()
           << '\t' << patr. distance 
-          << endl;
+          << '\n';
     }
 	}
 };

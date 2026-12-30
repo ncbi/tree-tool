@@ -57,7 +57,7 @@ struct GenbankText final : Root
   	Record (const string &name_arg,
   	        bool isFeature_arg);
   	void saveText (ostream &os) const final
-  	  { os << name << ": " << getValue () << endl; }
+  	  { os << name << ": " << getValue () << '\n'; }
 
   	void addValue (const string &s);
   	string getValue () const;

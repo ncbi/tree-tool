@@ -77,7 +77,7 @@ struct ThisApplication : Application
 			ASSERT (! hmms. empty ());
 			hmms. sort ();
 			hmms. uniq ();
-	  	cout << it. first << '\t' << hmms. toString (",") << endl;
+	  	cout << it. first << '\t' << hmms. toString (",") << '\n';
 	  }    
   }
 };

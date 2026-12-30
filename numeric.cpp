@@ -777,9 +777,9 @@ Histogram::Histogram (Real start_arg,
 
 void Histogram::saveText (ostream &os) const
 { 
-  os << "bin\tcount" << endl;
+  os << "bin\tcount" << '\n';
   FFOR (size_t, i, bins. size ())
-    os << start + binRange * (Real) i << '\t' << bins [i] << endl;
+    os << start + binRange * (Real) i << '\t' << bins [i] << '\n';
 }
 
 

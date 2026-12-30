@@ -137,9 +137,9 @@ struct ThisApplication final : Application
 			
 			if (printP)
 			{
-			  cout << in. name1 << ' ' << in. name2 << endl;
+			  cout << in. name1 << ' ' << in. name2 << '\n';
 				align->printDistances (cout);
-				cout << endl;
+				cout << '\n';
 				align->printAlignment (cout, 60);  // PAR
 			}
 			
@@ -150,7 +150,7 @@ struct ThisApplication final : Application
 			                   ? (Real) align->getDiff ()
 			                   : align->getMinEditDistance ();
 		  const Real dissim = coeff * pow (d, power);  
-      output << in. name1 << '\t' << in. name2 << '\t' << dissim << endl;
+      output << in. name1 << '\t' << in. name2 << '\t' << dissim << '\n';
     }
   }
 };

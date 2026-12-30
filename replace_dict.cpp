@@ -90,7 +90,7 @@ struct ThisApplication : Application
       if (isLeft (f. line, prefix))
         for (const Pair<string>& p : pairs)
           replaceStr (f. line, p. first, p. second);
-      cout << f. line << endl;
+      cout << f. line << '\n';
     }
 	}
 };

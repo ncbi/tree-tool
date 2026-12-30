@@ -192,7 +192,7 @@ struct ThisApplication final : Application
     	    hashPeps << std::move (hp);
       	}
       }
-      cout << "# Proteins: " << hashPeps. size () << endl;
+      cout << "# Proteins: " << hashPeps. size () << '\n';
         
       section ("Indexing", false);
       // kmer2hps

@@ -80,7 +80,7 @@ void FlatTable::write (size_t xmlNum)
     if (i >= keys)
       row [i] = nullptr;
   }      
-  f << endl;
+  f << '\n';
 }
 
 
@@ -288,28 +288,28 @@ void Schema::printTableDdl (ostream &os,
     {
       os_tmp. reset (new ostringstream ());
       // "xml_num_", "id_" ??
-      *os_tmp << endl << endl;
-      *os_tmp << "drop   table " + sqlSchema_ + table << ";" << endl 
-              << "create table " + sqlSchema_ + table << endl << '(' << endl
-              << "  xml_num_ int  not null" << endl
-              << ", id_ bigint  not null" << endl;  
+      *os_tmp << '\n' << '\n';
+      *os_tmp << "drop   table " + sqlSchema_ + table << ";" << '\n' 
+              << "create table " + sqlSchema_ + table << '\n' << '(' << '\n'
+              << "  xml_num_ int  not null" << '\n'
+              << ", id_ bigint  not null" << '\n';  
       if (! refTable. empty ())
-        *os_tmp << ", " << refTable << "_id_ bigint  not null" << endl;  
+        *os_tmp << ", " << refTable << "_id_ bigint  not null" << '\n';  
       printColumnDdl (*os_tmp, curTable);  
-      *os_tmp << ");" << endl;
-      *os_tmp << "grant select on " << sqlSchema_ << table << " to public;" << endl;
+      *os_tmp << ");" << '\n';
+      *os_tmp << "grant select on " << sqlSchema_ << table << " to public;" << '\n';
     }
     if (indexP)
     {
-      os << "print '" << sqlSchema_ << table << "'" << endl;
-      os << "alter table " << sqlSchema_ << table << " add constraint " << table << "_pk primary key (xml_num_, id_);" << endl;
+      os << "print '" << sqlSchema_ << table << "'" << '\n';
+      os << "alter table " << sqlSchema_ << table << " add constraint " << table << "_pk primary key (xml_num_, id_);" << '\n';
       if (! refTable. empty ())
       {
-        os << "create index " << table << "_idx on " << sqlSchema_ << table << "(xml_num_," << refTable << "_id_);" << endl;
-        os << "alter table " << sqlSchema_ << table << " add constraint " << table << "_fk foreign key (xml_num_, " << refTable << "_id_) references " << sqlSchema_ << refTable << "(xml_num_,id_) on delete cascade;" << endl;
-        os << "-- delete /*top (1000000)*/ from " << sqlSchema_ << table << " with (tablock) where not exists (select null from " << refTable << " (nolock) where " << sqlSchema_ << refTable << ".xml_num_ = " << table << ".xml_num_ and " << refTable << ".id_ = " << table << "." << refTable << "_id_);" << endl;
+        os << "create index " << table << "_idx on " << sqlSchema_ << table << "(xml_num_," << refTable << "_id_);" << '\n';
+        os << "alter table " << sqlSchema_ << table << " add constraint " << table << "_fk foreign key (xml_num_, " << refTable << "_id_) references " << sqlSchema_ << refTable << "(xml_num_,id_) on delete cascade;" << '\n';
+        os << "-- delete /*top (1000000)*/ from " << sqlSchema_ << table << " with (tablock) where not exists (select null from " << refTable << " (nolock) where " << sqlSchema_ << refTable << ".xml_num_ = " << table << ".xml_num_ and " << refTable << ".id_ = " << table << "." << refTable << "_id_);" << '\n';
       }
-      os << endl << endl;
+      os << '\n' << '\n';
     }
   }
 
@@ -348,7 +348,7 @@ void Schema::printColumnDdl (ostream &os,
     string colName (getColumnName (curTable));
     if (colName. empty ())
       colName = "val_";  // ??
-    os << ", " << colName << ' ' << sqlType << endl;
+    os << ", " << colName << ' ' << sqlType << '\n';
   }
 
   for (const auto& it : name2schema)  

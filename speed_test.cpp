@@ -13,11 +13,11 @@ int main ()
   double d = 0.0;
   for (size_t i = 0; i < 100000000; i++) 
     d += sin (i);
-  cout << "Computation result: " << d << endl;
+  cout << "Computation result: " << d << '\n';
 
   const auto end = chrono::high_resolution_clock::now ();
   chrono::duration<double> elapsed = end - start;
-  cout << "Elapsed time: " << elapsed. count () << " seconds" << endl;
+  cout << "Elapsed time: " << elapsed. count () << " seconds" << '\n';
     
   return 0;
 }

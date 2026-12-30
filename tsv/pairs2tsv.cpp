@@ -52,7 +52,7 @@ struct Attr
   size_t num;
   
   void saveText (ostream &os) const
-    { os << name << '\t' << num << endl; }
+    { os << name << '\t' << num << '\n'; }
   bool operator< (const Attr& other) const
     { LESS_PART (other, *this, num);
       LESS_PART (*this, other, name);

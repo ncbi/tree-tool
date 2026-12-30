@@ -210,7 +210,7 @@ Hmm::Hmm (LineInput &li)
   
   ASSERT (meta ["ALPH"] == "amino");
   
-//cerr << "Loading " << name << endl;  
+//cerr << "Loading " << name << '\n';  
 
   // Model started
   // compo, profiles
@@ -223,7 +223,7 @@ Hmm::Hmm (LineInput &li)
   bool compoExists = false;
   while (li. nextLine () && field != eoh) 
   {
-  //cerr << "Line " << num + 1 << endl;  
+  //cerr << "Line " << num + 1 << '\n';  
     replace (li. line, '\t', ' ');
     trim (li. line);
     Profile* prev = nullptr;

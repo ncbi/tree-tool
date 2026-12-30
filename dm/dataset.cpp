@@ -193,10 +193,10 @@ bool Attr::missingsAll () const
 #if 0
 void Attr::summary (ostream &f) const
 {
-  f << name << endl;
-  f << getTypeStr () << endl;
+  f << name << '\n';
+  f << getTypeStr () << '\n';
   if (isConstant ())
-    f << "Constant" << endl;
+    f << "Constant" << '\n';
 }
 #endif
 
@@ -595,7 +595,7 @@ size_t RealAttr1::inf2missing ()
         cout << "Infinity:" 
              << ' ' << ds. objs [row] -> name 
              << ' ' << (*this) [row]
-             << endl;
+             << '\n';
       setMissing (row);
       n++;
     }
@@ -1304,7 +1304,7 @@ void NominAttr1::qc () const
   FFOR (size_t, i, ds. objs. size ())
     if (! isMissing (i) && ! ((*this) [i] < categories. size ()))
     {
-      cout << i << ": " << (*this) [i] << ' ' << categories. size () << endl;
+      cout << i << ": " << (*this) [i] << ' ' << categories. size () << '\n';
       ERROR;
     }
     
@@ -1688,7 +1688,7 @@ void RealAttr2::qc () const
         && ! finite (get (row, col))
        )
     {
-      cout << name << ' ' << ds. objs [row] -> name << ' ' << ds. objs [col] -> name << ' ' << get (row, col) << endl;
+      cout << name << ' ' << ds. objs [row] -> name << ' ' << ds. objs [col] -> name << ' ' << get (row, col) << '\n';
       ERROR; 
     }
 #endif
@@ -1782,7 +1782,7 @@ size_t RealAttr2::inf2missing ()
                << ' ' << ds. objs [row] -> name 
                << ' ' << ds. objs [col] -> name 
                << ' ' << get (row, col)
-               << endl;
+               << '\n';
         setMissing (row, col);
         n++;
       }
@@ -2188,7 +2188,7 @@ void Dataset::load (istream &is)
           iss. reset (line);
           value. clear ();
           iss >> objName1 >> objName2 >> value;
-        //cout << objName1 << ' ' << objName2 << ' ' << value << endl;  
+        //cout << objName1 << ' ' << objName2 << ' ' << value << '\n';  
           const string atLine (" at line " + toString (i + 1));
           if (value. empty ())
             throw runtime_error (FUNC "End-of-file reading " + twoWayAttrName + atLine);
@@ -2206,7 +2206,7 @@ void Dataset::load (istream &is)
               cerr << attr2->name << ' '<< objName1_old << ' ' << objName2_old << ": ";
               for (const string &value : values)
                  cerr << ' ' << value;
-              cerr << endl;  
+              cerr << '\n';  
             }
           #endif
             loadObjPair (objName1_old, objName2_old, std::move (values), *attr2);
@@ -2545,16 +2545,16 @@ void Sample::save (const Vector<size_t>* objNums,
   os << "OBJNUM " << activeObjs << " name ";
   if (unitMult)
     os << " no";
-  os << "mult" << endl;
+  os << "mult" << '\n';
   
   // Attributes
-  os << "ATTRIBUTES" << endl;
+  os << "ATTRIBUTES" << '\n';
   for (const Attr* attr : attrs)
-  	os << "  " << attr->name << " " << attr->getTypeStr () << endl;
+  	os << "  " << attr->name << " " << attr->getTypeStr () << '\n';
 
 
   // Data
-  os << "DATA" << endl;
+  os << "DATA" << '\n';
   
 #if 0
   Vector<size_t> widths;
@@ -2591,14 +2591,14 @@ void Sample::save (const Vector<size_t>* objNums,
   for (const Attr* attr : attrs)
     if (const Attr2* attr2 = attr->asAttr2 ())
     {
-    	os << attr2->name << " FULL" << endl;  // Use other formats ??
+    	os << attr2->name << " FULL" << '\n';  // Use other formats ??
     	attr2->save (os, *this);
     }
 
   // COMMENT
   if (ds->objCommented ())
   {
-    os << "COMMENT" << endl;
+    os << "COMMENT" << '\n';
     for (Iterator it (*this, objNums); it ();)  
       os << nvl (ds->objs [*it] -> comment, missingStr) << '\n';
   }
@@ -2848,12 +2848,12 @@ Real Distribution::getLogLikelihood () const
   	s. add (it. mult * x);
  /*if (! finite (s))
   	{
-  	  cout << an. space. ds. objs [*it] -> name << endl;
+  	  cout << an. space. ds. objs [*it] -> name << '\n';
   	  ERROR;
   	}*/
   }
 /*if (verbose ())
-    cout << "logLikelihood = " << s << endl;  */
+    cout << "logLikelihood = " << s << '\n';  */
   return s. get ();
 }
 
@@ -2871,7 +2871,7 @@ Normal Distribution::getEntropyDistribution () const
   Normal normal;
   normal. setParam (mean, sigma);
   if (verbose ())
-	  cout << "Entropy distribution: mean = " << mean << ", SD = " << sigma << endl;
+	  cout << "Entropy distribution: mean = " << mean << ", SD = " << sigma << '\n';
   
   return normal;
 }
@@ -2891,7 +2891,7 @@ Prob Distribution::getFitness_entropy () const
 
 	const Real entropy_est = getEntropy_est ();
   if (verbose ())
-	  cout << "Entropy^: " << entropy_est << endl;
+	  cout << "Entropy^: " << entropy_est << '\n';
 
   return getEntropyDistribution (). pValue_2tail (entropy_est);
 }
@@ -3287,7 +3287,7 @@ void Binomial::estimate ()
 				{
 					const Real y = pmf_ (x);
 				//if (verbose ())
-					//cout << "pmf(" << x << ")=" << y << endl;
+					//cout << "pmf(" << x << ")=" << y << '\n';
 		      sumLog += y * ((Real) x / p - (Real) (n - x) / (1.0 - p));
 				  sum    += y;
 			    ASSERT (! isNan (sumLog));
@@ -3337,7 +3337,7 @@ void Binomial::estimate ()
 				p_ = (n_re + c + ((n_re - c >= 0.0) ? -1.0 : 1.0) * d_sqrt) / (2.0 * c);  // The other solution: isProb() => second local MLE
 				ASSERT (isProb (p_));
 			}
-		//cout << "c=" << c << " p_=" << p_ << endl;  
+		//cout << "c=" << c << " p_=" << p_ << '\n';  
 		}
 		while (fabs (p - p_) > 1e-5);  // PAR
 	}
@@ -3514,7 +3514,7 @@ void Zipf::setParamFunc ()
  	p_supp = (zeta_geSupp - zeta_gtSupp) * c;
  	p_ltSupp = zeta_ltSupp * c;
  	
-//cout << lo << " " << alpha << " " << zeta (alpha, lo) << " " << zeta_gtSupp << " " << zeta_geSupp << " " << zeta_ltSupp << endl;  
+//cout << lo << " " << alpha << " " << zeta (alpha, lo) << " " << zeta_gtSupp << " " << zeta_geSupp << " " << zeta_ltSupp << '\n';  
  	
  	if (hiBound < inf)
  		cat. setParam (*this, (int) lo, real2int (hiBound));
@@ -3571,16 +3571,16 @@ void Zipf::estimate ()
   }
 #if 0
   CONST_ITER (Data, it, data)
-    cout << (*it). first << " " << (*it). second << endl;
+    cout << (*it). first << " " << (*it). second << '\n';
 #endif
   const Real alpha_max = -1.0 /*(hiBound == inf ? -1 : 0)*/ - 1e-5;  // PAR
   const Real alpha_min = -10.0;  // PAR
   if (verbose ())
   {
-	  cerr << "goal = " << zf. goal << endl;  
-	  cerr << "f(alpha_min) = " << zf. f (alpha_min) << endl;  
-	  cerr << "f(alpha_max) = " << zf. f (alpha_max) << endl;  
-	  cerr << "f(-0.5)  = " << zf. f (-0.5) << endl;  
+	  cerr << "goal = " << zf. goal << '\n';  
+	  cerr << "f(alpha_min) = " << zf. f (alpha_min) << '\n';  
+	  cerr << "f(alpha_max) = " << zf. f (alpha_max) << '\n';  
+	  cerr << "f(-0.5)  = " << zf. f (-0.5) << '\n';  
 	}
   Real alpha_;  
   if      (zf. f (alpha_min) >= 0.0)  // ??
@@ -3594,7 +3594,7 @@ void Zipf::estimate ()
   FOR (uint, i, 30)
   {
   	setParam (alpha_ + 0.001 * i);
-  	cout << alpha << " " << getEntropy_est () << endl;
+  	cout << alpha << " " << getEntropy_est () << '\n';
   }
 #endif   
   setParam (alpha_);
@@ -4139,7 +4139,7 @@ void UniKernel::estimate ()
     Real halfWindow_hi = getRange () / 2;  // otherwise uniform distribution will have a higher likelihood
     Real step = pow (halfWindow_hi / halfWindow_lo, 0.01);  // PAR
     if (verbose ())
-      cout << halfWindow_lo << " <= halfWindow <= " << halfWindow_hi << "  step = " << step << endl;
+      cout << halfWindow_lo << " <= halfWindow <= " << halfWindow_hi << "  step = " << step << '\n';
     Progress prog;
     while (greaterReal (halfWindow_hi, halfWindow_lo, /*getRange () * */ 1e-4))  // PAR
     {
@@ -4183,14 +4183,14 @@ Real UniKernel::setPoints ()
     }
   }
   if (verbose ())
-    cout << "SD = " << mv. getSD () << endl;  
+    cout << "SD = " << mv. getSD () << '\n';  
     
   var_cast (analysis) -> sample. mult_sum = multSum. back ();
 
   // attr_min, attr_max
   attr. getMinMax (analysis->sample, attr_min, attr_max);
   if (verbose ())
-    cout << attr_min << " " << attr_max << endl;
+    cout << attr_min << " " << attr_max << '\n';
     
   return mv. getSD ();
 }
@@ -4228,7 +4228,7 @@ void UniKernel::estimate_ (Real halfWindow_lo,
         
     Unverbose unv;
     if (verbose ())
-      cout << "uniform_prob = " << uniform_prob << "  halfWindow = " << halfWindow << "  logLikelihood = " << logLikelihood. get () << endl;
+      cout << "uniform_prob = " << uniform_prob << "  halfWindow = " << halfWindow << "  logLikelihood = " << logLikelihood. get () << '\n';
     
     if (maximize (logLikelihood_max, logLikelihood. get ()))
     {
@@ -4242,7 +4242,7 @@ void UniKernel::estimate_ (Real halfWindow_lo,
   halfWindow   = halfWindow_best;
   uniform_prob = uniform_prob_best;
   if (verbose ())
-    cout << "step = " << step << "  best: uniform_prob = " << uniform_prob << "  halfWindow = " << halfWindow << "  logLikelihood = " << logLikelihood_max << endl;
+    cout << "step = " << step << "  best: uniform_prob = " << uniform_prob << "  halfWindow = " << halfWindow << "  logLikelihood = " << logLikelihood_max << '\n';
 }
 
 
@@ -4280,7 +4280,7 @@ void UniKernel::set_uniform_prob ()
   ASSERT (isProb (uniform_prob));
   {
     ONumber on (cout, 6, true);
-    cout << "uniform_prob = " << uniform_prob << endl;
+    cout << "uniform_prob = " << uniform_prob << '\n';
   }
 #endif
 
@@ -4454,29 +4454,29 @@ void MultiNormal::qc () const
 void MultiNormal::saveText (ostream& os) const
 {
   MultiDistribution::saveText (os);
-  os << endl;    	
+  os << '\n';    	
 
-  os << "Mean:" << endl;    	
+  os << "Mean:" << '\n';    	
   mu. saveText (os);
 
-  os << "VC(exact):" << endl;    	
+  os << "VC(exact):" << '\n';    	
   sigmaExact. saveText (os);
 
   if (variance_min. min ())
   {  
-    os << "VC(inflated):" << endl;    	
+    os << "VC(inflated):" << '\n';    	
     sigmaInflated. saveText (os);
 
-    os << "variance_min:" << endl;
+    os << "variance_min:" << '\n';
     variance_min. saveText (os);  
   }
   
   if (verbose ())
   {  
-    os << "VC-1:" << endl;    	
+    os << "VC-1:" << '\n';    	
     sigmaInv. saveText (os);
     
-    os << "coeff: " << coeff << endl;
+    os << "coeff: " << coeff << '\n';
   }
 }
 
@@ -4520,20 +4520,20 @@ void MultiNormal::setParamFunc ()
   // sigma
 	if (verbose ())
 	{
-		cout << endl;
-		cout << "variance_min:" << endl;
+		cout << '\n';
+		cout << "variance_min:" << '\n';
 		variance_min. saveText (cout);
-		cout << "Mu:" << endl;
+		cout << "Mu:" << '\n';
 		mu. saveText (cout);
-		cout << "VC:" << endl;
+		cout << "VC:" << '\n';
 		sigmaExact. saveText (cout);
 	}
   const bool inflated = inflateSigma ();
 	if (verbose ())
 	{
-		cout << endl;
-		cout << "Inflated = " << inflated << endl;
-		cout << "VC:" << endl;
+		cout << '\n';
+		cout << "Inflated = " << inflated << '\n';
+		cout << "VC:" << '\n';
 		sigmaInflated. saveText (cout);
 	}
   	
@@ -4550,7 +4550,7 @@ void MultiNormal::setParamFunc ()
 	   )  
 	{
 	#if 0
-	  cout << "det = " << det. get () << "  ave = " << det. getAverage () << "  abs = " << sigmaInv. maxAbs () << endl;
+	  cout << "det = " << det. get () << "  ave = " << det. getAverage () << "  abs = " << sigmaInv. maxAbs () << '\n';
 	  ERROR;
 	#endif
 	  return;
@@ -4560,11 +4560,11 @@ void MultiNormal::setParamFunc ()
 
 	if (verbose ())
 	{
-		cout << endl;
-		cout << "VC-1:" << endl;
+		cout << '\n';
+		cout << "VC-1:" << '\n';
 		sigmaInv. saveText (cout);
-		cout << endl;
-		cout << "Cholesky:" << endl;
+		cout << '\n';
+		cout << "Cholesky:" << '\n';
 	  cholesky. saveText (cout);
 	}
 }
@@ -4662,7 +4662,7 @@ void MultiNormal::estimate ()
   setParam ();
   if (verbose ())
     if (isNan (coeff))
-      cout << "det = 0" << endl;
+      cout << "det = 0" << '\n';
 }
 
 
@@ -4689,7 +4689,7 @@ bool MultiNormal::inflateSigma ()
 
 
   if (verbose ())
-    cout << "inflateSigma" << endl;
+    cout << "inflateSigma" << '\n';
   ASSERT (sigmaExact. psd);
 	Eigens eigens (sigmaExact, sigmaExact. rowsSize (false), 1.0, 0.0, 1e-4 * sqrt (variance_min. min ()), 2000);  // PAR
 	{
@@ -4713,7 +4713,7 @@ bool MultiNormal::inflateSigma ()
     {
     	changed = true;
     	if (verbose ())
-    	  cout << "eigens.values[" << i << "] = " << variance_min [i] << endl;
+    	  cout << "eigens.values[" << i << "] = " << variance_min [i] << '\n';
     }
   if (! changed)
   	return false;
@@ -4766,7 +4766,7 @@ void Mixture::Component::estimate ()
   Sample& sample = var_cast (distr->getAnalysisCheck ()) -> sample;
   const Component2Sample c2s (sample, *this);  
   if (verbose ())
-    cout << "multSum = " << sample. mult_sum << endl;
+    cout << "multSum = " << sample. mult_sum << '\n';
 //if (sample. mult_sum < 0.001)  // PAR
   //return false;
 	distr->estimate (); 
@@ -4857,7 +4857,7 @@ void Mixture::saveText (ostream& os) const
 		const Component* comp = components [i];
 		comp->saveText (os);
 		if (! comp->distr->asUniDistribution ())
-		  os << endl;
+		  os << '\n';
 	}
 }
 
@@ -5032,7 +5032,7 @@ void Mixture::estimate ()
   const Analysis1* analysis = getAnalysisCheck ();
   
   bool objProbStart = getParamSet ();
-//cout << "objProbStart = " << objProbStart << endl;  
+//cout << "objProbStart = " << objProbStart << '\n';  
 
 #ifndef NDEBUG	
 	if (! objProbStart)
@@ -5049,7 +5049,7 @@ void Mixture::estimate ()
   do
   {
     if (verbose ())
-      cout << endl << "entropyEst_best = " << entropyEst_best << endl;
+      cout << '\n' << "entropyEst_best = " << entropyEst_best << '\n';
       
 	  // Component::objProb
 	  if (objProbStart)
@@ -5083,7 +5083,7 @@ void Mixture::estimate ()
 	  FOR_REV (size_t, i, components. size ())  // --> for ??
 	  {
 	    if (verbose ())
-	      cout << "Estimating component " << (i + 1) << endl;
+	      cout << "Estimating component " << (i + 1) << '\n';
 	  #if 1
 	    var_cast (components [i]) -> estimate ();
 	    if (verbose ())
@@ -5095,7 +5095,7 @@ void Mixture::estimate ()
 	    {
 	    	components. erasePtr (i);
   	    if (verbose ())
-  	      cout << "Component is erased" << endl;
+  	      cout << "Component is erased" << '\n';
 	    }
 	  #endif
 	  }
@@ -5112,7 +5112,7 @@ void Mixture::estimate ()
 	  	  if (verbose ())
 	  	  {
 	  	    ONumber on (cout, 6, true);
-	  	    cout << "P(component " << (i + 1) << ") = " << vec [i] << endl;
+	  	    cout << "P(component " << (i + 1) << ") = " << vec [i] << '\n';
 	  	  }
 	  	}
 		}
@@ -5410,7 +5410,7 @@ Clustering::Clustering (const Sample &sample_arg,
   // Global cluster
   {
   	if (verbose ())
-  	  cout << "Global Cluster" << endl; 
+  	  cout << "Global Cluster" << '\n'; 
   	Mixture::Component* comp = addCluster (1);
 	  comp->distr->estimate ();
 	  mixt. setParam ();
@@ -5429,12 +5429,12 @@ Clustering::Clustering (const Sample &sample_arg,
 	  {
 	  	if (verbose ())
 	  	{
-	  	  cout << endl << "# Clusters = " << mixt. components. size () << "  Entropy_best = " << entropy_best << endl; 
+	  	  cout << '\n' << "# Clusters = " << mixt. components. size () << "  Entropy_best = " << entropy_best << '\n'; 
 	  	  Unverbose unv1;
 		  	if (verbose ())
 		  	{
   	      mixt. saveText (cout);  
-		  	  cout << endl;  
+		  	  cout << '\n';  
   	    }
 	  	}
 
@@ -5459,7 +5459,7 @@ Clustering::Clustering (const Sample &sample_arg,
   	  	             << "  paramCout = " << work. mixt. paramCount ()
   	  	             << "  mult_sum = " << sample. mult_sum
   	  	             << "  entropy_best = " << entropy_best
-  	  	             << endl;
+  	  	             << '\n';
   	  	    work. mixt. saveText (cout);
   	  	  }
   	  	  if (   work. mixt. getParamSet ()
@@ -5491,7 +5491,7 @@ Clustering::Clustering (const Sample &sample_arg,
   	  	             << "  paramCout = " << work. mixt. paramCount ()
   	  	             << "  mult_sum = " << sample. mult_sum
   	  	             << "  entropy_best = " << entropy_best
-  	  	             << endl;
+  	  	             << '\n';
   	  	    work. mixt. saveText (cout);
   	  	  }
   	  	  if (   work. mixt. getParamSet ()
@@ -5599,7 +5599,7 @@ void Clustering::setAnalysis ()
 void Clustering::splitCluster (size_t num)
 {
   if (verbose ())
-    cout << "Splitting cluster " << num + 1 << endl;
+    cout << "Splitting cluster " << num + 1 << '\n';
 
 	Mixture::Component* oldComp = var_cast (mixt. components [num]);
 	oldComp->prob /= 2.0;  // ??
@@ -5631,7 +5631,7 @@ void Clustering::splitCluster (size_t num)
   ASSERT (! mixt. getParamSet ());
 
   if (verbose ())
-    cout << "Cluster is split" << endl;
+    cout << "Cluster is split" << '\n';
 }
 
 
@@ -5732,7 +5732,7 @@ bool Clustering::mergeClose (NominAttr1 &nominAttr,
   	{
   	  const Prob confused = mixt. getOverlap (i, j);
   	  if (verbose ())
-  	    cout << "Cluster " << i + 1 << " vs. cluster " << j + 1 << ": confused = " << confused << endl;
+  	    cout << "Cluster " << i + 1 << " vs. cluster " << j + 1 << ": confused = " << confused << '\n';
  	    if (confused >= confused_max)
  	      var_cast (clusters [i]) -> merge (* var_cast (clusters [j]));
     }
@@ -5875,7 +5875,7 @@ void Clustering::processSubclusters (const string &clusterAttrName,
     Unverbose unv;
     const Canonical can (*this);
     can. qc ();
-    cout << "Canonical projections = " << can. getOutDim () << endl;
+    cout << "Canonical projections = " << can. getOutDim () << '\n';
     if (can. getOutDim ())
       sp1 << can. createSpace ("CC_", ds);
   }
@@ -5973,7 +5973,7 @@ void Clustering::processSubclusters (const string &clusterAttrName,
         UniKernel uniKernel (analysis);
         uniKernel. estimate ();
         uniKernel. qc ();
-      //cout << uniKernel. nameParam () << endl;
+      //cout << uniKernel. nameParam () << '\n';
         auto* pdf = new PositiveAttr1 (attrPrefix + "2", ds, 3);  // PAR
         sp1 << pdf;
         for (Iterator it (sample); it ();)  
@@ -5991,7 +5991,7 @@ void Clustering::processSubclusters (const string &clusterAttrName,
         sp1 << spCan;
         if (verbose ())
         {
-          cout << "Separating cluster " << i + 1 << ": " << can. eigenValues [0] << endl;
+          cout << "Separating cluster " << i + 1 << ": " << can. eigenValues [0] << '\n';
           can. saveText (cout);
         }
       #if 0
@@ -6009,7 +6009,7 @@ void Clustering::processSubclusters (const string &clusterAttrName,
         UniKernel uniKernel (analysis);
         uniKernel. estimate ();
         uniKernel. qc ();
-      //cout << uniKernel. nameParam () << endl;
+      //cout << uniKernel. nameParam () << '\n';
         auto* pdf = new PositiveAttr1 (attrPrefix + "2", ds);
         sp1 << pdf;
         for (Iterator it (sample); it ();)  
@@ -6029,13 +6029,13 @@ void Clustering::processSubclusters (const string &clusterAttrName,
       contTab. putInc (false, (*clustNominAttr) [*it], (*classAttr) [*it], 1.0);
     // Quality ??
     // Rename clustNominAttr->categories ??
-    cout << endl;
-    cout << clusterAttrName << " Class N" << endl;
+    cout << '\n';
+    cout << clusterAttrName << " Class N" << '\n';
     ONumber on (cout, 0, false);
     FFOR (size_t, row, contTab. rowsSize (false))
       FFOR (size_t, col, contTab. rowsSize (true))
         if (const Real v = contTab. get (false, row, col))
-          cout << clustNominAttr->categories [row] << " " << classAttr->categories [col] << " " << v << endl;
+          cout << clustNominAttr->categories [row] << " " << classAttr->categories [col] << " " << v << '\n';
   }
 #endif
 }
@@ -6198,14 +6198,14 @@ void Canonical::qc () const
           if (row == col) 
             { if (! eqReal (a, 1.0, 1e-1))  // PAR
               {
-                cout << a << endl;
+                cout << a << '\n';
                 ERROR;
               }
             }
           else
             { if (! eqReal (a, 0.0, 1e-1))  // PAR
               {
-                cout << a << endl;  
+                cout << a << '\n';  
                 ERROR;
               }
             }
@@ -6229,21 +6229,21 @@ void Canonical::qc () const
 
 void Canonical::saveText (ostream &os) const
 { 
-  os << endl << "Between:" << endl;
+  os << '\n' << "Between:" << '\n';
   between. saveText (os);
 
-  os << endl << "Within:" << endl;
+  os << '\n' << "Within:" << '\n';
   within. saveText (os);
   
   if (choleskyInv. defined ())
   { 
-    os << endl << "Cholesky:" << endl;
+    os << '\n' << "Cholesky:" << '\n';
     choleskyInv. saveText (os);
 
-    os << endl << "basis:" << endl;
+    os << '\n' << "basis:" << '\n';
     basis. saveText (os);
 
-    os << endl << "eigenValues:" << endl;
+    os << '\n' << "eigenValues:" << '\n';
     eigenValues. saveText (os);
   }
 }
@@ -6370,8 +6370,8 @@ Space1<RealAttr1> Mds::createSpace (const string &realAttrPrefix,
   	  const Real x = get (*it, attrNum, false);
   	  if (isNan (x))
   	  {
-  	    cout << "Object=" << *it << " Attr=" << attrNum << endl;
-  	    cout << eigens. basis. get (false, *it, attrNum) << " " << eigens. values [attrNum] << endl;
+  	    cout << "Object=" << *it << " Attr=" << attrNum << '\n';
+  	    cout << eigens. basis. get (false, *it, attrNum) << " " << eigens. values [attrNum] << '\n';
   	    ERROR;
   	  }
   	  (*realAttrs [attrNum]) [*it] = x;
@@ -6661,7 +6661,7 @@ void PositiveAverage::calibrate (size_t iter_max)
         setComponent (model. components [attrNum], * space [attrNum], false /*, outliers [attrNum]*/);
  		
  		const Real diff = model. getParam (). maxAbsDiff (false, param_old, false);
-    cerr << iter + 1 << ' ' << diff << ' ' << model. getVar () << endl;
+    cerr << iter + 1 << ' ' << diff << ' ' << model. getVar () << '\n';
  		if (diff < 1e-6)  // PAR
  			break;
  			

@@ -208,7 +208,7 @@ struct ThisApplication : Application
                 first = false;
               }
             }
-            osPar << endl;
+            osPar << '\n';
           }
           sm. mult [*it] = 0;
         }
@@ -230,8 +230,8 @@ struct ThisApplication : Application
       cl. qc ();
   	  if (verbose ()) 
         cl. saveText (cout);
-      cout << "# Clusters = " << cl. mixt. components. size () << endl;
-      cout << "Entropy = " << cl. mixt. getEntropy_est () << endl;
+      cout << "# Clusters = " << cl. mixt. components. size () << '\n';
+      cout << "Entropy = " << cl. mixt. getEntropy_est () << '\n';
       JsonArray* jClusts = jRoot ? new JsonArray (jRoot. get (), "clusters") : nullptr;
       cl. processSubclusters (clusterAttrName, mergeClose, attrsOrig, jClusts, attrPValue, clusteringDir, getFileName (inFName), ds, sp1);
     }

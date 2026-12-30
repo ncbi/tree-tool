@@ -181,8 +181,8 @@ void segmFaultHandler (int /*sig_num*/)
 {
   signal (SIGPIPE, SIG_DFL);
   if (sigpipe)
-    exit (0);
-  exit (1);
+    Common_sp::exit (0);
+  Common_sp::exit (1);
 }
 
 }
@@ -223,6 +223,16 @@ namespace
 
 
 
+void flush ();
+
+[[noreturn]] void exit (int status)
+{ 
+  flush ();
+  ::exit (status);
+}
+
+
+
 [[noreturn]] void errorExit (const char* msg,
                              bool segmFault)
 // alloc() may not work
@@ -233,30 +243,28 @@ namespace
 
 	// time ??
   if (contains (msg, error_caption))  // msg already is the result of errorExit()
-    *os << endl << msg << endl;
+    *os << '\n' << msg << '\n';
   else
   {
-  	*os << endl;
+  	*os << '\n';
   	{
   	  const OColor oc (*os, Color::red, true, true);
       *os << error_caption;
     }
-    *os << endl
-        << msg << endl << endl;
+    *os << '\n'
+        << msg << '\n' << '\n';
   #ifndef _MSC_VER
-    #define GETENV(var)  { if (const char* s = getenv (var)) *os << var << ": " << s << endl; }
+    #define GETENV(var)  { if (const char* s = getenv (var)) *os << var << ": " << s << '\n'; }
     GETENV ("HOSTNAME");
     GETENV ("SHELL");
     GETENV ("PWD");
     GETENV ("PATH");
     #undef GETENV
   #endif
-  	*os << "Progam name:  " << programName << endl
-  	    << "Command line: " << getCommandLine () << endl;
+  	*os << "Progam name:  " << programName << '\n'
+  	    << "Command line: " << getCommandLine () << '\n';
   }
 //system (("env >> " + logFName). c_str ());
-
-  os->flush ();
 
   if (cxml)
   {
@@ -268,10 +276,12 @@ namespace
       cxml->print (line);
     }
   }
+  
+  flush ();
 
   if (segmFault)
-    abort ();
-  exit (1);
+    ::abort ();
+  Common_sp::exit (1);
 }
 
 
@@ -422,7 +432,7 @@ void Chronometer_CPU::print (ostream &os) const
     const ONumber onm (os, 2, false);
     os << (double) time / CLOCKS_PER_SEC << " sec.";
   }
-  os << endl;
+  os << '\n';
 }
 
 
@@ -458,10 +468,10 @@ Chronometer_Wallclock_OnePass::~Chronometer_Wallclock_OnePass ()
     const ONumber on (os, 0, false);
     os << difftime (stop, start) << " sec.";
   }
-  os << endl;
+  os << '\n';
 
   if (addNewLine)
-    os << endl;
+    os << '\n';
 }
 
 
@@ -1390,7 +1400,7 @@ void copyText (const string &inFName,
   LineInput li (inFName);
   while (li. nextLine ())
     if ((size_t) li. lineNum > skipLines)
-      os << li. line << endl;
+      os << li. line << '\n';
 }
 
 
@@ -1508,7 +1518,7 @@ string makeTempDir ()
   	const string testFName (tmp + "/test");
     {
       ofstream f (testFName);
-      f << "abc" << endl;
+      f << "abc" << '\n';
       if (! f. good ())
 		    throw runtime_error (tmpDir + " is full, make space there or use environment variable TMPDIR to change location for temporary files");
     }
@@ -1855,7 +1865,7 @@ void exec (const string &cmd,
 
 //Chronometer_OnePass cop (cmd);
   if (verbose ())
-  	cout << cmd << endl;
+  	cout << cmd << '\n';
   LOG (cmd);
 
 	const int status = system (cmd. c_str ());  // pipefail's are not caught
@@ -1914,7 +1924,7 @@ Threads::Threads (size_t threadsToStart_arg,
 	if (! quiet && verbose (1) && threadsToStart)
 	{
     const OColor c (cerr, Color::green, false, true);  // Cf. Progress::report()
-    cerr << "# Threads started: " << threadsToStart + 1/*main thread*/ << endl;
+    cerr << "# Threads started: " << threadsToStart + 1/*main thread*/ << '\n';
   }
 }
 
@@ -2063,6 +2073,20 @@ Xml::Tag::~Tag ()
 
 
 unique_ptr<Xml::File> cxml;
+
+
+
+
+void flush ()
+{ 
+  cout. flush ();
+  cerr. flush ();
+  clog. flush ();
+  if (logPtr)
+    logPtr->flush ();
+  if (cxml)
+    cxml->flush ();
+}
 
 
 
@@ -2261,7 +2285,7 @@ Progress::~Progress ()
 
 	report ();
   if (n)
-    cerr << endl;
+    cerr << '\n';
   beingUsed--;
 }
 
@@ -2589,7 +2613,7 @@ void Token::readInput (CharInput &in,
   qc ();
 
   if (verbose ())
-  	cout << tp. str () << type2str (type) << ' ' << *this << endl;
+  	cout << tp. str () << type2str (type) << ' ' << *this << '\n';
 }
 
 
@@ -4256,7 +4280,7 @@ int Application::run (int argc,
             else
             {
   	          const bool screen = ! isRedirected (cout);
-              cout << getHelp (screen) << getDocumentation (screen) << getUpdates (screen) << endl;
+              cout << getHelp (screen) << getDocumentation (screen) << getUpdates (screen) << '\n';
               return 0;
             }
           }
@@ -4266,7 +4290,7 @@ int Application::run (int argc,
               throw runtime_error ("Single keyword " + strQuote (versionS) + " is expected\n\n" + getInstruction (false));
             else
             {
-              cout << version << endl;
+              cout << version << '\n';
               return 0;
             }
           }
@@ -4309,7 +4333,7 @@ int Application::run (int argc,
 	    if (programArgs. size () == 1 && (! positionalArgs. empty () || needsArg))
 	    {
 	      const bool screen = ! isRedirected (cout);
-	      cout << getInstruction (screen) << getDocumentation (screen) << endl;
+	      cout << getInstruction (screen) << getDocumentation (screen) << '\n';
 	      return 1;
 	    }
 
@@ -4351,7 +4375,7 @@ int Application::run (int argc,
       if (! logFName. empty ())
       {
     		logPtr = new ofstream (logFName, ios_base::app);
-    		*logPtr << endl << getNow () << endl << "$ " << getCommandLine () << endl;
+    		LOG ('\n' + getNow () + '\n' + "$ " + getCommandLine ());
       }
     }
 
@@ -4433,8 +4457,8 @@ int Application::run (int argc,
     	  const OColor oc (*os, Color::red, true, true);
         *os << error_caption;
       }
-      *os << endl << e. what () << endl;
-      exit (1);
+      *os << '\n' << e. what () << '\n';
+      Common_sp::exit (1);
     }
 	catch (const std::exception &e)        { errorExitStr (ifS (errno, strerror (errno) + string ("\n")) + e. what ()); }
 

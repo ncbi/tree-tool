@@ -597,7 +597,7 @@ struct Tree : DiGraph
 	void saveText (ostream &os) const override
 	  { if (root)
 	  	  root->saveText (os);
-      os << endl;
+      os << '\n';
     }
 
 
@@ -605,7 +605,7 @@ struct Tree : DiGraph
                     bool internalNames,
                     bool minimalLeafName) const
     { root->printNewick_ (os, internalNames, minimalLeafName);
-    	os << ';' << endl;
+    	os << ';' << '\n';
     }
     // Input: internalNames <=> print name at each internal node
   void printAsn (ostream &os) const;	

@@ -200,7 +200,7 @@ struct ThisApplication final : Application
       if (first)
         first = false;
       else
-        cout << endl;
+        cout << '\n';
       for (const Link* link : links)
         link->saveText (cout);
     } 

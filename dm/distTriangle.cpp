@@ -189,32 +189,14 @@ Save clusters in " + dmSuff + "-files\
       size_t row_bad, col_bad;   
       var_cast (dist) -> matr. symmetrize (maxCorrection, row_bad, col_bad);
       if (maxCorrection > 2 * pow (10, - (Real) dist->decimals))
-        cout << "maxCorrection = " << maxCorrection << " at " << ds. objs [row_bad] -> name << ", " << ds. objs [col_bad] -> name << endl;
+        cout << "maxCorrection = " << maxCorrection << " at " << ds. objs [row_bad] -> name << ", " << ds. objs [col_bad] -> name << '\n';
     }
-  #if 0
-    {
-   	  size_t row, col;
-  	  if (dist->matr. existsMissing (false, row, col))
-      {
-      #if 0
-      	var_cast (dist->matr). put (false, row, col, inf);
-      #else
-        cout << dist->name << " [" << row + 1 << "] [" << col + 1 << "] is missing" << endl;
-        exit (1);
-      #endif
-      }
-    }
-  #endif
 	  {
   	  size_t row;
       if (! dist->matr. zeroDiagonal (row))
       {
-      #if 0
-      	var_cast (dist->matr). put (false, row, row, 0);
-      #else
-       	cout << dist->name << " [" << row + 1 << "] [" << row + 1 << "] = " << dist->matr. get (false, row, row) << " != 0" << endl;
-       	exit (1);
-      #endif
+       	cout << dist->name << " [" << row + 1 << "] [" << row + 1 << "] = " << dist->matr. get (false, row, row) << " != 0" << '\n';
+       	Common_sp::exit (1);
       }
     }
     
@@ -237,7 +219,7 @@ Save clusters in " + dmSuff + "-files\
           distMV << r;
       }
     const Real ave = distMV. getMean ();
-    cout << "Average distance = " << ave << endl; 
+    cout << "Average distance = " << ave << '\n'; 
 
 
     unordered_map <const DisjointCluster*, Vector<size_t/*objNum*/>> cluster2objs;  cluster2objs. rehash (ds. objs. size ());
@@ -301,7 +283,7 @@ Save clusters in " + dmSuff + "-files\
       FOR (size_t, i, ds. objs. size ())
         cluster2objs [var_cast (ds. objs [i]) -> getDisjointCluster ()] << i;
     }
-    cout << "# Clusters = " << cluster2objs. size () << endl;
+    cout << "# Clusters = " << cluster2objs. size () << '\n';
     
     
     unique_ptr<OFStream> hybridF;
@@ -314,12 +296,12 @@ Save clusters in " + dmSuff + "-files\
       ASSERT (! objs. empty ());
       if (objs. size () == 1)
       {
-        cout << endl << "Singleton: " << ds. objs. at (objs. front () ) -> name << endl;
+        cout << '\n' << "Singleton: " << ds. objs. at (objs. front () ) -> name << '\n';
         continue;  
       }
         
       nClust++;
-      cout << endl << "Cluster #" << nClust << ":  size=" << objs. size () << endl;   
+      cout << '\n' << "Cluster #" << nClust << ":  size=" << objs. size () << '\n';   
       Set<size_t> objSet;
       insertIter (objSet, objs);
       ASSERT (objSet. size () == objs. size ());
@@ -366,12 +348,12 @@ Save clusters in " + dmSuff + "-files\
                            << " > d(" << xName << "," << zName << ") + d(" << zName << "," << yName << ") = " << dPair
                          //<< " by " << deviation << " (" << fraction * 100.0 << " %)"
                            << " hybridness = " << hybridness
-                           << endl;
+                           << '\n';
                 }
               }
         }
       }
-      cout << "# Violations = " << violations. size () << endl;
+      cout << "# Violations = " << violations. size () << '\n';
           
       // Set-covering problem: approximation alogorithm
       const size_t violationsNum = violations. size ();
@@ -421,7 +403,7 @@ Save clusters in " + dmSuff + "-files\
                     << '\t' << (ds. objs [violation_worst. z] -> name == v. name)
                     << '\t' << (ds. objs [violation_worst. x] -> name == v. name)
                     << '\t' << (ds. objs [violation_worst. y] -> name == v. name)
-                    << endl;
+                    << '\n';
 
         v. saveText (cout);
         const Prob coverageFrac = (Real) coverage / (Real) violationsNum;
@@ -429,7 +411,7 @@ Save clusters in " + dmSuff + "-files\
         cout << "  hybridness = " << hybridness_max;
         cout << "  ";
         violation_worst. print (ds);
-        cout << endl;
+        cout << '\n';
 
         objSet. erase (i_best);  // => redo the clustering !??
       }

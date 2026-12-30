@@ -54,7 +54,7 @@ double parseLine (string line,
                   size_t attr_num)
 // Return: attribute value
 {
-//cout << line << endl;  
+//cout << line << '\n';  
   const string line_orig (line);
   try 
   {
@@ -68,7 +68,7 @@ double parseLine (string line,
 	    const string s (findSplit (line));
 	    if (i == attr_num)
 	    {
-	    //cout << s << endl;
+	    //cout << s << '\n';
 	      return str2real (s);
 	    }
 	  }
@@ -146,7 +146,7 @@ struct ThisApplication : Application
       #if 0
         if (! attr->isMissing2 (row, col))
         {
-          cout << obj1 << ' ' << obj2 << ": " << "duplicate value" << endl;
+          cout << obj1 << ' ' << obj2 << ": " << "duplicate value" << '\n';
           ERROR;
         }
       #endif

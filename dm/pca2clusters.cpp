@@ -79,7 +79,7 @@ struct ThisApplication final : Application
       const Json* attr = obj->at ("attr");
       const Real p = attr->at ("Cluster_prob") -> getDouble ();
       if (verbose ())
-        cout << p << endl;
+        cout << p << '\n';
       if (p <= p_min)
       {
         skipped++;
@@ -93,17 +93,17 @@ struct ThisApplication final : Application
       clusters [(size_t) clust] << obj->at ("objName") -> getString ();
     }
     
-    cout << "# Clusters: " << clusters. size () << endl;
-    cout << "# Objects: " << nObjs << endl;
+    cout << "# Clusters: " << clusters. size () << '\n';
+    cout << "# Objects: " << nObjs << '\n';
     if (skipped)
-      cout << "# Unclustered: " << skipped << endl;
+      cout << "# Unclustered: " << skipped << '\n';
     
     FOR (size_t, i, clusters. size ())
     {
       OFStream ofs (noString, outName + "-" + toString (i + 1), noString);
       sort (clusters [i]);
       save (ofs, clusters [i], '\n');
-      ofs << endl;
+      ofs << '\n';
     }
 	}
 };

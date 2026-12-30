@@ -94,7 +94,7 @@ void findDissim (const string fName,
     PRINT (pathName);
     PRINT (vec. size ());
     save (cout, vec, '\n');
-    cout << endl;
+    cout << '\n';
     throw runtime_error ("dissim command requires: <input file> <output file>");
   }
 
@@ -169,7 +169,7 @@ void findClosest (const string fName,
     PRINT (pathName);
     PRINT (vec. size ());
     save (cout, vec, '\n');
-    cout << endl;
+    cout << '\n';
     throw runtime_error ("closest command requires: <object> <search objects> <output file>");
   }
 

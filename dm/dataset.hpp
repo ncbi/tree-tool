@@ -975,7 +975,7 @@ struct RealAttr2 : Attr2, RealScale
   void qc () const override;
   void saveText (ostream &os) const final
     { Attr2::saveText (os);
-      os << endl;
+      os << '\n';
       matr. saveText (os);
     }
 
@@ -1475,7 +1475,7 @@ template <typename T/*:Attr1*/>
           os << ",Mult";
         for (const T* attr : *this) 
           os << "," << attr->name;
-        os << endl;
+        os << '\n';
         // Data
         for (Iterator it (sample); it ();)  
         { os << P::ds->objs [*it] -> name;
@@ -1483,7 +1483,7 @@ template <typename T/*:Attr1*/>
             os << "," << scientific << sample. mult [*it];
           for (const T* attr : *this)
             os << "," << (attr->isMissing (*it) ? missingStr : attr->value2str (*it)); 
-          os << endl;
+          os << '\n';
           assert (os. good ());
         }
       }
@@ -2008,7 +2008,7 @@ public:
     { const Real entropy = getEntropy_est ();
       const Real deltaAdj = delta * (Real) getDim ();
       if (verbose ())
-        cout << "new entropy = " << entropy << "  deltaAdj = " << deltaAdj << endl;
+        cout << "new entropy = " << entropy << "  deltaAdj = " << deltaAdj << '\n';
       return minimizeReal (entropy_best, entropy, deltaAdj); 
     }
     // Entropy depends on variance => a relative measurement 
@@ -3580,7 +3580,7 @@ struct Mixture final : Distribution
     void qc () const override;
     void saveText (ostream& os) const override
       { distr->saveText (os); 
-        os << " P=" << prob << endl;
+        os << " P=" << prob << '\n';
       }
       
     // Input: Parameters
@@ -4063,7 +4063,7 @@ struct PositiveAverageModel final : Root
  		       << '\t' << var
  		       << '\t' << value
  		       << '\t' << outlier
- 		       << endl;
+ 		       << '\n';
  		  }
 
     bool valid () const
@@ -4104,8 +4104,8 @@ struct PositiveAverageModel final : Root
 	  {}
   void qc () const override;
 	void saveText (ostream &os) const override
-    { os << outlierSEs << '\t' << ignoreZero << endl;
-    //os << universalWeight << endl;
+    { os << outlierSEs << '\t' << ignoreZero << '\n';
+    //os << universalWeight << '\n';
       for (const Component& comp : components)
         if (comp. valid ())
   	      comp. saveText (os);

@@ -151,7 +151,7 @@ public:
 	  	   << '\t' << stop
 	  	   << '\t';
 	  	save (os, exons, '\t');
-	  	os << endl;
+	  	os << '\n';
 	  }
 	 
 	  
@@ -405,7 +405,7 @@ struct ThisApplication final : Application
 	      	                     + e. what ());
 	      }
     }
-    cout << "# CDSs: " << cdss. size () << endl;
+    cout << "# CDSs: " << cdss. size () << '\n';
     
     
     map <string/*contig*/, VectorPtr<EuCds>> contig2cdss;
@@ -423,7 +423,7 @@ struct ThisApplication final : Application
   		good++;
   		contig2cdss [cds->contig] << cds;
   	}
-    cout << "# Good CDSs: " << good << endl;
+    cout << "# Good CDSs: " << good << '\n';
 
 
 	  size_t longs = 0;
@@ -476,7 +476,7 @@ struct ThisApplication final : Application
 	      }
       }
     }
-    cout << "# Long, clean CDSs: " << longs << endl;
+    cout << "# Long, clean CDSs: " << longs << '\n';
   }  
 };
 

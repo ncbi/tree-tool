@@ -79,15 +79,15 @@ struct ThisApplication : Application
       seq->qc ();
       
       if (! first)
-        cout << endl;
-      cout << seq->name << endl;
+        cout << '\n';
+      cout << seq->name << '\n';
       for (size_t i = 0; i < seq->seq. size (); i += 10)
       {
         if (i && ! (i % 60))
-          cout << ' ' << i << endl;
+          cout << ' ' << i << '\n';
         cout << seq->seq. substr (i, 10) << ' ';
       }
-      cout << ' ' << seq->seq. size () << endl;
+      cout << ' ' << seq->seq. size () << '\n';
       
       first = false;
     }

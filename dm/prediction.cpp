@@ -236,14 +236,14 @@ void LogisticRegression::test (ulong seed)
   const Real negLogLikelihood_ave_old = getNegLogLikelihood_ave ();
   if (verbose ())
   {
-    cout << "-logL original = " << negLogLikelihood_ave_old << endl;
-    cout << endl;
+    cout << "-logL original = " << negLogLikelihood_ave_old << '\n';
+    cout << '\n';
   }
   
   solve ();
   
   if (verbose ())
-    cout << "-logL optimized = " << negLogLikelihood_ave << endl;
+    cout << "-logL optimized = " << negLogLikelihood_ave << '\n';
 
   ASSERT (geReal (negLogLikelihood_ave_old, negLogLikelihood_ave));
 }
@@ -327,9 +327,9 @@ void LinearNumPrediction::qc () const
 
 void LinearNumPrediction::saveText (ostream &os) const
 { 
-  os << "absCriterion = " << absCriterion << endl;
+  os << "absCriterion = " << absCriterion << '\n';
   FOR (size_t, i, beta. size ())
-    os << "beta[" << i << "] = " << beta [i] << " +- " << betaSD [i] << endl;
+    os << "beta[" << i << "] = " << beta [i] << " +- " << betaSD [i] << '\n';
 }
 
 

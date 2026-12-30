@@ -82,7 +82,7 @@ struct ThisApplication : Application
       if (i % window == 0)
       {
         if (cg)
-          cout << i - window << '\t' << (double) g / (double) cg << endl;
+          cout << i - window << '\t' << (double) g / (double) cg << '\n';
         cg = 0;
         g = 0;
       }

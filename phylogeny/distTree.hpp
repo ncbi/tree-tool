@@ -168,15 +168,15 @@ struct DissimParam final : Root
   DissimParam (const DissimParam &other) = default;
   void qc () const final;
   void saveText (ostream &os) const final
-  { os << "Max. possible distance: " << pow (dist_max () / coeff, 1.0 / power) << endl;
+  { os << "Max. possible distance: " << pow (dist_max () / coeff, 1.0 / power) << '\n';
     if (power != 1.0)
-      os << "Dissimilarity power: " << power << endl;
+      os << "Dissimilarity power: " << power << '\n';
     if (coeff != 1.0)
-      os << "Dissimilarity coefficient: " << coeff << endl;
+      os << "Dissimilarity coefficient: " << coeff << '\n';
     if (hybridness_min != 1.0)  
-      os << "Min. hybridness: " << hybridness_min << endl;
+      os << "Min. hybridness: " << hybridness_min << '\n';
     if (! isNan (boundary))
-      os << "Dissimilarity boundary (for hybrids): " << boundary << endl;
+      os << "Dissimilarity boundary (for hybrids): " << boundary << '\n';
   }
 
 
@@ -982,7 +982,7 @@ struct DissimType final : Named
   void qc () const override;
   void saveText (ostream &os) const override
     { const ONumber on (os, dissimDecimals, true);
-      os << name << ' ' << scaleCoeff << endl; 
+      os << name << ' ' << scaleCoeff << '\n'; 
     }
 }; 
 
@@ -1028,7 +1028,7 @@ struct Dissim
          << '\t' << type
          << '\t' << prediction
          << '\t' << mult
-         << endl;
+         << '\n';
     }
   void qc () const;
 
@@ -1404,14 +1404,14 @@ public:
   void setGoodLeaves (const string &goodFName);
     // Output: Leaf::good
   void printParam (ostream &os) const
-    { os << "PARAMETERS:" << endl;
-      os << "# Threads: " << threads_max << endl;
-      os << "Subgraph radius: " << areaRadius_std << endl;
-      os << "Variance function: " << varianceTypeNames [varianceType] << endl;
+    { os << "PARAMETERS:" << '\n';
+      os << "# Threads: " << threads_max << '\n';
+      os << "Subgraph radius: " << areaRadius_std << '\n';
+      os << "Variance function: " << varianceTypeNames [varianceType] << '\n';
       if (! isNan (variancePower))
-        os << "Variance power: " << variancePower << endl;
+        os << "Variance power: " << variancePower << '\n';
       if (DistTree_sp::variance_min)
-        os << "Min. variance: " << variance_min << endl;
+        os << "Min. variance: " << variance_min << '\n';
       dissimParam. saveText (os);
     }
 	void printInput (ostream &os) const;
@@ -1438,7 +1438,7 @@ public:
     { const ONumber on (os, relCriterionDecimals, false);  
       os << "Abs. criterion = " << absCriterion2str (unoptimizable)
          << "  Rel. criterion = " << getRelCriterion (unoptimizable) * 100.0 << " %"
-         << endl;
+         << '\n';
     }    
   void saveDissimCoeffs (const string &fName) const;
   void saveFeatureTree (const string &fName,

@@ -142,7 +142,7 @@ struct ThisApplication final : Application
     	  	   << '\t' << m. score 
     	  	   << '\t' << m. ali_from + 1
     	  	   << '\t' << m. ali_to
-	    	     << endl;
+	    	     << '\n';
 	  }
 	}
 };

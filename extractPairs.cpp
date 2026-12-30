@@ -86,7 +86,7 @@ struct ThisApplication : Application
   	  const List<string> rhsVec (getList (f. line, delim));
   	  for (const string& a : lhsVec)
     	  for (const string& b : rhsVec)
-    	    cout << a << '\t' << b << endl;
+    	    cout << a << '\t' << b << '\n';
   	}
 	}
 };

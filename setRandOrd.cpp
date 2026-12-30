@@ -64,7 +64,7 @@ struct ThisApplication : Application
     StringVector vec (items, (size_t) 1000, true);  // PAR
 	  vec. randomOrder ();	  
 	  for (const string& s : vec)
-	    cout << s << endl;
+	    cout << s << '\n';
 	}
 };
 

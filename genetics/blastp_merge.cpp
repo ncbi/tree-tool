@@ -152,7 +152,7 @@ struct Blastp
          << '\t' << refLen 
          << '\t' << targetSeq 
          << '\t' << refSeq
-         << endl;
+         << '\n';
     }
   void saveSummary (ostream &os) const
     { const ONumber on (os, 2, false);
@@ -161,7 +161,7 @@ struct Blastp
          << '\t' << ident_frac * 100.0      
          << '\t' << pTargetCoverage ()
          << '\t' << pRefCoverage ()
-         << endl;
+         << '\n';
     }
     
     
@@ -386,7 +386,7 @@ struct ThisApplication : Application
   	  }
 		  catch (...)
 		  {
-		  	cout << f. line << endl;
+		  	cout << f. line << '\n';
 		  	throw;
 		  }
 		process (als, ident_max, coverage_min);		

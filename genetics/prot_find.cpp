@@ -132,7 +132,7 @@ struct ThisApplication : Application
 	  }
 	  if (! best. seq. empty ())
 	  {
-  	  cout << "Matches: " << n_max << " / " << len << endl;
+  	  cout << "Matches: " << n_max << " / " << len << '\n';
 	    best. saveText (cout);
 	  }
   }

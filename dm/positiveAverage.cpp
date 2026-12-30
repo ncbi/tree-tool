@@ -118,7 +118,7 @@ struct ThisApplication : Application
 	    
 	    if (attr->missingsAll ())
 	    {
-	      cout << attr->name << ": all values are missing" << endl;
+	      cout << attr->name << ": all values are missing" << '\n';
 	      continue;
 	    }
 	  		  	  
@@ -127,7 +127,7 @@ struct ThisApplication : Application
 	    ASSERT (attr_min >= 0.0);
 	    if (attr_max == 0.0)
 	    {
-	      cout << attr->name << " is 0.0" << endl;
+	      cout << attr->name << " is 0.0" << '\n';
 	      continue;
 	    }
 
@@ -146,7 +146,7 @@ struct ThisApplication : Application
 	  PositiveAverage pa (sm, space, /*univAttrs. get (),*/ outlierSEs, ignoreZero /*, universalWeight*/);  
     pa. calibrate (iter_max);
 	  pa. qc ();  
-    cerr << "Effective number of attributes: " << pa. model. getEffectiveAttrs () << endl;
+    cerr << "Effective number of attributes: " << pa. model. getEffectiveAttrs () << '\n';
 
 	  {
 	    OFStream f (outFName);

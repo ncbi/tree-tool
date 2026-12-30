@@ -160,7 +160,7 @@ struct ThisApplication : Application
         }
       }
       QC_ASSERT (dissim >= 0.0);
-      cout << obj1 << '\t' << obj2 << '\t' << dissim << endl;
+      cout << obj1 << '\t' << obj2 << '\t' << dissim << '\n';
     }
 	}
 };

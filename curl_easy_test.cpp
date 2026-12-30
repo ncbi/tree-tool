@@ -65,10 +65,10 @@ struct ThisApplication : Application
 
 
     const SoftwareVersion ver (CURL_sp::getLibVersion ());
-    cout << "libcurl version: " << ver << endl << endl;
+    cout << "libcurl version: " << ver << '\n' << '\n';
     
     CURL_sp::Curl curl;
-    cout << curl. read (url) << endl;
+    cout << curl. read (url) << '\n';
   }
 };
 

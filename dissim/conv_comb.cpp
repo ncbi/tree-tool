@@ -103,7 +103,7 @@ struct ThisApplication final : Application
         cout         << name1_1 
              << '\t' << name1_2
              << '\t' << coeff * str2real (dissimS1) + (1.0 - coeff) * str2real (dissimS2)
-             << endl;
+             << '\n';
       }
       catch (const exception &e)
       {

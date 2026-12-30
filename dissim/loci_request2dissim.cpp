@@ -134,7 +134,7 @@ struct ThisApplication : Application
       output << input. name1 << '\t' << input. name2 << '\t' << dissim;
       if (verbose ())
         output << '\t' << sameLoci << '\t' << diffLoci;
-      output << endl;
+      output << '\n';
     }
 	}
 };

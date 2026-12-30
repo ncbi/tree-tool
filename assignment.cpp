@@ -101,7 +101,7 @@ struct ThisApplication final : Application
     	  }
     	}
       if (verbose ())
-      	cout << "total_hi = " << total_hi << endl;
+      	cout << "total_hi = " << total_hi << '\n';
       	      
       gr. connectedComponents ();
       VectorPtr<BpNode> nodes;
@@ -132,10 +132,10 @@ struct ThisApplication final : Application
         if (verbose (-1))
           for (const BpNode* j : bp. bpNodes [false])
             if (j->match)
-              cout << "Match: " << * j->match << endl;  
+              cout << "Match: " << * j->match << '\n';  
       }
     }
-    cout << total << endl;
+    cout << total << '\n';
   }  
 };
 

@@ -111,8 +111,8 @@ struct ThisApplication : Application
       lr. qc ();
       if (verbose ())
       {
-        cout << "Error = " << lr. absCriterion2Error () << endl;
-        cout << "beta:" << endl;
+        cout << "Error = " << lr. absCriterion2Error () << '\n';
+        cout << "beta:" << '\n';
         lr. beta. saveText (cout);
       }
       if (! lin_dep)
@@ -129,9 +129,9 @@ struct ThisApplication : Application
       lr1. qc ();
       if (verbose ())
       {
-        cout << endl;
-        cout << "Error = " << lr1. absCriterion2Error () << endl;
-        cout << "beta:" << endl;
+        cout << '\n';
+        cout << "Error = " << lr1. absCriterion2Error () << '\n';
+        cout << "beta:" << '\n';
         lr1. beta. saveText (cout);
       }
       if (! lin_dep)

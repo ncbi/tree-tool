@@ -75,11 +75,11 @@ struct ThisApplication : Application
     ASSERT (tree. features. size () == 1);
     const Feature& feature = tree. features [0];
     for (const Phyl* phyl : feature. gains)
-      cout << "gain\t" << phyl->getLcaName () << endl;
+      cout << "gain\t" << phyl->getLcaName () << '\n';
     if (feature. rootGain)
-      cout << "gain\t" << tree. root->getLcaName () << endl;
+      cout << "gain\t" << tree. root->getLcaName () << '\n';
     for (const Phyl* phyl : feature. losses)
-      cout << "loss\t" << phyl->getLcaName () << endl;
+      cout << "loss\t" << phyl->getLcaName () << '\n';
 	}
 };
 

@@ -56,7 +56,7 @@ void process (const string &name,
   cout << str2hash_class (name, large_hash);
   if (append)
     cout << '\t' << name;
-  cout << endl;
+  cout << '\n';
 }
   
   

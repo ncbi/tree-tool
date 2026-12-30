@@ -70,7 +70,7 @@ struct ThisApplication : Application
 	  const Prob pVal = distr. getFitness_entropy ();
 	  const bool bad = pVal < 0.01;  // H_0 is rejected
 	  if (verbose () || bad)
-	    cout << fixed << name << " distribution: P-value of Entropy^ = " << pVal << endl;
+	    cout << fixed << name << " distribution: P-value of Entropy^ = " << pVal << '\n';
 	  ASSERT (! bad);
 	}
 	
@@ -82,7 +82,7 @@ struct ThisApplication : Application
 	// Update: distr.randGen
 	{
 	  if (verbose ())
-	    cout << "Estimating: " << distr. name << endl;
+	    cout << "Estimating: " << distr. name << '\n';
 	  
 		distr. qc ();
 		
@@ -106,11 +106,11 @@ struct ThisApplication : Application
 		    distr. info_meanVar_MC (100000, mean, var);
 		    if (verbose ())
 		    {
-		    	cout << endl;
-		      cout << "Information:" << endl;
-		      cout << "Mean: theory: " << info_mean       << "  experiment: " << mean << endl; 
-		      cout << "SD:   theory: " << sqrt (info_var) << "  experiment: " << sqrt (var) << endl; 
-		    	cout << endl;
+		    	cout << '\n';
+		      cout << "Information:" << '\n';
+		      cout << "Mean: theory: " << info_mean       << "  experiment: " << mean << '\n'; 
+		      cout << "SD:   theory: " << sqrt (info_var) << "  experiment: " << sqrt (var) << '\n'; 
+		    	cout << '\n';
 		    }
 		    IMPLY (! isNan (info_mean), eqReal (info_mean, mean, 2e-2));
 		    IMPLY (! isNan (info_var),  eqReal (sqrt (info_var), sqrt (var), 5e-2));
@@ -132,7 +132,7 @@ struct ThisApplication : Application
     if (verbose ())
     {
 	    distr_est. saveText (cout);
-	    cout << endl;
+	    cout << '\n';
 	  }
     ASSERT (distr_est. similar (distr, delta));
 
@@ -144,7 +144,7 @@ struct ThisApplication : Application
     checkFitness ("Real", distr_est);
 
     if (verbose ())
-      cout << endl;
+      cout << '\n';
 	}
 	
 	
@@ -153,7 +153,7 @@ struct ThisApplication : Application
 	                       Real delta) const
 	{
 	  if (verbose ())
-	    cout << "Searching: " << distr. name << endl;
+	    cout << "Searching: " << distr. name << '\n';
 		distr. qc ();
 		if (const UniDistribution* ud = distr. asUniDistribution ())
       if (! ud->stdBounds ())
@@ -170,7 +170,7 @@ struct ThisApplication : Application
 
 
     if (verbose ())
-      cout << "Search:" << endl;
+      cout << "Search:" << '\n';
     const Distribution* distrBest = nullptr;
     Real entropyBest = inf;
     for (const Distribution* distrTry : distributions)
@@ -181,14 +181,14 @@ struct ThisApplication : Application
 	    if (! distrTry->getAnalysis ())
 	      continue;
 	    if (verbose ())
-	      cout << "Trying: " << distrTry->name << endl;
+	      cout << "Trying: " << distrTry->name << '\n';
 	    const_cast <Distribution*> (distrTry) -> estimate ();
 	    const Real entropy_est = distrTry->getEntropy_est ();
 		  if (verbose ())
 		  {
 		    distrTry->saveText (cout);
      	  cout << "  Entropy^: " << entropy_est 
-             << "  P-value = " << distrTry->getFitness_entropy () << endl;
+             << "  P-value = " << distrTry->getFitness_entropy () << '\n';
 		  }
 	    distrTry->qc ();
 	    if (minimize (entropyBest, entropy_est))
@@ -202,7 +202,7 @@ struct ThisApplication : Application
     }
 
     if (verbose ())
-    	cout << "Altenative distributions:" << endl;
+    	cout << "Altenative distributions:" << '\n';
     for (const Distribution* distrTry : distributions)
       if (distrTry != distrBest)
       {
@@ -214,12 +214,12 @@ struct ThisApplication : Application
   		  if (verbose ())
   		  {
   		    distrTry->saveText (cout);
-       	  cout << "  p-value: " << pVal << endl;
+       	  cout << "  p-value: " << pVal << '\n';
   		  }
       }
 
     if (verbose ())
-      cout << endl;
+      cout << '\n';
 	}
 
 
@@ -273,7 +273,7 @@ struct ThisApplication : Application
 	    bin. loBound = 0;  bin. hiBound = 15;  bin. setParam (20, 0.7);   estimate (bin, delta);
 	    bin. loBound = 1;  bin. hiBound = 20;  bin. setParam (20, 0.99);  estimate (bin, delta);
 		  if (verbose ())
-	      cout << endl;
+	      cout << '\n';
 	  }
     
     section ("Normal", false);
@@ -308,7 +308,7 @@ struct ThisApplication : Application
 	    normal. setParam (4.0, 1.0);  estimate (normal, delta);
 	    findDistribution (normal, delta);
 		  if (verbose ())
-	      cout << endl;
+	      cout << '\n';
     }
 
     section ("Chi2", false);
@@ -346,7 +346,7 @@ struct ThisApplication : Application
 	    chi2. setParam (4.0);  estimate (chi2, delta);
 	    findDistribution (chi2, delta);
 		  if (verbose ())
-	      cout << endl;
+	      cout << '\n';
     }
 
     section ("Zipf", false);
@@ -357,7 +357,7 @@ struct ThisApplication : Application
 	    zipf. loBound = 2;  zipf. hiBound = 20;  zipf. setParam (1.7);  estimate (zipf, delta);
 	    zipf. loBound = 5;  zipf. hiBound = 20;  zipf. setParam (1.7);  estimate (zipf, delta);
   	  if (verbose ())
-	      cout << endl;
+	      cout << '\n';
 	  }
 	  
     section ("Cauchy", false);
@@ -368,7 +368,7 @@ struct ThisApplication : Application
 	    c. setParam (4, 1);  estimate (c, delta);
 	    findDistribution (c, delta);
 		  if (verbose ())
-	      cout << endl;
+	      cout << '\n';
 	  }
 	  
 	#if 0
@@ -381,7 +381,7 @@ struct ThisApplication : Application
 	    lg. setParam (4, 1);  estimate (lg, delta);
 	    findDistribution (lg, delta);
 		  if (verbose ())
-	      cout << endl;
+	      cout << '\n';
 	  }
 	#endif
 	
@@ -396,7 +396,7 @@ struct ThisApplication : Application
     	maxD. qc ();
       if (verbose ())
       	for (Real x = 0.0; x < 300.0; x += 10.0)  
-      	  cout << x << '\t' << 1.0 - maxD. cdf (x) << endl;
+      	  cout << x << '\t' << 1.0 - maxD. cdf (x) << '\n';
 	    MaxDistribution* other = maxD. copy ();
 	    delete other;
 	  }
@@ -406,7 +406,7 @@ struct ThisApplication : Application
     section ("MultiNormal", false);
 	  {
 		  if (verbose ())
-	      cout << "MultiNormal" << endl;
+	      cout << "MultiNormal" << '\n';
 	  	const size_t dim = 2;
 	  	MultiNormal mn;
 	  	mn. setDim (dim);
@@ -419,7 +419,7 @@ struct ThisApplication : Application
 	  	estimate (mn, 0.1);
 	    findDistribution (mn, 0.05);  // PAR
 		  if (verbose ())
-	      cout << endl;
+	      cout << '\n';
 	  	
 	    MultiNormal* other = mn. copy ();
 	    delete other;
@@ -430,7 +430,7 @@ struct ThisApplication : Application
     section ("Clustering", false);
 	  {
 		  if (verbose ())
-	      cout << "Clustering" << endl;
+	      cout << "Clustering" << '\n';
 	    Dataset ds;
 	    const size_t nAttr = 2;
 	    Vector<RealAttr1*> attrs;  attrs. reserve (nAttr);
@@ -481,17 +481,17 @@ struct ThisApplication : Application
 		  const Sample sm (ds);
 		  if (verbose ())
 		  {
-		    cout << endl;
-		    cout << "Clustering:" << endl << endl;
+		    cout << '\n';
+		    cout << "Clustering:" << '\n' << '\n';
 		  }
 		  const Clustering cl (sm, sp, 100, 0.2, false, 0.07);  // PAR
 		  cl. qc ();
 		  if (verbose ())
 		  {
-		    cout << endl;
+		    cout << '\n';
 		    cl. saveText (cout);
 		    const Space1<ProbAttr1> spOut (cl. createSpace (ds));
-		    cout << endl;
+		    cout << '\n';
 		    ds. saveText (cout);
 		  }
 		  ASSERT (cl. mixt. components. size () == 2);

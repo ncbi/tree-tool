@@ -87,7 +87,7 @@ struct ThisApplication final : Application
     
     cout << name;
     sch->saveText (cout);
-    cout << endl;
+    cout << '\n';
 	}
 };
 

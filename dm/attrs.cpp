@@ -72,12 +72,12 @@ struct ThisApplication : Application
 
     const Dataset ds (inFName);
     const Sample sample (ds);
-  //cout << "mult_sum: " << sample. mult_sum << endl << endl;
+  //cout << "mult_sum: " << sample. mult_sum << '\n' << '\n';
     
     cout << "#AttrName\tDefinition\tMissings";
     if (stat)
       cout << "\tStatistics\tMain_interval";
-    cout << endl;
+    cout << '\n';
     {
       Progress prog (ds. attrs. size (), 100);  // PAR
       for (const auto attrRaw : ds. attrs)
@@ -134,7 +134,7 @@ struct ThisApplication : Application
             cat->saveText (cout);
     	    }
     	  }
-        cout << endl;
+        cout << '\n';
   	  //other types ??
   	  }
   	}   	 
@@ -145,7 +145,7 @@ struct ThisApplication : Application
     // Requires: no missings ??
     if (! isNan (corr_min))
     {
-      cout << endl;
+      cout << '\n';
       const Space1<NumAttr1> space (ds, true);
       const MultiVariate<NumAttr1> an (sample, space);
       MultiNormal mn; 
@@ -161,7 +161,7 @@ struct ThisApplication : Application
         {
         	const Real corr = mn. sigmaExact. get (false, i, j) / sqrt (mn. sigmaExact. getDiag (i) * mn. sigmaExact. getDiag (j));
           if (corr >= corr_min)
-          	cout << "corr (" << space [i] -> name << ", " << space [j] -> name << ") = " << corr << endl;
+          	cout << "corr (" << space [i] -> name << ", " << space [j] -> name << ") = " << corr << '\n';
         }
       }
     }

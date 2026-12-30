@@ -100,8 +100,8 @@ struct ThisApplication : Application
       { 
         lrFinal = lrSel. get ();
         lrFinal->qc ();
-        cout << endl;
-        cout << "Selected attributes:" << endl;
+        cout << '\n';
+        cout << "Selected attributes:" << '\n';
         lrFinal->saveText (cout);
       }
     }
@@ -111,18 +111,18 @@ struct ThisApplication : Application
     {
       lr. getPredictionAttr ("hat");
       lr. getScoreAttr ("score");
-      cout << endl;
+      cout << '\n';
       ds. saveText (cout);  
     }
 
-    cout << endl;
-    cout << "beta: importance" << endl;
+    cout << '\n';
+    cout << "beta: importance" << '\n';
     lrFinal->setAttrImportance ();
     FOR (size_t, i, lrFinal->space. size ())
-      cout << lrFinal->space [i] -> name << ": " << lrFinal->attrImportance [i] << endl;
+      cout << lrFinal->space [i] -> name << ": " << lrFinal->attrImportance [i] << '\n';
 
-    cout << endl;
-    cout << "Control:" << endl;
+    cout << '\n';
+    cout << "Control:" << '\n';
     Space1<NumAttr1> sp0 (ds, false);
     sp0 << unitAttr;
     LogisticRegression lr0 (sm, sp0, *targetAttr);

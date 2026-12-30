@@ -151,14 +151,14 @@ void Seq::printCase (ostream &os,
   FFOR (size_t, i, seq. size ())
   {
     if (i % fastaLineLen == 0)
-    	os << endl;
+    	os << '\n';
 
     char c = seq [i];
     if (makeUpper)
      	c = toUpper (c);
     os << c;
   }
-  os << endl;
+  os << '\n';
   
   ASSERT (os. good ());
 }
@@ -3134,7 +3134,7 @@ void SubstMat::saveText (ostream& os) const
   FOR (size_t, i, sim_size)
     if (goodIndex (i))
       os << ' ' << char (i);
-  os << endl;
+  os << '\n';
   
   FOR (size_t, i, sim_size)
     if (goodIndex (i))
@@ -3143,7 +3143,7 @@ void SubstMat::saveText (ostream& os) const
       FOR (size_t, j, sim_size)
         if (goodIndex (j))
           os << ' ' << sim [i] [j];
-      os << endl;
+      os << '\n';
     }
 }
 
@@ -3160,7 +3160,7 @@ void SubstMat::printAnomalies () const
       if (! goodIndex (j))
         continue;
       if (sim [i] [i] < sim [i] [j])
-        cout << "sim(" << char (i) << ',' << char (i) << ") < sim(" << char(i) << ',' << char(j) << ")" << endl;
+        cout << "sim(" << char (i) << ',' << char (i) << ") < sim(" << char(i) << ',' << char(j) << ")" << '\n';
     }
   }
 }
@@ -4139,9 +4139,9 @@ void Mutation::apply (string &seq) const
       
   if (verbose (-1))
     cerr         << seq. substr (0, pos_real) 
-         << endl << allele 
-         << endl << seq. substr (pos_real + reference. size ())
-         << endl;
+         << '\n' << allele 
+         << '\n' << seq. substr (pos_real + reference. size ())
+         << '\n';
 
   seq = seq. substr (0, pos_real) + str2lower (allele, ! prot) + seq. substr (pos_real + reference. size ());
 }
@@ -5709,7 +5709,7 @@ void hsp2exons (const Hsp& hsp,
     //     test.blast: CAA46767.1      JAOQKQ010000001.1       24      243     319     4725551 4726207 5298558 EFMIDFSTQQSYVSSLNSIRTEISTPL-EHISQGTTSVSVINHTPPGSYFAVDIRGLDVYQARFDHLRLIIEQNNLYVAGFVNTATNTFYRFSDFTHISVPGVTTVSMTTDSSYTTLQRVAALERSGMQISRHSLVSSYLALMEFSGNTMTRDASRAVLRFVTVTAEALRFRQIQREFRQALSETAPVYTMTPEEVDLTLNWGRISNVLPEFRGEGGVRVG EFMIDFSTQQSYVSSLNSIRTEISTPS*TYISGDHIGVCY*PH-PTGQLFCCGYTRA*CLSGAF*PSSSDY*AK*FICGWFVNTATNTFYRFSDFTHISVPGVTTVSMTTDSSYTTLQRVAALERSGMQISRHSLVSSYLALMELSGNTMTRDASRAVLRFVTVTAEALRFRQIQREFRQALSETAPVYTMTPEEVDLTLNWGESAMCFRSF-GERGCQSG
     cout << i << '\t';
     ds. saveText (cout);
-    cout << endl;
+    cout << '\n';
   #endif
     dss << std::move (ds);
   }
@@ -5732,7 +5732,7 @@ void hsp2exons (const Hsp& hsp,
        )
     {
       exon->saveText (f1);
-      f1 << endl;
+      f1 << '\n';
     }
   #endif
     stop = start;
@@ -5800,7 +5800,7 @@ Hsp Hsp::Merge::get (const Hsp* &origHsp,
   	score = - score_inf;
   	const Exon* bestExon = nullptr;
   	if (verbose ())
-	    cout << endl << "Graph:" << endl;
+	    cout << '\n' << "Graph:" << '\n';
     for (DiGraph::Node* node : graph. nodes)
     {
       Exon* exon = static_cast <Exon*> (node);
@@ -5809,7 +5809,7 @@ Hsp Hsp::Merge::get (const Hsp* &origHsp,
       if (verbose ())
       {
         exon->saveText (cout);
-        cout << endl;
+        cout << '\n';
       }
       if (maximize (score, exon->totalScore))
         bestExon = exon;

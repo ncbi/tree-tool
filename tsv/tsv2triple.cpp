@@ -96,7 +96,7 @@ struct ThisApplication final : Application
         if (   ! keys. contains (i)
             && ! row [i]. empty ()
            )
-          cout << keyS << tab. header [i]. name << '\t' << row [i] << endl;
+          cout << keyS << tab. header [i]. name << '\t' << row [i] << '\n';
     }
 	}
 };

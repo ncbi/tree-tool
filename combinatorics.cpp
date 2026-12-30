@@ -169,7 +169,7 @@ bool MinSubsetSearch::advance ()
   {
     cout << "advance:";
     saveText (cout);
-    cout << endl;
+    cout << '\n';
   }
   if (! n)
     return false;
@@ -228,7 +228,7 @@ struct ThisSubsetSearch : MinSubsetSearch
           vec << (rand. getProb () > 0.2);
         for (const bool b : vec)
           cout << b;
-        cout << endl;
+        cout << '\n';
       }
     }
 
@@ -263,7 +263,7 @@ void MinSubsetSearch::test (ulong seed)
   {
     cout << "Found:";
     ss. saveText (cout);
-    cout << endl;
+    cout << '\n';
   }
   ASSERT (ss. subset. empty ());
 }

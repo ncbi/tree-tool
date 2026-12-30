@@ -78,7 +78,7 @@ struct ThisApplication : Application
             cout << '\t';
           else
             cout << c;
-      cout << endl;
+      cout << '\n';
     }
 	}
 };

@@ -95,7 +95,7 @@ struct ThisApplication : Application
          )
         n++;
         
-    cout << n << endl;
+    cout << n << '\n';
   }  
 };
 

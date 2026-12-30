@@ -195,7 +195,7 @@ void Bipartite::rematch (const BpArc* goal_arc)
     ASSERT (j);
     const BpArc* sa1 = j->prev;
     if (verbose (-1))
-      cout << "New match: " << *sa << endl;  
+      cout << "New match: " << *sa << '\n';  
     IMPLY (sa1, sa1->matched ());
     var_cast (sa) -> use ();  // Destroys sa1->matched()
     if (! sa1)
@@ -223,7 +223,7 @@ void Bipartite::assignment ()
     if (verbose ())
       cout         << "total_lo = "   << arcs [0] -> score 
            << '\t' << "total_init = " << arcs [0] -> score
-           << endl;   
+           << '\n';   
     return;
   }
 
@@ -254,7 +254,7 @@ void Bipartite::assignment ()
   if (verbose ())
     cout         << "total_lo = "   << total_match_lo 
          << '\t' << "total_init = " << total_match_init
-         << endl;   
+         << '\n';   
          
          
   // Auxiliary BpNode's
@@ -311,7 +311,7 @@ void Bipartite::assignment ()
     }
       
     if (verbose (-1))
-      cout << "To make zero(): " << *arc_best << endl;  
+      cout << "To make zero(): " << *arc_best << '\n';  
     ASSERT (Common_sp::finite (score_min));
     for (const BpNode* j : bpNodes [false])
       if (   ! j->match

@@ -117,7 +117,7 @@ struct ThisApplication : Application
 	    FOR_REV (int, val, bin_n)
 	      if (bin_good->cdf (val) <= outlier_pValue)
 	      {
-	        cout << "Max. outlier threshold: " << val << endl;
+	        cout << "Max. outlier threshold: " << val << '\n';
 	      	break;
 	      }
 	}

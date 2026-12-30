@@ -145,14 +145,14 @@ struct ThisApplication final : Application
                    << '\t' << improvement
                    << '\t' << to->getLcaName ()
                    << '\t' << e. what ()
-                   << endl;
+                   << '\n';
             else
               throw;
           }
       } 
     }
     PRINT (improvements);
-    cout << endl;
+    cout << '\n';
 	}
 };
 

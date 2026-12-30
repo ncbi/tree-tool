@@ -117,7 +117,7 @@ struct ThisApplication : Application
     
     const Sample sm (ds);
     if (sm. mult_sum <= 0.0)
-      exit (1);
+      throw runtime_error ("sm. mult_sum is not positive");
 
     const NominAttr1* classAttr = nullptr;
     if (! classAttrName. empty ())
@@ -182,15 +182,9 @@ struct ThisApplication : Application
   	  {
   	    size_t row;
   	    if (! dist->matr. zeroDiagonal (row))
-        {
-         	cout << dist->name << "[" << row + 1 << "] [" << row + 1 << "] != 0" << endl;
-         	exit (1);
-        }
+         	throw runtime_error (dist->name + "[" + to_string (row + 1) + "] [" + to_string (row + 1) + "] != 0");
         if (dist->matr. min () < 0)  // Actually can ??
-        {
-         	cout << "Matrix cannot have negative values" << endl;
-         	exit (1);
-        }
+         	throw runtime_error ("Matrix cannot have negative values");
       }
   
       sim = new RealAttr2 (attrName + "_sim", ds, *dist); 
@@ -217,8 +211,8 @@ struct ThisApplication : Application
     ASSERT (sim);
 	  if (verbose ())
 	  {
-	    cout << endl;
-	    cout << "Double-cenetered generalized similarities:" << endl;
+	    cout << '\n';
+	    cout << "Double-cenetered generalized similarities:" << '\n';
 	    sim->saveText (cout);
 	  }
 	
@@ -274,7 +268,7 @@ struct ThisApplication : Application
     const Mds mds (sm, *sim, maxAttr, maxTotalExpl, minExpl); 
     mds. qc ();
     mds. saveText (cout);
-    cout << endl;
+    cout << '\n';
     
     const Space1<RealAttr1> spMds_ (mds. createSpace ("PC_", "IM_", ds));
     ds. qc ();
@@ -299,8 +293,8 @@ struct ThisApplication : Application
       cl. qc ();
   	  if (verbose ())
         cl. saveText (cout);
-      cout << "# Clusters = " << cl. mixt. components. size () << endl;
-      cout << "Entropy = " << cl. mixt. getEntropy_est () << endl;
+      cout << "# Clusters = " << cl. mixt. components. size () << '\n';
+      cout << "Entropy = " << cl. mixt. getEntropy_est () << '\n';
       JsonArray* jClusts = jRoot ? new JsonArray (jRoot. get (), "clusters") : nullptr;
       cl. processSubclusters (clusterAttrName, mergeClose, attrsOrig, jClusts, attrPValue, clusteringDir, getFileName (fName), ds, sp1);
     }
@@ -335,7 +329,7 @@ struct ThisApplication : Application
     
     if (! jRoot || verbose ())
     {
-      cout << endl;
+      cout << '\n';
       sp1. printCsv (sm, cout);
     }
 	}

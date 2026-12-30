@@ -84,16 +84,16 @@ struct ThisApplication final : Application
     
     OFStream f (mapFName);
 
-    cout << ds. objs. size () << endl;
+    cout << ds. objs. size () << '\n';
     ONumber on (cout, 5, false);
     FOR (size_t, row, ds. objs. size ())
     {
       const string name (("X" + toString (row + 1) + "          "). substr (0, 10));
       cout << name;
-      f << name << ' ' << ds. objs [row] -> name << endl;
+      f << name << ' ' << ds. objs [row] -> name << '\n';
       FOR (size_t, col, ds. objs. size ())
         cout << ' ' << matr. get (false, row, col);
-      cout << endl;
+      cout << '\n';
     }
 	}
 };

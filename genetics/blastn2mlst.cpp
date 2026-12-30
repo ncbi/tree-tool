@@ -98,9 +98,9 @@ struct ThisApplication : Application
     }
     if (verbose ())
     {
-      cerr << "Genes:" << endl;
+      cerr << "Genes:" << '\n';
       for (const auto& it : name2gene)
-        cerr << it. first << endl;
+        cerr << it. first << '\n';
     }
 
     
@@ -120,7 +120,7 @@ struct ThisApplication : Application
         QC_ASSERT (it != name2gene. end ());
         if (! it->second. allele. empty ())
         {
-          cout << unknown << endl;
+          cout << unknown << '\n';
           return;
         }
         
@@ -134,7 +134,7 @@ struct ThisApplication : Application
     for (const auto& it : name2gene)
       if (it. second. allele. empty ())
       {
-        cout << unknown << endl;
+        cout << unknown << '\n';
         return;
       }
     
@@ -160,12 +160,12 @@ struct ThisApplication : Application
           }
         if (good)
         {
-          cout << row [0] << endl;
+          cout << row [0] << '\n';
           return;
         }      
       }
     }
-    cout << novel << endl;
+    cout << novel << '\n';
   }
 };
 

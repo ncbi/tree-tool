@@ -382,15 +382,15 @@ void Matrix::saveFile_ (bool t,
   if (square)
   {
     ASSERT (isSquare ());
-    f << rowsSize (false) << endl;
+    f << rowsSize (false) << '\n';
   }
   else
-    f << rowsSize (false) << ' ' << rowsSize (true) << endl;
+    f << rowsSize (false) << ' ' << rowsSize (true) << '\n';
 
   FFOR (size_t, row, rowsSize (t))
   {
     printRow (t, row, f);
-    f << endl;
+    f << '\n';
   }
 }
 
@@ -585,7 +585,7 @@ bool Matrix::isSymmetric (size_t &row,
        )
     {
     //if (verbose ())
-      //cout << row << ' ' << col << ' ' << a << ' ' << b << ' ' << delta << endl;
+      //cout << row << ' ' << col << ' ' << a << ' ' << b << ' ' << delta << '\n';
      	return false;
     }
   return true;
@@ -1123,7 +1123,7 @@ bool Matrix::isSimilarity () const
   	  if (greaterReal (sqr (get (false, row, col)), getDiag (row) * getDiag (col)))
   	  {
   	    if (verbose ())
-  	      cout << row + 1 << ' ' << col + 1 << ' ' << sqr (get (false, row, col)) << ' ' << getDiag (row) * getDiag (col) << endl;
+  	      cout << row + 1 << ' ' << col + 1 << ' ' << sqr (get (false, row, col)) << ' ' << getDiag (row) * getDiag (col) << '\n';
   	    return false;
   	  }
 	  	
@@ -1239,7 +1239,7 @@ bool Matrix::getEigen (Eigen &eigen,
   	size_t col = no_index;
     if (! isSymmetric (row, col))
     {
-      cout << row << " " << col << endl;
+      cout << row << " " << col << '\n';
       saveText (cout);
       ERROR;
     }
@@ -1287,7 +1287,7 @@ bool Matrix::getEigen (Eigen &eigen,
       {
         if (eigen. value < 0.0)  // PAR
         {
-          cout << "eigen.value = " << eigen. value << endl;
+          cout << "eigen.value = " << eigen. value << '\n';
           ERROR;
         }
         Common_sp::maximize (eigen. value, 0.0);
@@ -1301,7 +1301,7 @@ bool Matrix::getEigen (Eigen &eigen,
   if (verbose ())
   {
 	  eigen. vec. saveText (cout);         
-	  cout << "diff = " << diff << "  error = " << error << endl;
+	  cout << "diff = " << diff << "  error = " << error << '\n';
 	}
   return false;
 }
@@ -2061,7 +2061,7 @@ void Matrix::expBalanceLogRow (bool  t,
       s += exp (r);
   if (s < 1.0)
   {
-    cout << s << endl;
+    cout << s << '\n';
     ERROR;
   }
   
@@ -2661,7 +2661,7 @@ void Eigen::qc () const
 
 void Eigen::saveText (ostream& os) const
 {
-  os << "value = " << fixed; os. precision (4); os << value << endl;  
+  os << "value = " << fixed; os. precision (4); os << value << '\n';  
   os << "Vector: ";
   vec. saveFile_ (true, false, os);
 }
@@ -2723,7 +2723,7 @@ Eigens::Eigens (const Matrix &matr,
   if (verbose ())
     cout << "maxAbs = " << maxAbs 
          << "  totalExplained_max = " << totalExplained_max
-         << endl;
+         << '\n';
   if (! maxAbs)
     return;  
 
@@ -2739,7 +2739,7 @@ Eigens::Eigens (const Matrix &matr,
   unique_ptr<Eigen> eigen;
   const size_t len = matr. rowsSize (false);
   if (verbose ())
-    cout << "dim_max = " << dim_max << "  len = " << len << endl;
+    cout << "dim_max = " << dim_max << "  len = " << len << '\n';
   Progress prog (min (dim_max, len), len >= 300 ? 1 : 0);  // PAR
   while (vecs. size () < min (dim_max, len))
   {
@@ -2790,7 +2790,7 @@ Eigens::Eigens (const Matrix &matr,
       if (verbose ())
       {
         eigen->saveText (cout);
-        cout << "getEigen failed" << endl;
+        cout << "getEigen failed" << '\n';
       }
       break;      
     }
@@ -2804,7 +2804,7 @@ Eigens::Eigens (const Matrix &matr,
       #if 1
         break;
       #else
-        cout << eigen->value << ' ' << totalExplained_max << endl;
+        cout << eigen->value << ' ' << totalExplained_max << '\n';
         ERROR;
       #endif
       }
@@ -2819,10 +2819,10 @@ Eigens::Eigens (const Matrix &matr,
     if (explainedFrac_next < explainedFrac_min)
     {
       if (verbose ())
-        cout << endl 
+        cout << '\n' 
              << "  explainedFrac_next = " << explainedFrac_next
              << "  explainedFrac_min = " << explainedFrac_min 
-             << endl;
+             << '\n';
       break;
     }
     
@@ -2833,10 +2833,10 @@ Eigens::Eigens (const Matrix &matr,
        )
     {
       if (verbose ())
-        cout << endl 
+        cout << '\n' 
              << "  totalExplained = " << totalExplained
              << "  totalExplainedFrac_max * totalExplained_max = " << totalExplainedFrac_max * totalExplained_max
-             << endl;
+             << '\n';
       break;
     }
     
@@ -2853,7 +2853,7 @@ Eigens::Eigens (const Matrix &matr,
         	         << "  vec # = " << vecs. size () 
         	         << "  dim_max = " << dim_max
         	         << "  len = " << len
-        	         << endl;
+        	         << '\n';
     	  orthogonal = false;
     	  break;
     	}
@@ -2881,7 +2881,7 @@ Eigens::Eigens (const Matrix &matr,
   }   
   const Real tr = matr. getTrace ();
   ASSERT (tr);
-//cout << vecs. size () << ' ' << tr << ' ' << explainedVarianceFrac << endl;  
+//cout << vecs. size () << ' ' << tr << ' ' << explainedVarianceFrac << '\n';  
   explainedVarianceFrac /= tr;
   if (psd)
   {
@@ -2905,13 +2905,13 @@ void Eigens::qc () const
 	}
   if (! leReal (totalExplainedFrac (), 1.0 + 1e-2))  // PAR
   {
-    cout << totalExplainedFrac () << endl;
+    cout << totalExplainedFrac () << '\n';
     ERROR;
   }
   if (! isNan (explainedVarianceFrac))
     if (psd && ! isProb (explainedVarianceFrac))
     {
-      cout << explainedVarianceFrac << endl;
+      cout << explainedVarianceFrac << '\n';
       ERROR;
     }
 }
@@ -2921,30 +2921,30 @@ void Eigens::qc () const
 void Eigens::saveText (ostream& os) const
 {
 	os << fixed;
-  os << "Matrix size: " << getInitSize () << endl;
+  os << "Matrix size: " << getInitSize () << '\n';
   os << "Total explained fraction = ";
   os << fixed; os. precision (3); os << totalExplainedFrac () * 100 << " % (";
   os. width (8); os << fixed; os. precision (2); os << totalExplainedFrac () * totalExplained_max << " / ";
-  os. width (8); os << fixed; os. precision (2); os << totalExplained_max << ")" << endl;
+  os. width (8); os << fixed; os. precision (2); os << totalExplained_max << ")" << '\n';
 
   os << "Total explained variance fraction = ";
-  os << fixed; os. precision (3); os << explainedVarianceFrac * 100 << " %" << endl;
+  os << fixed; os. precision (3); os << explainedVarianceFrac * 100 << " %" << '\n';
   
   FFOR (size_t, i, getDim ())
   { 
-    os << endl << "Eigen " << i + 1 << ':' << endl;
-    os << "Explained fraction            = " << fixed; os. precision (3); os << explainedFrac (i) * 100 << " %" << endl;
-    os << "Cumulative explained fraction = " << fixed; os. precision (3); os << cumulativeExplainedFrac (i) * 100 << " %" << endl;
-    os << "Value = " << fixed; os. precision (4); os << values [i] << endl;
+    os << '\n' << "Eigen " << i + 1 << ':' << '\n';
+    os << "Explained fraction            = " << fixed; os. precision (3); os << explainedFrac (i) * 100 << " %" << '\n';
+    os << "Cumulative explained fraction = " << fixed; os. precision (3); os << cumulativeExplainedFrac (i) * 100 << " %" << '\n';
+    os << "Value = " << fixed; os. precision (4); os << values [i] << '\n';
   }
   if (! isNan (explainedFrac_next))
   {
-    os << endl << "Next explained fraction = " << fixed; os. precision (3); os << explainedFrac_next * 100 << " %" << endl;
+    os << '\n' << "Next explained fraction = " << fixed; os. precision (3); os << explainedFrac_next * 100 << " %" << '\n';
   }
-  os << "Orthogonal: " << orthogonal << endl;
-//os << "Negative eigenvalue: " << eigenValue_negative << endl;
+  os << "Orthogonal: " << orthogonal << '\n';
+//os << "Negative eigenvalue: " << eigenValue_negative << '\n';
   
-  os << endl;
+  os << '\n';
   basis. saveText (os);
 }
 

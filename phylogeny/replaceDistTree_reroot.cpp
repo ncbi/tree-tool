@@ -91,17 +91,17 @@ struct ThisApplication final : Application
     DistTree whole (wholeFName);
     whole. node2deformationPair. clear ();
     whole. qc ();     
-    cout << "# Objects in whole tree: " << whole. name2leaf. size () << endl;
+    cout << "# Objects in whole tree: " << whole. name2leaf. size () << '\n';
 
     DistTree part (partFName);
     part. qc ();     
-    cout << "# Objects in part tree: " << part. name2leaf. size () << endl;
+    cout << "# Objects in part tree: " << part. name2leaf. size () << '\n';
       
     Set<const Tree::TreeNode*> whole_leaves;  
     for (const auto& it : whole. name2leaf)
       if (contains (part. name2leaf, it. first))
         whole_leaves << it. second;
-    cout << "# Common objects: " << whole_leaves. size () << endl;
+    cout << "# Common objects: " << whole_leaves. size () << '\n';
     if (whole_leaves. empty ())
       throw runtime_error ("No common objects");  // Output whole as the result ??
     
@@ -109,9 +109,9 @@ struct ThisApplication final : Application
     {
       const VectorPtr<Tree::TreeNode> roots (whole. leaves2lcas (whole_leaves));
       ASSERT (whole. root->leaves == whole. name2leaf. size ());        
-      cout << "Roots:" << endl;
+      cout << "Roots:" << '\n';
       for (const Tree::TreeNode* node : roots)
-        cout << node->getLcaName () << ": " << node->leaves << " objects" << endl;        
+        cout << node->getLcaName () << ": " << node->leaves << " objects" << '\n';        
       if (roots. size () != 1)
         throw runtime_error ("Multiple roots of the part tree in the whole tree");  // Process each root separately ??
       root = static_cast<const DTNode*> (roots. front ());
@@ -127,7 +127,7 @@ struct ThisApplication final : Application
     QC_ASSERT (partLen > 0.0);
     const double ratio = wholeLen / partLen;
     ASSERT (ratio > 0.0);
-    cout << "Length ratio: " << ratio << endl;
+    cout << "Length ratio: " << ratio << '\n';
   
     NewLeaf::Location loc;
     {
@@ -154,7 +154,7 @@ struct ThisApplication final : Application
       loc = nl. location;
     }      
     loc. qc ();
-    cout << loc << endl;
+    cout << loc << '\n';
     
     // part
     part. reroot (var_cast (loc. anchor), loc. arcLen);

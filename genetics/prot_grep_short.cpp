@@ -87,7 +87,7 @@ struct ThisApplication : Application
   	      	cout         << pep->name 
   	      	         << '\t' << p. name 
   	      	         << '\t' << pos + 1
-  	      	         << endl;
+  	      	         << '\n';
 	      }
 	  }
   }

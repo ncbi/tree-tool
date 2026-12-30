@@ -69,16 +69,16 @@ void savePhen (size_t from,
         const ebool value = boolAttr->getBool (i);
       #if 1
         if (value != efalse)
-           f << attr->name << ' ' << (value == etrue ? '0' : '1') << endl;
+           f << attr->name << ' ' << (value == etrue ? '0' : '1') << '\n';
       #else
         if (value != null)
-          f << attr->name << ':' << (value == etrue ? '1' : '0') << endl;
+          f << attr->name << ':' << (value == etrue ? '1' : '0') << '\n';
       #endif
       }
       else if (const NominAttr1* nominAttr = attr->asNominAttr1 ())
       {
         if (! attr->isMissing (i))
-          f << attr->name << ':' << nominAttr->value2str (i) << endl;
+          f << attr->name << ':' << nominAttr->value2str (i) << '\n';
       }
       else
         ERROR;

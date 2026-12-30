@@ -67,7 +67,7 @@ struct ThisApplication final : Application
     EXEC_ASSERT (in. nextLine ());
     Peptide pep (in, 1024 * 1024, false);  // PAR
     ASSERT (! pep. name. empty ());
-    cout << pep. getComplexity () << endl;
+    cout << pep. getComplexity () << '\n';
 	}
 };
 

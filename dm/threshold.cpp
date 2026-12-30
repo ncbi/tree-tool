@@ -88,7 +88,7 @@ public:
     }
   void saveText (ostream &os) const
     { FOR (size_t, i, cells. size ())
-        os << cell2x (i) << '\t' << (Real) cells. at (i) / (Real) total << endl;
+        os << cell2x (i) << '\t' << (Real) cells. at (i) / (Real) total << '\n';
     }
     
   
@@ -210,7 +210,7 @@ struct ThisApplication final : Application
     
     const size_t clusters = clusterAttr->categories. size ();  
     ASSERT (clusters <= cl. getOutDim ());
-	  cout << "# Clusters: " << clusters << endl;
+	  cout << "# Clusters: " << clusters << '\n';
 	  if (clusters < 2)
 	    return;
 
@@ -227,9 +227,9 @@ struct ThisApplication final : Application
         if (! scoreAttr->isMissing (*it))
           kern. add ((*scoreAttr) [*it]);  // mult ??
       kern. finish ();
-      cout << endl;
+      cout << '\n';
       kern. saveText (cout);
-      cout << endl;
+      cout << '\n';
     }
   #endif
 
@@ -268,16 +268,16 @@ struct ThisApplication final : Application
         for (const Bin& bin : bins)
           bin. saveTsvOut (td);
       }
-      cout << endl;
+      cout << '\n';
 
       cl. saveText (cout);
       
       VectorPtr<Attr> attrs;
       attrs << clusterAttr << scoreAttr << classAttr;
-      cout << endl;
+      cout << '\n';
       sm. save (nullptr, attrs, cout);      
 
-      cout << endl;
+      cout << '\n';
       Real score_min, score_max;
       scoreAttr->getMinMax (sm, score_min, score_max);
       Histogram h (0, score_max, 5);  // PAR
@@ -304,14 +304,14 @@ struct ThisApplication final : Application
     const size_t other_first = class_last + 1;
     
     if (other_first == bins. size ())
-      cout << "Cannot separate bins" << endl;
+      cout << "Cannot separate bins" << '\n';
     else
     {
       const Real start = bins. at (class_last).  start;
       const Real stop  = bins. at (other_first). stop;
       const Real gap = start - stop;
-      cout << "Gap: " << gap << endl;
-      cout << "Threshold: " << start - gap / 2 << endl;
+      cout << "Gap: " << gap << '\n';
+      cout << "Threshold: " << start - gap / 2 << '\n';
     }
 	}
 };

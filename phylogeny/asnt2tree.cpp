@@ -297,7 +297,7 @@ void Asn::printFeatures (ostream &os) const
 	ASSERT (fDict. size () == features. size ());
 	FOR (size_t, i, fDict. size ())
 	  if (! features [i]. empty ())
-	  	os << fDict [i] << ": " << features [i] << endl;
+	  	os << fDict [i] << ": " << features [i] << '\n';
 }
 #endif
 
@@ -361,11 +361,11 @@ struct TreeAsn : Asn
           {
       	    *featureF << '#';
       	    save (*featureF, fDict, '\t');
-      	    *featureF << endl;
+      	    *featureF << '\n';
       	    featureHeader = true;
           }
           save (*featureF, features, '\t');
-    	    *featureF << endl;
+    	    *featureF << '\n';
     	  }
     	}
     }

@@ -86,12 +86,12 @@ struct ThisApplication : Application
 	    ASSERT (! strBlank (seq->name));
 	    ASSERT (! contains (seq->getId (), "gi|"));
 	    		    
-	  //fMap << gi << " " << seq->getId () << endl;
+	  //fMap << gi << " " << seq->getId () << '\n';
 	    
 	    seq->name = "gi|" + toString (gi) + "|" + seq->name;
 	    seq->printCase (fOut, aa);
 
-	    ASSERT (gi < numeric_limits<int>::max());
+	    ASSERT (gi < numeric_limits<int>::max ());
 	    gi++;
 	  }
   }

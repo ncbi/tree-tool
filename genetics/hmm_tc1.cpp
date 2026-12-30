@@ -255,7 +255,7 @@ struct ThisApplication final : Application
 	      if (verbose ())
 	      {
 	        hit. saveText (cout);
-	        cout << endl;
+	        cout << '\n';
 	      }
 	    }
 	  }
@@ -265,7 +265,7 @@ struct ThisApplication final : Application
     hmm. qc ();
 
     hmm. saveText (cout);
-    cout << endl;
+    cout << '\n';
   }
 };
 

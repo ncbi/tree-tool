@@ -236,7 +236,7 @@ struct ThisApplication final : Application
     tt. qc ();
     if (tt. rows. empty ())
     {
-      cout << "No data" << endl;
+      cout << "No data" << '\n';
       return;
     }
 

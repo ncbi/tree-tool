@@ -80,7 +80,7 @@ struct Scale
 	       << '\t' << dissim_min
 	       << '\t' << dissim_center
 	       << '\t' << dissim_max ()
-	       << endl; 
+	       << '\n'; 
 	  }
 
 	  
@@ -227,7 +227,7 @@ unit = 1 / <species_barrier for dissimilarity>\n\
           }
           if (verbose ())
           {
-            cout << endl;
+            cout << '\n';
             cout << "scale: ";
             scale. saveText (cout);
             PRINT (raw);
@@ -253,7 +253,7 @@ unit = 1 / <species_barrier for dissimilarity>\n\
         weight_sum = 0.0;
       if (verbose ())
       {
-        cout << endl;
+        cout << '\n';
         PRINT (i);
         PRINT (dissim_weighted_sum);
         PRINT (weight_sum);
@@ -261,8 +261,8 @@ unit = 1 / <species_barrier for dissimilarity>\n\
 
 
       const Real d = dissim_weighted_sum / weight_sum;
-    //cout << '\t' << coeff * pow (d, power) << endl;
-      cout << '\t' << /* coeff * */ d << endl;
+    //cout << '\t' << coeff * pow (d, power) << '\n';
+      cout << '\t' << /* coeff * */ d << '\n';
     }
 	}
 };

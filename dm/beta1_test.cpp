@@ -73,7 +73,7 @@ struct ThisApplication : Application
 	    Beta1 beta1;
 	    beta1. setSeed (seed_global);
 	    beta1. setParam (beta1alpha);  
-	  //cout << beta1. cdf (1.0/(Real)dataSize) << endl;  
+	  //cout << beta1. cdf (1.0/(Real)dataSize) << '\n';  
 	    FOR (size_t, i, dataSize)  
 	    {
 	    	const size_t n = ds. appendObj (toString (i + 1));
@@ -98,9 +98,9 @@ struct ThisApplication : Application
 	    if (verbose ())
 	    {
 	      beta_est. saveText (cout);
-  	    cout << endl;
-  	    cout << "P-value = " << beta_est. getFitness_entropy () << endl;
-  	    cout << endl;
+  	    cout << '\n';
+  	    cout << "P-value = " << beta_est. getFitness_entropy () << '\n';
+  	    cout << '\n';
   	  }
 	    ASSERT_EQ (beta_est. alpha, beta1alpha, 0.01);  // PAR
 	  }
@@ -117,11 +117,11 @@ struct ThisApplication : Application
 	    if (verbose ())
 	    {
   	    zipf_est. saveText (cout);
-  	    cout << endl;
-  	    cout << "P-value = " << zipf_est. getFitness_entropy () << endl;  // = 0.98 ??
-  	  //cout << "Beta-alpha = " << zipf_est. getBetaAlpha () << endl;
-  	    cout << endl;
-  	  //cout << zipf_est. pmf (1) << endl;
+  	    cout << '\n';
+  	    cout << "P-value = " << zipf_est. getFitness_entropy () << '\n';  // = 0.98 ??
+  	  //cout << "Beta-alpha = " << zipf_est. getBetaAlpha () << '\n';
+  	    cout << '\n';
+  	  //cout << zipf_est. pmf (1) << '\n';
   	}
 	  //ASSERT ??
 	  }
@@ -133,7 +133,7 @@ struct ThisApplication : Application
 	  for (Iterator it (zipfAttr); it ();)  
 	    freq [(uint) DM_sp::round ((*zipfAttr) [*it])] ++;
 	  CONST_ITER (Freq, it, freq)
-	    cout << (*it). first << "," << (*it). second << endl;
+	    cout << (*it). first << "," << (*it). second << '\n';
 	#endif
 	}
 };

@@ -80,7 +80,7 @@ struct ThisApplication : Application
       {
         const size_t objNum = ds. getName2objNum (s);
         if (objNum == no_index)
-          cerr << "object not found: " << s << endl;
+          cerr << "object not found: " << s << '\n';
         else
           *objNums << objNum;
       }
@@ -96,7 +96,7 @@ struct ThisApplication : Application
         if (const Attr* attr = ds. name2attr (s))
           attrs << attr;
         else
-          cerr << "attribute not found: " << s << endl;
+          cerr << "attribute not found: " << s << '\n';
     }
     
     const Sample sample (ds);

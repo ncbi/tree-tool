@@ -143,7 +143,7 @@ struct ThisApplication : Application
           if (i == obj2. peptides. size ())
             break;
           const Peptide& p2 = obj2. peptides [i];
-        //cout << p1. name << ' ' << p2. name << endl;  // ??
+        //cout << p1. name << ' ' << p2. name << '\n';  // ??
           if (p2. name == p1. name)
           {
             ASSERT (p1. seq. size () == p2. seq. size ());
@@ -160,7 +160,7 @@ struct ThisApplication : Application
               ASSERT (index1 <= index2);
               ASSERT (index2 < alphabetSize);
               meanVars [index1] [index2] << dist;
-            //cout << index1 << ' ' << index2 << ' ' << dist << endl;  // ??
+            //cout << index1 << ' ' << index2 << ' ' << dist << '\n';  // ??
             }
           }
         }
@@ -175,7 +175,7 @@ struct ThisApplication : Application
         const MeanVar& mv = meanVars [index1] [index2];
         cout << mv. getMean () << ' ' << mv. getVar () << "  ";
       }
-      cout << endl;
+      cout << '\n';
     }
   }
 };

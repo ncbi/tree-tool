@@ -82,7 +82,7 @@ struct ThisApplication final : Application
         objNames << f. line;
       }
     }
-    cerr << "# Objects: " << objNames. size () << endl;
+    cerr << "# Objects: " << objNames. size () << '\n';
 
     Dataset ds;
     for (const string& name : objNames)
@@ -150,7 +150,7 @@ Columns 1 and 2: genome pair
         ASSERT (row != no_index);
         ASSERT (col != no_index);
         if (! attr->isMissing2 (row, col))
-          cerr << obj1 << ' ' << obj2 << ": " << "duplicate value" << endl;
+          cerr << obj1 << ' ' << obj2 << ": " << "duplicate value" << '\n';
         attr->putSymm (row, col, dist);
       }
     }    

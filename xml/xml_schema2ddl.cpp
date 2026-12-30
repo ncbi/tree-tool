@@ -76,7 +76,7 @@ struct ThisApplication final : Application
 	  {
   	  cout << name;
   	  sch->saveText (cout);
-  	  cout << endl << endl << endl;
+  	  cout << '\n' << '\n' << '\n';
   	}
 
 	  sch->printTableDdl (cout, dataP, indexP, sqlSchema);

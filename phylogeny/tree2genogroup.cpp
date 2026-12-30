@@ -148,7 +148,7 @@ struct ThisApplication final : Application
 		 	for (const auto& it : tree. name2leaf)
 		 	{
 		 		const Leaf* leaf = it. second;
-	 		  f << leaf->name << '\t' << genogroups [var_cast (leaf) -> getDisjointCluster ()]. leader->name << endl;
+	 		  f << leaf->name << '\t' << genogroups [var_cast (leaf) -> getDisjointCluster ()]. leader->name << '\n';
 		 	}
 	  }
 	      
@@ -156,7 +156,7 @@ struct ThisApplication final : Application
     {
 	  	OFStream f (genogroupsFName);
       for (const Tree::TreeNode* lca : lcas)
-        f << lca->getLcaName () << endl;
+        f << lca->getLcaName () << '\n';
 	  }
 
     if (! genogroup_under_genogroup. empty ())
@@ -171,7 +171,7 @@ struct ThisApplication final : Application
 	  	    {
 	  	      f << static_cast <const DTNode*> (lca)    -> getLcaName () << "\t" 
 	  	        << static_cast <const DTNode*> (parent) -> getLcaName () 
-	  	        << endl;
+	  	        << '\n';
 	  	      break;
 	  	    }
 	  	    parent = parent->getParent ();

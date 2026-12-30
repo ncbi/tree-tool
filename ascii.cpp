@@ -59,8 +59,8 @@ struct ThisApplication : Application
 
 	void body () const final
 	{
-	  cout << "uint int hex char" << endl;
-	  cout << "=================" << endl;
+	  cout << "uint int hex char" << '\n';
+	  cout << "=================" << '\n';
 	  FOR (uint, i, 256)
 	  {
 	    const char c = (char) i;
@@ -71,7 +71,7 @@ struct ThisApplication : Application
 			else
 			  cout << u;
 	  //cout << ' ' << (int) (uchar) c;  
-			cout << endl;
+			cout << '\n';
 	  }
   }  
 };

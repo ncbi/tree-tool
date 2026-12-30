@@ -143,8 +143,8 @@ struct ThisApplication final : Application
       if (nftw (rootDir. c_str (), nftw_process, 15, FTW_PHYS))  // PAR
         throw runtime_error ("nftw");
     }
-  //cout << files << endl;
-  //cout << dir2size. size () << endl;
+  //cout << files << '\n';
+  //cout << dir2size. size () << '\n';
   
     TsvOut tsv (& cout);
     for (const string& s : columns ())

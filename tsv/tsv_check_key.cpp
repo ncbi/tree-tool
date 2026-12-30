@@ -80,7 +80,7 @@ struct ThisApplication final : Application
         cout << c + 1;
         first = false;
       }
-      cout << endl;
+      cout << '\n';
     }
       
     Set<string> keys;

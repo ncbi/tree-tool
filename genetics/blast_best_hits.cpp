@@ -122,7 +122,7 @@ public:
          << '\t' << (refStrand ? refStop : refStart + 1)
          << '\t' << refLen
          << '\t' << refTitle
-         << endl;
+         << '\n';
     }
   bool empty () const final
     { return targetName. empty (); }
@@ -150,7 +150,7 @@ public:
          << '\t' << refLen  
          << '\t' << refcoverage_frac () * 100.0      
          << '\t' << refTitle
-         << endl;
+         << '\n';
     }
   bool operator< (const Blast &other) const
     { LESS_PART (*this, other, targetStart);
@@ -232,7 +232,7 @@ struct ThisApplication : Application
       cout << '#';
       if (nameP)
         cout << "name\t";
-      cout << header << endl;
+      cout << header << '\n';
       Vector<Blast> als;
   	  while (f. nextLine ())
   	  {
@@ -257,8 +257,8 @@ struct ThisApplication : Application
   	}
 	  catch (...)
 	  {
-	    cout << f. lineStr () << endl;
-	  	cout << f. line << endl;
+	    cout << f. lineStr () << '\n';
+	  	cout << f. line << '\n';
 	  	throw;
 	  }
   }

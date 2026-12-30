@@ -346,7 +346,7 @@ Annot::Annot (const string &fName,
   	  // DNA may be truncated
       if (type == "CDS" && ! pseudo && locus. size () % 3 != 0)
       {
-        cout << "Locus tag: " << prot << endl;
+        cout << "Locus tag: " << prot << '\n';
         locus. print (cout);
         ERROR;
       }

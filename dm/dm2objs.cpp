@@ -73,7 +73,7 @@ struct ThisApplication final : Application
     	cout << obj->name;
     	if (comments)
     	  cout << '\t' << obj->comment;
-    	cout << endl;
+    	cout << '\n';
     }
 	}
 };

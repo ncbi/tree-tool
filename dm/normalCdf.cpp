@@ -74,7 +74,7 @@ struct ThisApplication : Application
     if (complement)
       p = 1.0 - p;
     const ONumber on (cout, 10, true);  // PAR
-    cout << p << endl;
+    cout << p << '\n';
 	}
 };
 

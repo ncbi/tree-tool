@@ -82,8 +82,8 @@ struct ThisApplication final : Application
 
     if (verbose ())
     {
-      cout << "# Items: " << n << endl;
-      cout << "# Different classes: " << name2num. size () << endl;
+      cout << "# Items: " << n << '\n';
+      cout << "# Different classes: " << name2num. size () << '\n';
     }
 
     double s = 0.0;    
@@ -93,7 +93,7 @@ struct ThisApplication final : Application
       s += p * p;
     }
     
-    cout << 1.0 / s << endl;
+    cout << 1.0 / s << '\n';
 	}
 };
 

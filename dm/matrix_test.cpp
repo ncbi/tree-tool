@@ -90,7 +90,7 @@ struct ThisApplication : Application
 		  pd. qc ();
   	  if (verbose ())
 		  {
-		  	cout << endl << "PD:" << endl;
+		  	cout << '\n' << "PD:" << '\n';
 	  	  pd. saveText (cout);
 	  	}
 		}
@@ -101,7 +101,7 @@ struct ThisApplication : Application
 		  ch. qc ();
 		  if (verbose ())
 		  {
-		  	cout << endl << "Choleski:" << endl;
+		  	cout << '\n' << "Choleski:" << '\n';
 		    ch. saveText (cout);
 		  }
 	  
@@ -110,7 +110,7 @@ struct ThisApplication : Application
 		  m1. qc ();
 		  if (verbose ())
 		  {
-		  	cout << endl << "Back to PD:" << endl;
+		  	cout << '\n' << "Back to PD:" << '\n';
 	  	  m1. saveText (cout);
 	  	}
 		  ASSERT (pd. maxAbsDiff (false, m1, false) < 1e-3);
@@ -118,7 +118,7 @@ struct ThisApplication : Application
 			  
 	  {
 		  if (verbose ())
-		  	cout << endl << "Eigens1:" << endl;
+		  	cout << '\n' << "Eigens1:" << '\n';
 	    ASSERT (pd. psd);
 		  const Eigens eigens (pd, 4, 1, 0, 1e-6, 1000/*, true*/);
 		  eigens. qc ();
@@ -127,7 +127,7 @@ struct ThisApplication : Application
 		  back. qc ();
 		  if (verbose ())
 		  {
-		  	cout << "Back form eigens to PD: " << endl;
+		  	cout << "Back form eigens to PD: " << '\n';
 		    back. saveText (cout);
 		  }
 		  ASSERT (pd. maxAbsDiff (false, back, false) < 1e-3);
@@ -135,7 +135,7 @@ struct ThisApplication : Application
 
     {
       if (verbose ())
-        cout << endl << "eigens2" << endl;
+        cout << '\n' << "eigens2" << '\n';
   	  Matrix pd2 (4);  // Rank = 2
   	  {
   		  Matrix m (false, 2, 4);
@@ -158,14 +158,14 @@ struct ThisApplication : Application
   	  if (verbose ())
   	  {
   			eigens. saveText (cout);
-  			cout << endl;
+  			cout << '\n';
   			eigens. basis. saveText (cout);
   		}
     }
 		
 		{
       if (verbose ())
-        cout << endl << "eigens3" << endl;
+        cout << '\n' << "eigens3" << '\n';
   	  Matrix m (3);  
 		  m. put (false, 0, 0, 5);
 		  m. put (false, 0, 1, -3);
@@ -189,7 +189,7 @@ struct ThisApplication : Application
   	  if (verbose ())
   	  {
   			eigens. saveText (cout);
-  			cout << endl;
+  			cout << '\n';
   			eigens. basis. saveText (cout);
   		}
       ASSERT (eigens. getDim () == 3);
@@ -283,7 +283,7 @@ struct ThisApplication : Application
 		  {
 			  Eigens ei (mat, mat. rowsSize (), 1, 0, 1e-5, 10000);   // PAR
 			  ei. values. saveText (cout);
-			  cout << endl;
+			  cout << '\n';
 		  			  	
 		  	// Choleski iterations
 	      const Chronometer_CPU_OnePass cop ("Choleski iterations");  
@@ -306,7 +306,7 @@ struct ThisApplication : Application
 			      if (s / sqr ((Real) prod. rowsSize (false)) < 1e-6)  // PAR   
 			      	break;
 			    }
-			    cout << iter << endl;  // ??
+			    cout << iter << '\n';  // ??
 			    Vector<Real> vec;  vec. reserve (prod. rowsSize (false)); 
 	        FOR (size_t, i, prod. rowsSize (false))
 	          vec << prod. getDiag (i);
@@ -315,7 +315,7 @@ struct ThisApplication : Application
  	        {
 		        for (const Real x : vec)
 		          cout << ' ' << x;
-		        cout << endl;
+		        cout << '\n';
 		      }
 	      }
 		  }

@@ -160,7 +160,7 @@ struct ThisApplication final : Application
 		  hybridTriangles << tpp. getHybridTriangles ();  
 		}
 		if (triangleParentPairsOs)
-		  *triangleParentPairsOs << endl;
+		  *triangleParentPairsOs << '\n';
 
     hybridTriangles. sort ();
     hybridTriangles. uniq ();
@@ -194,7 +194,7 @@ struct ThisApplication final : Application
       Common_sp::insertAll (hybrids, extra);
     }
     			  	      
-    couterr << "# Hybrids: " << hybrids. size () << endl;        
+    couterr << "# Hybrids: " << hybrids. size () << '\n';        
 
     section ("Deleting hybrids", false);
     {
@@ -208,7 +208,7 @@ struct ThisApplication final : Application
     }
     
     tree. reportErrors (cout);
-  //cout << endl;
+  //cout << '\n';
     tree. qc ();
 	}
 	
@@ -399,11 +399,11 @@ struct ThisApplication final : Application
     }
     ASSERT (tree);
     tree->printParam (cout);
-    cout << "Root: " << (root_topological ? "topological" : "by length") << endl;
-    cout << endl;
+    cout << "Root: " << (root_topological ? "topological" : "by length") << '\n';
+    cout << '\n';
     if (tree->getDiscernibles (). size () == 1)
     {
-      cout << "One discernible object" << endl;
+      cout << "One discernible object" << '\n';
       return;
     }
     
@@ -442,7 +442,7 @@ struct ThisApplication final : Application
     }
 
     tree->printInput (cout);
-    cout << endl;
+    cout << '\n';
     
     
     
@@ -468,11 +468,11 @@ struct ThisApplication final : Application
           deleted++;
         }
       }
-      cout << "# Deleted: " << deleted << endl;
+      cout << "# Deleted: " << deleted << '\n';
 	    if (tree->optimizable ())
         tree->reportErrors (cout);
       tree->qc ();
-      cout << endl;
+      cout << '\n';
     }
 
 
@@ -514,11 +514,11 @@ struct ThisApplication final : Application
           	prog ();
         }
       }
-      cout << "# Deleted: " << toDelete. size () << endl;
+      cout << "# Deleted: " << toDelete. size () << '\n';
 	    if (tree->optimizable ())
         tree->reportErrors (cout);
       tree->qc ();
-      cout << endl;
+      cout << '\n';
     }
 
 
@@ -545,21 +545,21 @@ struct ThisApplication final : Application
 
             section ("Optimizing topology: arc lengths for the whole tree", true);
             tree->optimizeLenWhole ();
-            cout << tree->absCriterion2str () << endl;
+            cout << tree->absCriterion2str () << '\n';
             tree->saveFile (output_tree_tmp); 
 
             if (! skip_len)            
             {
               section ("Optimizing topology: arc lengths at each arc", true);
               const size_t lenArc_deleted = tree->optimizeLenArc ();
-              cout << "# Nodes deleted = " << lenArc_deleted << endl;
-              cout << tree->absCriterion2str () << endl;
+              cout << "# Nodes deleted = " << lenArc_deleted << '\n';
+              cout << tree->absCriterion2str () << '\n';
               tree->saveFile (output_tree_tmp); 
     
               section ("Optimizing topology: arc lengths at each node", true);
               const size_t lenNode_deleted = tree->optimizeLenNode ();
-              cout << "# Nodes deleted = " << lenNode_deleted << endl;
-              cout << tree->absCriterion2str () << endl;
+              cout << "# Nodes deleted = " << lenNode_deleted << '\n';
+              cout << tree->absCriterion2str () << '\n';
               tree->saveFile (output_tree_tmp); 
             
               if (lenArc_deleted || lenNode_deleted)
@@ -580,7 +580,7 @@ struct ThisApplication final : Application
             if (! tree->multFixed && ! reinsert_variance_dist)
             {
          	    tree->setDissimMult (false);   // may damage topology for big variance functions
-              couterr << tree->absCriterion2str () << endl; 
+              couterr << tree->absCriterion2str () << '\n'; 
          	  }
             tree->optimizeReinsert ();  
             tree->saveFile (output_tree_tmp); 
@@ -590,7 +590,7 @@ struct ThisApplication final : Application
           if (predictionImproved)
           {
          		tree->setDissimMult (true);
-            couterr << tree->absCriterion2str () << endl; 
+            couterr << tree->absCriterion2str () << '\n'; 
          	}
           
           if (! skip_topology)
@@ -609,7 +609,7 @@ struct ThisApplication final : Application
           		ASSERT (absCriterion_old < inf);
               tree->optimizeDissimCoeffs ();  
               tree->optimizeLargeSubgraphs (nullptr);
-              cout << tree->absCriterion2str () << endl; 
+              cout << tree->absCriterion2str () << '\n'; 
               if (hybridF)
               	deleteHybrids ( *tree
               	              , iter + 1 == iter_max
@@ -626,17 +626,17 @@ struct ThisApplication final : Application
               	break;
               tree->setDissimMult (true);
               if (! tree->multFixed)
-                couterr << tree->absCriterion2str () << endl; 
+                couterr << tree->absCriterion2str () << '\n'; 
             }
-            cout << "# Iterations of subgraph optimization: " << iter << endl;
+            cout << "# Iterations of subgraph optimization: " << iter << '\n';
             tree->reportErrors (cout);
           }
           
           section ("Re-rooting", false);
           const Real radius_ave = tree->reroot (root_topological);
 				  const ONumber on (cout, dissimDecimals / 2, false);  // PAR
-          cout << "Ave. radius: " << radius_ave << endl;
-          cout << endl;
+          cout << "Ave. radius: " << radius_ave << '\n';
+          cout << '\n';
         }
         else if (leaves == 3)
           tree->optimize3 ();
@@ -649,7 +649,7 @@ struct ThisApplication final : Application
         if (hybridF)
         {
           deleteHybrids (*tree, true, hybridParentPairsF. get (), *hybridF);
-          cout << endl;
+          cout << '\n';
         }
 
 
@@ -661,8 +661,8 @@ struct ThisApplication final : Application
 	      Real outlier_min_excl = NaN;
 	      const VectorPtr<Leaf> outliers (tree->findCriterionOutliers (leafErrorDs, 1e-6, outlier_min_excl));  // PAR
 	      const ONumber on (cout, absCriterionDecimals, false);  
-	      cout << "# Criterion outliers: " << outliers. size () << endl;
-	      cout << "# Criterion outlier threshold: " << outlier_min_excl << endl;
+	      cout << "# Criterion outliers: " << outliers. size () << '\n';
+	      cout << "# Criterion outlier threshold: " << outlier_min_excl << '\n';
         OFStream f (delete_criterion_outliers);
 	      if (! outliers. empty ())
 	      {
@@ -674,7 +674,7 @@ struct ThisApplication final : Application
             {
               if (criterion_outlier_num_max && removed >= criterion_outlier_num_max)
                 break;
-              f << leaf->name << endl;
+              f << leaf->name << '\n';
               tree->removeLeaf (var_cast (leaf), true);
               prog (tree->absCriterion2str ());
               removed++;
@@ -684,7 +684,7 @@ struct ThisApplication final : Application
           }
           tree->reportErrors (cout);
         }
-        cout << endl;
+        cout << '\n';
       }
       tree->qc ();
     
@@ -696,8 +696,8 @@ struct ThisApplication final : Application
 	      Real outlier_min_excl = NaN;
 	      const VectorPtr<Leaf> outliers (tree->findDeformationOutliers (tree->getDeformation_mean (), 1e-10, outlier_min_excl));  // PAR  
 	      const ONumber on (cout, absCriterionDecimals, false);  
-	      cout << "# Deformation outliers: " << outliers. size () << endl;
-	      cout << "# Deformation outlier threshold: " << outlier_min_excl << endl;
+	      cout << "# Deformation outliers: " << outliers. size () << '\n';
+	      cout << "# Deformation outlier threshold: " << outlier_min_excl << '\n';
         OFStream f (delete_deformation_outliers);
 	      if (! outliers. empty ())
 	      {
@@ -709,7 +709,7 @@ struct ThisApplication final : Application
             {
               if (deformation_outlier_num_max && removed >= deformation_outlier_num_max)
                 break;
-              f << leaf->name << '\t' << leaf->getDeformationS () << endl;
+              f << leaf->name << '\t' << leaf->getDeformationS () << '\n';
               tree->removeLeaf (var_cast (leaf), true);
               prog (tree->absCriterion2str ());
               removed++;
@@ -721,7 +721,7 @@ struct ThisApplication final : Application
         }
         for (DiGraph::Node* node : tree->nodes)
           static_cast <DTNode*> (node) -> maxDeformationDissimNum = dissims_max;
-        cout << endl;
+        cout << '\n';
       }
       tree->qc ();
 
@@ -736,9 +736,9 @@ struct ThisApplication final : Application
       }
 
 
-      cout << "OUTPUT:" << endl;  
+      cout << "OUTPUT:" << '\n';  
       tree->reportErrors (cout);
-      cout << endl;
+      cout << '\n';
     }
     
     
@@ -754,8 +754,8 @@ struct ThisApplication final : Application
     if (reroot)
     {
       section ("Re-rooting", false);
-      cout << "Ave. radius: " << tree->reroot (root_topological) << endl;
-      cout << endl;
+      cout << "Ave. radius: " << tree->reroot (root_topological) << '\n';
+      cout << '\n';
       tree->qc ();
     }
     else 
@@ -771,8 +771,8 @@ struct ThisApplication final : Application
     if (arcExistence_min)
     {
       const size_t arcsDeleted = tree->deleteQuestionableArcs (arcExistence_min);
-      cout << "# Arcs deleted: " << arcsDeleted << endl;
-      cout << endl;
+      cout << "# Arcs deleted: " << arcsDeleted << '\n';
+      cout << '\n';
     }
 
 
@@ -780,11 +780,11 @@ struct ThisApplication final : Application
     {
 		  const ONumber on (cout, 2, false);  // PAR
     	const Real dissim_var = tree->getUnoptimizable ();  
-      cout << "Relative epsilon2_0 = " << sqrt (dissim_var / tree->target2_sum) * 100.0 << " %" << endl;
+      cout << "Relative epsilon2_0 = " << sqrt (dissim_var / tree->target2_sum) * 100.0 << " %" << '\n';
         // Must be << "Average arc error"
-      cout << "Mean residual = " << tree->getMeanResidual () << endl;
-      cout << "Correlation between residual^2 and dissimilarity = " << tree->getSqrResidualCorr () << endl; 
-      cout << endl;
+      cout << "Mean residual = " << tree->getMeanResidual () << '\n';
+      cout << "Correlation between residual^2 and dissimilarity = " << tree->getSqrResidualCorr () << '\n'; 
+      cout << '\n';
       tree->qc ();
     }
     
@@ -806,9 +806,9 @@ struct ThisApplication final : Application
       if (! tree->dissimTypes. empty ())
       {
         const ONumber on (cout, absCriterionDecimals, false);  
-        cout << "Error between dissimilarities of different types = " << dissimTypeError << endl;
+        cout << "Error between dissimilarities of different types = " << dissimTypeError << '\n';
         tree->reportErrors (cout, dissimTypeError);
-        cout << endl;
+        cout << '\n';
       }
     }
     
@@ -854,7 +854,7 @@ struct ThisApplication final : Application
       OFStream of (arc_existence + dmSuff);
       ds. saveText (of);
       const ONumber on (cout, 3, false);  // PAR
-      cout << "Fraction of real interior arcs: " << realArcs / (Real) n << " (" << realArcs << " / " << n << ')' << endl;
+      cout << "Fraction of real interior arcs: " << realArcs / (Real) n << " (" << realArcs << " / " << n << ')' << '\n';
     }
 
 
@@ -869,8 +869,8 @@ struct ThisApplication final : Application
     {
       section ("Finding missing leaf pairs", false);
       Vector<Pair<const Leaf*>> pairs (tree->getMissingLeafPairs_ancestors (sparsingDepth, false));
-      cout << endl;
-      cout << "# Ancestor-based dissimilarity requests: " << pairs. size () << endl;
+      cout << '\n';
+      cout << "# Ancestor-based dissimilarity requests: " << pairs. size () << '\n';
 
     #if 0
       // Needed if closest objects are not available
@@ -878,14 +878,14 @@ struct ThisApplication final : Application
       {      
         const VectorPtr<Leaf> depthOutliers (tree->findDepthOutliers ());
         const Vector<Pair<const Leaf*>> depthPairs (tree->leaves2missingLeafPairs (depthOutliers));
-        cout << "# Depth-outlier-based requests: " << depthPairs. size () << endl;
+        cout << "# Depth-outlier-based requests: " << depthPairs. size () << '\n';
         pairs << depthPairs;  // --> unionFast () ??
       }
       
       {
         // Clusters of diameter <= diameter_max ??
         const VectorPtr<DTNode> depthClusters (tree->findDepthClusters (100));  // PAR
-      //cout << "# Depth clusters: " << depthClusters. size () << endl;
+      //cout << "# Depth clusters: " << depthClusters. size () << '\n';
         VectorPtr<Leaf> leaves;  leaves. reserve (depthClusters. size () * 4);
         for (const DTNode* node : depthClusters)
         {
@@ -895,20 +895,20 @@ struct ThisApplication final : Application
         }
         leaves. sort ();
         leaves. uniq ();
-        cout << "# Depth leaves: " << leaves. size () << endl;
+        cout << "# Depth leaves: " << leaves. size () << '\n';
         const Vector<Pair<const Leaf*>> depthPairs (tree->leaves2missingLeafPairs (leaves));
-        cout << "# Depth-based requests: " << depthPairs. size () << endl;
+        cout << "# Depth-based requests: " << depthPairs. size () << '\n';
         pairs << depthPairs;  // --> unionFast () ??        
       }
     #endif
     
       pairs. sort ();
       pairs. uniq ();            
-      cout << "# Total dissimilarity requests: " << pairs. size () << endl;
+      cout << "# Total dissimilarity requests: " << pairs. size () << '\n';
       {
         OFStream f (dissim_request);      
         for (const auto& p : pairs)
-          f << p. first->name << '\t' << p. second->name << endl;
+          f << p. first->name << '\t' << p. second->name << '\n';
       }
     }
 	}

@@ -1,4 +1,4 @@
-// testZipf.cpp
+// zipf_test.cpp
 
 /*===========================================================================
 *
@@ -66,10 +66,10 @@ struct ThisApplication : Application
 
 
   #if 0
-    cout << "zeta(1.5) = " << zeta(1.5) << endl;
-    cout << "zeta(2) = " << zeta(2) << endl;
-    cout << "zeta(3) = " << zeta(3) << endl;
-    cout << "zeta(4) = " << zeta(4) << endl;
+    cout << "zeta(1.5) = " << zeta(1.5) << '\n';
+    cout << "zeta(2) = " << zeta(2) << '\n';
+    cout << "zeta(3) = " << zeta(3) << '\n';
+    cout << "zeta(4) = " << zeta(4) << '\n';
   #endif
 
 
@@ -106,9 +106,9 @@ struct ThisApplication : Application
 	    zipf_est. analysis = & an;
 	    zipf_est. estimate ();
 	    zipf_est. saveText (cout);
-	    cout << endl;
-	    cout << "P-value = " << zipf_est. getFitness_entropy () << endl;
-	    cout << endl;
+	    cout << '\n';
+	    cout << "P-value = " << zipf_est. getFitness_entropy () << '\n';
+	    cout << '\n';
 	  }
 
     
@@ -141,9 +141,9 @@ struct ThisApplication : Application
 	    zipf_est. analysis = & an;
 	    zipf_est. estimate ();
 	    zipf_est. saveText (cout);
-	    cout << endl;
-	    cout << "P-value = " << zipf_est. getFitness_entropy () << endl;
-	    cout << endl;
+	    cout << '\n';
+	    cout << "P-value = " << zipf_est. getFitness_entropy () << '\n';
+	    cout << '\n';
 	  }
     
     
@@ -177,9 +177,9 @@ struct ThisApplication : Application
 	    zipf_est. analysis = & an;
 	    zipf_est. estimate ();
 	    zipf_est. saveText (cout);
-	    cout << endl;
-	    cout << "P-value = " << zipf_est. getFitness_entropy () << endl;
-	    cout << endl;
+	    cout << '\n';
+	    cout << "P-value = " << zipf_est. getFitness_entropy () << '\n';
+	    cout << '\n';
 	  }
 	#endif
     
@@ -211,10 +211,10 @@ struct ThisApplication : Application
 	    zipf_est. analysis = & an;
 	    zipf_est. estimate ();
 	    zipf_est. saveText (cout);
-	    cout << endl;
-	  //cout << "A = " << zipf_est. freqAlpha2alpha () << endl;
-	    cout << "P-value = " << zipf_est. getFitness_entropy () << endl;
-	    cout << endl;
+	    cout << '\n';
+	  //cout << "A = " << zipf_est. freqAlpha2alpha () << '\n';
+	    cout << "P-value = " << zipf_est. getFitness_entropy () << '\n';
+	    cout << '\n';
 	  }
 	}
 };

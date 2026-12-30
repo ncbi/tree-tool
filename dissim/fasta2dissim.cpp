@@ -275,7 +275,7 @@ struct ThisApplication final : Application
 				     << '\t' << m. score
 				     << '\t' << m. self_score1
 				     << '\t' << m. self_score2
-				     << endl;
+				     << '\n';
 			else
 			  dissimAttr->matr. putSymmetric (m. row, m. col, m. dissim); 
     }

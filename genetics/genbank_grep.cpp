@@ -1,4 +1,4 @@
-// asn_grep.cpp
+// genbank_grep.cpp
 
 /*===========================================================================
 *
@@ -82,7 +82,7 @@ struct ThisApplication : Application
   		if (   ! recordName. empty () 
   		    && (field. empty () || field == recordName)
   		   )
-  		  cout << acc_ver << '\t' << content << endl;
+  		  cout << acc_ver << '\t' << content << '\n';
     }
   }  
 };

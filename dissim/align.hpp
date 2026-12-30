@@ -121,7 +121,7 @@ struct Align : Root
     //        gap_open       <= 0    -1        -5
     //        gap_extent     <  0    -10       -2
 	void saveText (ostream &os) const override
-	  { os << tr << endl
+	  { os << tr << '\n'
 	  	   <<        score 
 	  	   << ' ' << matches 
 	  	   << ' ' << substitutions 
@@ -135,7 +135,7 @@ struct Align : Root
 	  	   << ' ' << lowComplexity1
 	  	   << ' ' << lowComplexity2
 	  	   << ' ' << badMatch
-	  	   << endl;
+	  	   << '\n';
 	  }
 private:
 	void finish (const Seq &seq1,

@@ -68,16 +68,16 @@ struct ThisApplication : Application
     KmerIndex kmi (kmerFName);
     kmi. qc ();
        
-    cout << "K: " << kmi. kmer_size << endl;
-    cout << "K-mer space size: " << kmi. code_max << endl;
-    cout << "# DNA sequences: " << kmi. items << endl;
-    cout << "# Identifier records per DNA sequence: " << (double) kmi. getIdRecords () / (double) kmi. items << endl;
+    cout << "K: " << kmi. kmer_size << '\n';
+    cout << "K-mer space size: " << kmi. code_max << '\n';
+    cout << "# DNA sequences: " << kmi. items << '\n';
+    cout << "# Identifier records per DNA sequence: " << (double) kmi. getIdRecords () / (double) kmi. items << '\n';
     if (verbose ())
     {
       const size_t kmers = kmi. getKmers ();
-      cout << "# K-mers: " << kmers << endl;
-      cout << "# K-mers per k-mer space size: " << (double) kmers / (double) kmi. code_max << endl;
-      cout << "# Identifier records per k-mer: " << (double) kmi. getIdRecords () / (double) kmers << endl;
+      cout << "# K-mers: " << kmers << '\n';
+      cout << "# K-mers per k-mer space size: " << (double) kmers / (double) kmi. code_max << '\n';
+      cout << "# Identifier records per k-mer: " << (double) kmi. getIdRecords () / (double) kmers << '\n';
     }
     // Distribution of identifier records number per k-mer ??
   }

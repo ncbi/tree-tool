@@ -94,7 +94,7 @@ struct ThisApplication : Application
           objNames << std::move (f. line);
         }
       }
-      cerr << "# Objects: " << objNames. size () << endl;  
+      cerr << "# Objects: " << objNames. size () << '\n';  
       for (const string& name : objNames)
         ds. appendObj (name);
     }        

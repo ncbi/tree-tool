@@ -92,7 +92,7 @@ Key2row makeKey2row (const TextTable &tab,
       const string msg (tab. name + ": duplicate key: " + key);
       if (! duplP)
         throw runtime_error (msg);
-      cout << msg << endl;
+      cout << msg << '\n';
     }
     key2row [key] = & row;
   }
@@ -128,11 +128,11 @@ struct ThisApplication final : Application
 	  
 	  	  
     const TextTable t1 (fName1, noString, true, 100000);  // PAR
-    cout << "# " << fName1 << " rows: " << t1. rows. size () << endl;
+    cout << "# " << fName1 << " rows: " << t1. rows. size () << '\n';
     t1. qc ();
 
     const TextTable t2 (fName2, noString, true, 100000);  // PAR
-    cout << "# " << fName2 << " rows: " << t2. rows. size () << endl;
+    cout << "# " << fName2 << " rows: " << t2. rows. size () << '\n';
     t2. qc ();
 
     const StringVector keysVec (keysS, ',', true);
@@ -142,13 +142,13 @@ struct ThisApplication final : Application
     
     StringVector missingColNames1;
     const Vector<TextTable::ColNum> commonCols1 (getCommonCols (t1, t2, missingColNames1));
-    cout << "# Columns added: " << missingColNames1. size () << endl;
+    cout << "# Columns added: " << missingColNames1. size () << '\n';
     save (cout, missingColNames1, '\n');
     cout << '\n';
 
     StringVector missingColNames2;
     const Vector<TextTable::ColNum> commonCols2 (getCommonCols (t2, t1, missingColNames2));
-    cout << "# Columns deleted: " << missingColNames2. size () << endl;
+    cout << "# Columns deleted: " << missingColNames2. size () << '\n';
     save (cout, missingColNames2, '\n');
     cout << '\n';
 
@@ -188,7 +188,7 @@ struct ThisApplication final : Application
                   << '\n';
         }
       }
-    cout << "# Rows added: " << added << endl;
+    cout << "# Rows added: " << added << '\n';
 
     size_t deleted = 0;
     for (const auto& it : key2row1)
@@ -236,7 +236,7 @@ struct ThisApplication final : Application
         }
       }
     }
-    cout << "# Rows deleted: " << deleted << endl;
+    cout << "# Rows deleted: " << deleted << '\n';
 	}
 };
 

@@ -73,7 +73,7 @@ void executeCommand (const string &cmd,
 /*cout << "exit=" << exitStatus 
        << ' ' << c
        << ' ' << exited 
-       << endl;  */
+       << '\n';  */
   if (   exited
       && (   ! exitStatus 
           || goodStatuses. contains (exitStatus)
@@ -84,7 +84,7 @@ void executeCommand (const string &cmd,
   if (errors)
   {
     const Lock lock (errorsMtx);
-  	*errors << item << endl;
+  	*errors << item << '\n';
     QC_ASSERT (c != -1);
   }
   else if (errorsMtx. try_lock ())  // To suppress messages from the other good threads which fail due to this thread
@@ -276,10 +276,6 @@ struct ThisApplication final : Application
         const string s (findSplit (goodStatusesS, ','));
         goodStatuses << str2<int> (s);
       }
-    #if 0
-      for (const int i : goodStatuses)
-        cout << i << endl;  
-    #endif
 
   	  string item;
   	  Istringstream iss;
@@ -352,10 +348,10 @@ struct ThisApplication final : Application
   	    replace (thisCmd, delChar, '%');
 
         if (verbose ())
-       	  cerr << thisCmd << endl;
+       	  cerr << thisCmd << '\n';
        	  
         if (printP)
-          cout << thisCmd << endl;
+          cout << thisCmd << '\n';
         else
           if (threads_max == 1)
             executeCommand (thisCmd, item_orig/*, blank_lines*/);

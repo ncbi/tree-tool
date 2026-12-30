@@ -115,7 +115,7 @@ struct ThisApplication : Application
 	    hmms [hit. name] = Hmm ();
 	    mv << hit. score1;
 	  }
-	  cout << mv. getMean () << endl;
+	  cout << mv. getMean () << '\n';
 	    
 	  for (const auto &p : prot2bestHmm)
 	  {
@@ -130,7 +130,7 @@ struct ThisApplication : Application
   	  sort (hmm. sseqids);
   	  OFStream ofs (dir, it. first, noString);
   	  save (ofs, hmm. sseqids, '\n');
-  	  ofs << endl;
+  	  ofs << '\n';
 	  }
   }
 };

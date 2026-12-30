@@ -112,7 +112,7 @@ struct ThisApplication final : Application
     }
         
     
-    exit (0);
+    Common_sp::exit (0);
 	}
 };
 

@@ -142,6 +142,8 @@ extern const string noString;
 
 constexpr const char* error_caption ("*** ERROR ***");
 
+[[noreturn]] void exit (int status);
+
 [[noreturn]] void errorExit (const char* msg,
                              bool segmFault = false);
   // Input: programArgs, programName, logptr
@@ -3327,7 +3329,7 @@ template <typename T>
         for (const string& s : vec)
           heap << & s;
         while (! heap. empty ())  
-        { cout << * heap. getMaximum () << endl;
+        { cout << * heap. getMaximum () << '\n';
           heap. deleteMaximum ();
         }
       }
@@ -3564,7 +3566,7 @@ template <typename T>
   inline void report (ostream &os,
 			                const string &name,
 			                const T &value)
-    {	os << name << '\t' << value << endl; }
+    {	os << name << '\t' << value << '\n'; }
   
 template <typename T, typename U>
   inline ostream& operator<< (ostream &os,
@@ -3738,14 +3740,14 @@ inline void section (const string &title,
         const OColor oc2 (cerr, color, bright, true);
         couterr << title /*<< " ..."*/;
       }
-      couterr << endl;
+      couterr << '\n';
     }
     else
     {
       { const OColor oc (cerr, color, bright, true);
         cerr << title /*<< " ..."*/;
       }
-      cerr << endl;
+      cerr << '\n';
     }
   }
 
@@ -3810,7 +3812,7 @@ public:
 
 
   static void newLn (ostream &os) 
-    { os << endl << string (size, ' '); }
+    { os << '\n' << string (size, ' '); }
 };
 
 
@@ -3858,6 +3860,7 @@ struct Xml
     virtual void tagStart (const string &tag) = 0;
     virtual void tagEnd   (const string &tag) = 0;
   public:
+    virtual void flush () = 0;
   	void print (const string &s)
   	  { printRawText (s);
   	  	isText = true;
@@ -3884,7 +3887,7 @@ struct Xml
     { 
       explicit XmlStream (const string &pathName)
         : OFStream (pathName)
-        { *this << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" << endl; }  
+        { *this << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" << '\n'; }  
     };
     XmlStream os;
   public:
@@ -3904,6 +3907,9 @@ struct Xml
     void printRawText (const string &s) final;
     void tagStart (const string &tag) final;
     void tagEnd (const string &tag) final;
+  public:
+    void flush () final
+      { os. flush (); }
   };
   
   
@@ -3932,6 +3938,9 @@ struct Xml
       { printRaw (s); }
     void tagStart (const string &tag) final;
     void tagEnd (const string &tag) final;
+  public:
+    void flush () final
+      { os. flush (); }    
   };
 };
 
@@ -4097,11 +4106,6 @@ struct Named : VirtNamed
 
 inline string named2name (const Named* n)
   { return n ? n->name : "<anonymous>"; }
-
-
-
-
-
 
 	
 

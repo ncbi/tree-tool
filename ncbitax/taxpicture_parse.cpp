@@ -1,4 +1,4 @@
-// mutate.cpp
+// taxpicture_parse.cpp
 
 /*===========================================================================
 *
@@ -85,7 +85,7 @@ struct ThisApplication : Application
 	  const string inFName  = getArg ("in");
   
   
-    cout << "#tax\tattr\tval" << endl;
+    cout << "#tax\tattr\tval" << '\n';
     LineInput f (inFName);
     while (f. nextLine ())
     {
@@ -105,7 +105,7 @@ struct ThisApplication : Application
         for (;;)
         {
           const Pair<string> attrVal (get (s));
-          cout << tax << '\t' << attrVal. first << '\t' << attrVal. second << endl;
+          cout << tax << '\t' << attrVal. first << '\t' << attrVal. second << '\n';
           if (s. empty ())
             break;
           QC_ASSERT (s [0] == ',');
@@ -114,7 +114,7 @@ struct ThisApplication : Application
       }
       catch (const exception &e)
       {
-        cerr << tax << '\t' << e. what () << endl;
+        cerr << tax << '\t' << e. what () << '\n';
       }
     }
   }

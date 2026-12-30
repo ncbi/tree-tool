@@ -70,7 +70,7 @@ struct ThisApplication : Application
     hashes. sort ();
     hashes. uniq ();
   	for (const auto& h : hashes)
-  	  cout << h << endl;
+  	  cout << h << '\n';
   }  
 };
 

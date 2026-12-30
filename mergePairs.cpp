@@ -75,14 +75,14 @@ struct ThisApplication : Application
   	  if (lhs != lhs_prev)
   	  {
   	    if (! lhs_prev. empty ())
-  	      cout << endl;
+  	      cout << '\n';
   	    cout << lhs;  	    
   	  }
   	  cout << '\t' << rhs;
   	  lhs_prev = std::move (lhs);
   	}
     if (! lhs_prev. empty ())
-    	cout << endl;
+    	cout << '\n';
 	}
 };
 

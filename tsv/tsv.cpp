@@ -165,7 +165,7 @@ TextTable::TextTable (const string &tableFName,
     while (f. nextLine ())
     {
       if (verbose ())
-        cerr << f. lineNum << endl;
+        cerr << f. lineNum << '\n';
       trimTrailing (f. line);
       if (f. line. empty ())
         continue;
@@ -378,14 +378,16 @@ void TextTable::saveText (ostream &os) const
       os << h. name;
       first = false;
     }
-    os << endl;
+    os << '\n';
   }
   
   for (const StringVector& row : rows)
   {
     save (os, row, '\t');
-    os << endl;
+    os << '\n';
   }
+  
+  os. flush ();
 }
 
     
@@ -396,7 +398,7 @@ void TextTable::printHeader (ostream &os) const
   {
     os << i + 1 << '\t';
     header [i]. saveText (os);
-    os << endl;
+    os << '\n';
   }
 }
 

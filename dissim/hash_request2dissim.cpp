@@ -88,7 +88,7 @@ struct ThisApplication : Application
       const Hashes& h1 = name2hashes [fName1];
       const Hashes& h2 = name2hashes [fName2];
       const double dissim = h1. getDissim (h2, intersection_min, hashes_ratio_min);
-      output << input. name1 << '\t' << input. name2 << '\t' << dissim << endl;
+      output << input. name1 << '\t' << input. name2 << '\t' << dissim << '\n';
     }
 	}
 };

@@ -85,21 +85,21 @@ struct ThisApplication final : Application
     
     OFStream f (mapFName);
     
-    cout << "#NEXUS" << endl;
-    cout << "begin distances;" << endl;
-    cout << "dimensions ntax = " << ds. objs. size () << ";" << endl;
-    cout << "format triangle = both;" << endl;
+    cout << "#NEXUS" << '\n';
+    cout << "begin distances;" << '\n';
+    cout << "dimensions ntax = " << ds. objs. size () << ";" << '\n';
+    cout << "format triangle = both;" << '\n';
     cout << "matrix";
     ONumber on (cout, 5, false);
     FOR (size_t, row, ds. objs. size ())
     {
       const string name (("X" + toString (row + 1) + "          "). substr (0, 10));
-      cout << endl << name;
-      f << name << ' ' << ds. objs [row] -> name << endl;
+      cout << '\n' << name;
+      f << name << ' ' << ds. objs [row] -> name << '\n';
       FOR (size_t, col, ds. objs. size ())
         cout << ' ' << matr. get (false, row, col);
     }
-    cout << ';' << endl << "end;" << endl;
+    cout << ';' << '\n' << "end;" << '\n';
 	}
 };
 

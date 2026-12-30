@@ -90,7 +90,7 @@ struct ThisApplication : Application
       {
         prog ();
         if (dl. dissim == 0.0)
-          fDissim << dl. name1 << '\t' << dl. name2 << '\t' << dl. dissim << endl;
+          fDissim << dl. name1 << '\t' << dl. name2 << '\t' << dl. dissim << '\n';
       }
     }
     {
@@ -104,12 +104,12 @@ struct ThisApplication : Application
                               );
         const size_t i = dissimLines. binSearch (bait);  // use unordered_map ??
         if (i == no_index)
-          fRequest << bait. name1 << '\t' << bait. name2 << endl;
+          fRequest << bait. name1 << '\t' << bait. name2 << '\n';
         else
         {
           const DissimLine& fish = dissimLines [i];
           if (fish. dissim != 0.0)
-            fDissim << fish. name1 << '\t' << fish. name2 << '\t' << fish. dissim << endl;
+            fDissim << fish. name1 << '\t' << fish. name2 << '\t' << fish. dissim << '\n';
         }
       }
     }

@@ -118,9 +118,9 @@ struct ThisApplication final : Application
         }
         first = false;
       }
-      cout << ")" << endl;      
+      cout << ")" << '\n';      
     	if (add_go)
-    	  cout << "go" << endl;
+    	  cout << "go" << '\n';
     }
 	}
 };

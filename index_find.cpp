@@ -159,7 +159,7 @@ Average time: O(A S (A (log A + log S) + log N)), where N is the number of objec
     // size(objNums) = O(A^2 S)
     
     for (const ObjNum& objNum : objNums)
-      cout << objNum. obj << endl;
+      cout << objNum. obj << '\n';
 	}
 };
 

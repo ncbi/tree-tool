@@ -132,7 +132,7 @@ struct ThisApplication final : Application
 	         << '\t' << (double) acgt ['c'] / (double) len_pure
 	         << '\t' << (double) acgt ['g'] / (double) len_pure
 	         << '\t' << (double) acgt ['t'] / (double) len_pure;
-	  cout << endl;
+	  cout << '\n';
   }  
 };
 

@@ -348,7 +348,6 @@ private:
   size_t fields {0};
 public:
   bool usePound {true};
-  bool flushP {false};
   
   
   explicit TsvOut (ostream* os_arg,
@@ -388,10 +387,7 @@ public:
   void newLn ()
     { if (! os)
         return;
-      if (flushP)
-        *os << endl;
-      else
-        *os << '\n';
+      *os << '\n';
       if (! lines)
         fields_max = fields;
       lines++;

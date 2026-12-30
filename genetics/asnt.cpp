@@ -323,7 +323,7 @@ struct ThisApplication final : Application
     if (verbose ())
     {
       asn. saveText (cout);
-      cout << endl;
+      cout << '\n';
     }
     QC_ASSERT (asn. item);
     
@@ -334,7 +334,7 @@ struct ThisApplication final : Application
       for (const Value* v : values)
       {
         v->saveText (cout);
-        cout << endl;
+        cout << '\n';
       }
     }
 

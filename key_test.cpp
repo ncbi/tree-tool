@@ -66,7 +66,7 @@ struct ThisApplication : Application
         cout << nonPrintable2str (c);
       else
         cout << c;
-      cout << endl;
+      cout << '\n';
     } 
     while (c != 'q');   
   }

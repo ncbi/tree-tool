@@ -59,11 +59,6 @@ struct ThisApplication final : Application
 
 	void body () const final
 	{  
-  #if 0
-    cout << "sizeof(float) = " << sizeof (float) << endl;
-    cout << "sizeof(double) = " << sizeof (double) << endl;
-  #endif
-
     ASSERT_EQ (zeta (1.5),    2.612, 1e-3);
     ASSERT_EQ (zeta (1.5, 1), 2.612, 1e-3);
     ASSERT_EQ (zeta (2),   1.645, 1e-3);
@@ -86,16 +81,6 @@ struct ThisApplication final : Application
 	      sum. addExp (- log (n));
 	    ASSERT_EQ (exp (sum. getLn ()), 1, 1e-6);
  	  }
-
-  #if 0
-    #define REAL2STR(x)  cout << #x << ": " << real2str (x,6) << endl;
- 	  REAL2STR (0);
- 	  REAL2STR (1);
- 	  REAL2STR (0.0001);
- 	  REAL2STR (1e5);
- 	  REAL2STR (0.000123456);
- 	  #undef REAL2STR
- 	#endif
 	}
 };
 

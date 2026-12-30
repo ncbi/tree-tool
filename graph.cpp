@@ -86,16 +86,16 @@ void DiGraph::Node::saveText (ostream &os) const
   if (scc)
     os << "  SCC: " << scc->getName ();
 
-  os << endl;  
+  os << '\n';  
 	for (const bool b : {false, true})
   {
-    os << "  " << (b ? "Out" : "In") << ":" << endl;
+    os << "  " << (b ? "Out" : "In") << ":" << '\n';
     for (const Arc* arc : arcs [b])
     {
       os << "    " << arc->node [b] -> getName ();
       os << ": ";
       arc->saveContent (os);
-      os << endl;
+      os << '\n';
     }
   }
 }
@@ -490,7 +490,7 @@ void DiGraph::saveText (ostream &os) const
   for (const Node* node : nodes)
   {
     node->saveText (os);
-    os << endl;
+    os << '\n';
   }
 }
 
@@ -780,7 +780,7 @@ void Tree::TreeNode::printAncestors (const TreeNode* end) const
       break;
     node = node->getParent ();
   }
-  cout << endl;
+  cout << '\n';
 }
 
 
@@ -1375,19 +1375,6 @@ void Tree::qc () const
 	for (const DiGraph::Node* node : nodes)
 	{
 	  QC_ASSERT (node->arcs [true]. size () <= 1);
-	#if 0
-	  {
-	    cout << "Multiple parents of " << node->getHumanName () << endl;
-	    const VectorPtr<DiGraph::Node> neighbors (node->getNeighborhood (true));
-	    QC_ASSERT (neighbors. size () >= 2);
-	    for (const DiGraph::Node* neighbor : neighbors)
-	      cout << " " << neighbor->getHumanName ();
-	    cout << endl << endl;
-	    if (verbose ())
-	      saveText (cout);
-	    ERROR;
-	  }
-	#endif
 	  const TreeNode* n = static_cast <const TreeNode*> (node);
 	  if (n->isLeaf ())
 	  {
@@ -1539,7 +1526,7 @@ void Tree::printArcLengths (ostream &os) const
         }
       if (! distPar)
      	  os << " ?";
-      os << endl;
+      os << '\n';
     }
   }  
 }

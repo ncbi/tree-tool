@@ -99,7 +99,7 @@ struct ThisApplication : Application
                << '\t' << (boundary_hi_prev + boundary_lo) / 2.0 
                << '\t' << p_prev 
                << '\t' << p_next 
-               << endl;
+               << '\n';
         boundary_hi_prev = mean + threshold_sds * sd;
         const Prob p = cl. mixt. components [i] -> prob;
         p_prev += p;

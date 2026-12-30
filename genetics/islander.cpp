@@ -79,7 +79,7 @@ void process (const string &accession,
       islands_len += island. stop - island. start;
       prev = & island;
       if (verbose ())
-        cout << accession << '\t' << island. start << '\t' << island. stop << endl;
+        cout << accession << '\t' << island. start << '\t' << island. stop << '\n';
     }
     Island& front = islands. front ();
     if (front. start && front. start <= gap_max)
@@ -105,11 +105,11 @@ void process (const string &accession,
     for (const Island& island : islands)
     {
       if (island. start > start)
-        *nonIslandCoor << accession << '\t' << start << '\t' << island. start << endl;
+        *nonIslandCoor << accession << '\t' << start << '\t' << island. start << '\n';
       start = island. stop;
     }
     if (len > start)
-      *nonIslandCoor << accession << '\t' << start << '\t' << len << endl;
+      *nonIslandCoor << accession << '\t' << start << '\t' << len << '\n';
   }
 
   cout         << accession 
@@ -119,7 +119,7 @@ void process (const string &accession,
        << '\t' << dropped_len
        << '\t' << dropped
        << '\t' << (double) islands_len / (double) len * 100.0
-       << endl;
+       << '\n';
   
   islands. clear ();
 }
@@ -167,7 +167,7 @@ struct ThisApplication : Application
          << '\t' << "dropped_len"
          << '\t' << "dropped_num"
          << '\t' << "percent_non_core_length"
-         << endl;
+         << '\n';
     string accession_prev;
     size_t len_prev = 0;
     size_t start_prev = 0;

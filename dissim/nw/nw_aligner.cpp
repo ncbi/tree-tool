@@ -417,14 +417,14 @@ CNWAligner::TScore CNWAligner::x_Align(SAlignInOut* data)
     /*
     //print the matrix out
     {{
-    cout<<endl;
+    cout<<'\n';
     int kk, ind1, ind2, width = 4;
     cout<<setw(width)<<" ";
     cout<<setw(width)<<"-";
     for(ind2 = 0; ind2 < N2-1; ++ind2) {
         cout<<setw(width)<<*(m_Seq2 + data->m_offset2 + ind2);
     }
-    cout<<endl;
+    cout<<'\n';
     for(kk = 0,ind1 = 0; ind1 < N1; ++ind1) {        
         if(ind1) { 
             cout<<setw(width)<<(m_Seq1 + data->m_offset1)[ind1-1];
@@ -441,9 +441,9 @@ CNWAligner::TScore CNWAligner::x_Align(SAlignInOut* data)
             if( Key & kMaskFc )  tstr += "|";
             cout<<setw(width)<<tstr;
         }
-        cout<<endl<<endl;
+        cout<<'\n'<<'\n';
     }
-    cout<<endl;
+    cout<<'\n';
     }}
     //end of print the matrix out
     */

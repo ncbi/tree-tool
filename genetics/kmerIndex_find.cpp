@@ -99,7 +99,7 @@ Time: O(log n), where n is the number of DNA sequences in the index\
         cout << numId. id;
         if (common_kmers)
           cout << '\t' << numId. n;
-        cout << endl;
+        cout << '\n';
         n++;
       }
       ASSERT (num_prev >= numId. n);

@@ -65,7 +65,7 @@ struct ThisApplication : Application
   {
 		const string prefix = getArg ("prefix");
 		if (verbose ())
-		  cout << prefix << endl;
+		  cout << prefix << '\n';
   
 
     const KeyValue keyValues (unCgi ());
@@ -73,7 +73,7 @@ struct ThisApplication : Application
     {
       QC_ASSERT (! it. first. empty ());
       OFStream f (prefix + "_" + it. first);
-      f << it. second << endl;
+      f << it. second << '\n';
     }
   }
 };

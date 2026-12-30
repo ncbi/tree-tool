@@ -92,7 +92,7 @@ struct ThisApplication : Application
           cout         << ds. objs [row] -> name 
                << '\t' << ds. objs [col] -> name 
                << '\t' << matr. get (false, row, col)
-               << endl;
+               << '\n';
 	}
 };
 

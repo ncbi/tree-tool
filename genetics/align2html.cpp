@@ -121,7 +121,7 @@ struct ThisApplication : Application
           const string by (string ("<font color=red><b>") + seq->seq [i] + "</b></font>");
           var_cast (seq) -> seq = seq->seq. substr (0, i) + by + seq->seq. substr (i + 1);
         }
-      cout << seq->seq << endl;
+      cout << seq->seq << '\n';
     }
     cout << "</pre>";
   }  

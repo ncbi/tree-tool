@@ -55,7 +55,7 @@ GenbankText::Record::Record (const string &name_arg,
 , isFeature (isFeature_arg)
 { 
 	if (verbose ())
-		cout << name << endl;
+		cout << name << '\n';
 	ASSERT (! name. empty ()); 
 #if 0
 	if (isFeature)
@@ -200,9 +200,9 @@ void GenbankText::saveText (ostream &os) const
 {
 	for (const Record& rec : records)
 	  rec. saveText (os);
-	os << "Sequencer: " << sequencer << endl;
-	os << "Assembler: " << assembler << endl;
-	os << "Coverage:  " << genomeCoverage << endl;
+	os << "Sequencer: " << sequencer << '\n';
+	os << "Assembler: " << assembler << '\n';
+	os << "Coverage:  " << genomeCoverage << '\n';
 }
 
 
@@ -215,10 +215,7 @@ string GenbankText::name2value (const string &name,
 	  if (rec. name == name)
 	  {
 	  	if (r)
-	  	{
-	  		cout << "Duplicate name " << name << endl;
-	  		ERROR;
-	  	}
+	  		throw runtime_error ("Duplicate name: " + name);
 	  	r = & rec;
 	  	if (! isUniq)
 	  		break;

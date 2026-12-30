@@ -82,10 +82,10 @@ void save (const Vector<Mutation> &muts,
     
   // !Mutation::ambig
   for (const Mutation& mut : realMuts)
-    os << mut << " 0" << endl;    
+    os << mut << " 0" << '\n';    
   for (const Mutation& mut : addedMuts)
     if (! realMuts. contains (mut))
-      os << mut << " 1" << endl;    
+      os << mut << " 1" << '\n';    
 }
 
   
@@ -148,7 +148,7 @@ struct ThisApplication final : Application
           obj2muts [fName] = std::move (muts);        
         }
       }
-      cout << "Objects: " << obj2muts. size () << endl;
+      cout << "Objects: " << obj2muts. size () << '\n';
       
       // gene2pos2muts
       for (const auto& it : gene2muts)

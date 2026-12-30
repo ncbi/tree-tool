@@ -188,8 +188,8 @@ struct BlastAlignment
       	    && refSeq    [i] == '-'
       	   )
       	{
-      		cout << targetSeq << endl;
-      		cout << refSeq << endl;
+      		cout << targetSeq << '\n';
+      		cout << refSeq << '\n';
       		ERROR;
       	}
         if (targetSeq [i] == refSeq [i])
@@ -266,7 +266,7 @@ struct ThisApplication final : Application
   	    try { blastAls << BlastAlignment (f. line); }
   	      catch (...)
   	      {
-  	      	cout << f. line << endl;
+  	      	cout << f. line << '\n';
   	      	throw;
   	      }
   	}
@@ -298,7 +298,7 @@ struct ThisApplication final : Application
   	cout << "Accession\t" << metadata_headers;
     for (size_t pos : positions)
     	cout << '\t' << pos + 1;
-    cout << endl;
+    cout << '\n';
     
     bool refFound = false;
   	for (const BlastAlignment& al : blastAls)
@@ -307,7 +307,7 @@ struct ThisApplication final : Application
 	  		cout << al. accession << '\t' << al. metadata;
 		    for (size_t pos : positions)
 		    	cout << '\t' << refSeqWhole [pos];
-		    cout << endl;	  		
+		    cout << '\n';	  		
 	  		refFound = true;
 	  		break;
 	  	}
@@ -327,7 +327,7 @@ struct ThisApplication final : Application
 		    		hasMutation = true;
 		    }
 		    ASSERT (hasMutation);
-		    cout << endl;	  		
+		    cout << '\n';	  		
 	  	}
   }
 };

@@ -114,7 +114,7 @@ struct ThisApplication : Application
 	  
 	    g. qc ();
 	    g. saveText (cout);  
-	    cout << endl;
+	    cout << '\n';
 	    
 	    delete berlin_paris;
 	    delete berlin_paris2;
@@ -122,7 +122,7 @@ struct ThisApplication : Application
 	    delete berlin_berlin;  
 	    g. qc ();
 	    g. saveText (cout);
-	    cout << endl;
+	    cout << '\n';
 	    
 	    delete paris;
 	    g. qc ();

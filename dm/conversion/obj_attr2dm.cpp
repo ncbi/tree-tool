@@ -52,7 +52,7 @@ string parseLine (string line,
                   string &objName,
                   string &attrName)
 {
-//cout << line << endl;  
+//cout << line << '\n';  
   const string line_orig (line);
   try 
   {
@@ -97,7 +97,7 @@ struct ThisApplication final : Application
     Set<string> objNames;
     Set<string> attrNames;
     { 
-      cerr << "Pass 1 ..." << endl;
+      cerr << "Pass 1 ..." << '\n';
       LineInput f (pairsFName, 1000000);  // PAR
       while (f. nextLine ())
       {
@@ -107,8 +107,8 @@ struct ThisApplication final : Application
         attrNames << attrName;
       }
     }
-    cerr << "# Objects: " << objNames. size () << endl;
-    cerr << "# Attributes: " << attrNames. size () << endl;
+    cerr << "# Objects: " << objNames. size () << '\n';
+    cerr << "# Attributes: " << attrNames. size () << '\n';
     ASSERT (! objNames. empty ());
     ASSERT (! attrNames. empty ());
     
@@ -143,7 +143,7 @@ struct ThisApplication final : Application
     }
     
     {
-      cerr << "Pass 2 ..." << endl;
+      cerr << "Pass 2 ..." << '\n';
       LineInput f (pairsFName, 1000000);  // PAR
       while (f. nextLine ())
       {

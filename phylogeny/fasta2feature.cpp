@@ -94,7 +94,7 @@ struct ThisApplication : Application
       	{
     	    const char c = seq->seq [i];
     	    if (! seq->isAmbiguous (c))
-    	      f << (i + 1) << ":" << c << endl;
+    	      f << (i + 1) << ":" << c << '\n';
     	  }
   	  }
   	}

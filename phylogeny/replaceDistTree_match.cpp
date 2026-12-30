@@ -75,12 +75,12 @@ struct ThisApplication : Application
     DistTree whole (wholeFName);
     whole. node2deformationPair. clear ();
     whole. qc ();     
-    cout << "# Objects in whole tree: " << whole. name2leaf. size () << endl;
+    cout << "# Objects in whole tree: " << whole. name2leaf. size () << '\n';
 
     DistTree part (partFName);
     part. setLeaves ();
     part. qc ();     
-    cout << "# Objects in part tree: " << part. name2leaf. size () << endl;
+    cout << "# Objects in part tree: " << part. name2leaf. size () << '\n';
       
     Set<const Tree::TreeNode*> whole_leaves; 
     for (const auto& it : whole. name2leaf)
@@ -93,9 +93,9 @@ struct ThisApplication : Application
     const DTNode* root = nullptr;
     {
       const VectorPtr<Tree::TreeNode> roots (whole. leaves2lcas (whole_leaves));
-      cout << "Roots:" << endl;
+      cout << "Roots:" << '\n';
       for (const Tree::TreeNode* node : roots)
-        cout << node->getLcaName () << ": " << node->leaves << " objects" << endl;        
+        cout << node->getLcaName () << ": " << node->leaves << " objects" << '\n';        
       if (roots. size () != 1)
         throw runtime_error ("Multiple roots of the part tree in the whole tree");  
       root = static_cast<const DTNode*> (roots. front ());

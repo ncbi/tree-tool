@@ -67,7 +67,7 @@ struct ThisApplication : Application
     EXEC_ASSERT (in. nextLine ());
     Dna dna (in, 1024 * 1024, false);  // PAR
     ASSERT (! dna. name. empty ());
-    cout << dna. getComplexity () << endl;
+    cout << dna. getComplexity () << '\n';
 	}
 };
 

@@ -80,13 +80,13 @@ struct ThisApplication : Application
       if (discernible)
       {
         if (leaf->discernible)
-          cout << leaf->name << endl;
+          cout << leaf->name << '\n';
         else
         {
           string s (static_cast <const DTNode*> (leaf->getParent ()) -> getFirstDecendant () -> getName ());
           if (! repr. contains (s))
           {
-            cout << s << endl;
+            cout << s << '\n';
             repr << std::move (s);
           }
         }
@@ -96,7 +96,7 @@ struct ThisApplication : Application
         {
           const string s1 (leaf->name);
           const string s2 (static_cast <const DTNode*> (leaf->getParent ()) -> getFirstDecendant () -> getName ());
-          cout << s1 << '\t' << s2 << endl;
+          cout << s1 << '\t' << s2 << '\n';
         }
     }
 	}

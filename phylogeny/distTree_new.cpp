@@ -126,9 +126,9 @@ Update: <incremental distance tree directory>/search/")
     if (verbose ())
     {
       tree->printParam (cout);
-      cout << endl;
+      cout << '\n';
       tree->printInput (cout);
-      cout << endl;
+      cout << '\n';
     }
     
     if (name. empty ())

@@ -115,14 +115,14 @@ struct ThisApplication : Application
       
     OFStream out (outFName);
     if (locus2blastn. size () < loci)
-      out << noType << endl;
+      out << noType << '\n';
     else
     {
       string s;
       for (const auto& it : locus2blastn)
         s += it. second. seq + "#";
       hash<string> hashFunc;
-      out << hashFunc (s) << endl;
+      out << hashFunc (s) << '\n';
     }
   }
 };

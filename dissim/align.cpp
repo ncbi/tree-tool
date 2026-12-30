@@ -327,17 +327,17 @@ void Align::finish (const Seq &seq1,
 
 void Align::printStats (ostream &os) const
 { 
-  os << "alignment_length:\t" << getAlignmentSize () << endl;
+  os << "alignment_length:\t" << getAlignmentSize () << '\n';
   
-  #define P(x)  { os << #x << ":\t" << (x) << endl; }   
+  #define P(x)  { os << #x << ":\t" << (x) << '\n'; }   
   P (score);
 	P (matches);
   P (substitutions);
   P (insertions);
   P (deletions);
-  os << "start1:\t" << start1 + 1 << endl;
+  os << "start1:\t" << start1 + 1 << '\n';
   P (stop1);
-  os << "start2:\t" << start2 + 1 << endl;
+  os << "start2:\t" << start2 + 1 << '\n';
   P (stop2);
   P (self_score1);
   P (self_score2);
@@ -346,7 +346,7 @@ void Align::printStats (ostream &os) const
   P (badMatch);
   #undef P
   
-  os << endl;
+  os << '\n';
 }
 
 
@@ -411,10 +411,10 @@ void Align::printAlignment (ostream &os,
     const string sStr (sparse2.substr (i, line_len));
     qEnd += (qStr. size () - strCountSet (qStr, "-"));
     sEnd += (sStr. size () - strCountSet (sStr, "-"));
-    os << qStr << ' ' << qEnd << endl;
-    os << consensus. substr (i, line_len) << endl;
-    os << sStr << ' ' << sEnd << endl;
-    os << endl;
+    os << qStr << ' ' << qEnd << '\n';
+    os << consensus. substr (i, line_len) << '\n';
+    os << sStr << ' ' << sEnd << '\n';
+    os << '\n';
   }
 }
 
@@ -505,10 +505,10 @@ const StringVector Align::distanceNames {"dissim", "min_edit", "rel_min_edit", "
 void Align::printDistances (ostream &os) const
 { 
   for (const Distance d : {dist_dissim, dist_min_edit, dist_rel_min_edit, dist_diff, dist_mismatch_frac})  
-    os << distanceNames [d] << ":\t" << getDistance (d) << endl;
-	os << "identity:\t" << getIdentity () << endl;
+    os << distanceNames [d] << ":\t" << getDistance (d) << '\n';
+	os << "identity:\t" << getIdentity () << '\n';
 
-  os << endl;
+  os << '\n';
 }
 
 

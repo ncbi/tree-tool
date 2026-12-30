@@ -113,9 +113,9 @@ struct ThisApplication : Application
   
     if (verbose ())
     {
-      cout << "P(target) = " << target->getProb (sm) << endl; 
-      cout << "P(correct) = " << lr. getCorrectPredictionFrac () << endl;
-      cout << "beta:" << endl;
+      cout << "P(target) = " << target->getProb (sm) << '\n'; 
+      cout << "P(correct) = " << lr. getCorrectPredictionFrac () << '\n';
+      cout << "beta:" << '\n';
       lr. beta. saveText (cout);
   
       Unverbose unv;

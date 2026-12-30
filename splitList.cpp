@@ -99,7 +99,7 @@ Parts are files <out_dir>/<prefix><i>")
     		n = 0;
     	}
     	if (writing)
-   	    outF << inF. line << endl;
+   	    outF << inF. line << '\n';
    	  ASSERT (outF. good ());
     	n++;
     }

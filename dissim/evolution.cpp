@@ -68,7 +68,7 @@ Real maps2dissim (Real size1,
          << '\t' << maps2
          << '\t' << size1 
          << '\t' << size2 
-         << endl;
+         << '\n';
          
   if (! max (size1, size2))
   	return NaN;
