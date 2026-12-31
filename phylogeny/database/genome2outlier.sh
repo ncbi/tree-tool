@@ -25,11 +25,8 @@ fi
 N=$( < $F  wc -l )
 if [ $N -lt $MIN ]; then
   echo "$ASM small" 
-  exit 0
-fi
-if [ $N -gt $MAX ]; then
+elif [ $N -gt $MAX ]; then
   echo "$ASM large" 
-  exit 0
 fi
 
 
