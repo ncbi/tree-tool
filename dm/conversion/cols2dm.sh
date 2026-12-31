@@ -39,25 +39,26 @@ while [ $i -le ${#H[@]} ]; do
   if [ $i -ne $NAME_COL ]; then
     V=V$i
     if [ $TSV == 1 ]; then
-      j=$(( $i - 1 ))
+      j=$(( i - 1 ))
       V=$( echo ${H[$j]} | sed 's/ /_/g' )
     fi
     echo "  $V real $PREC"
   fi
-  i=$(( $i + 1 ))
+  i=$(( i + 1 ))
 done
 
 echo "Data"
+DATA=$F
 if [ $TSV == 1 ]; then
-  if [ $NAME_COL == 0 ]; then
-    tail -n +2 $F | sed 's/^\t/0\t/1' | sed 's/\t$/\t0/1' | sed 's/\t\t/\t0\t/g'
-  else
-    tail -n +2 $F | cut -f $NAME_COL > $TMP.1
-    tail -n +2 $F | cut -f $NAME_COL --complement | sed 's/^\t/0\t/1' | sed 's/\t$/\t0/1' | sed 's/\t\t/\t0\t/g' > $TMP.2
-    paste $TMP.1 $TMP.2
-  fi
+  tail -n +2 $F > $TMP.tab
+  DATA=$TMP.tab
+fi
+if [ $NAME_COL == 0 ]; then
+  sed 's/^\t/0\t/1' $DATA | sed 's/\t$/\t0/1' | sed 's/\t\t/\t0\t/g'
 else
-  cat $F
+  cut -f $NAME_COL $DATA > $TMP.1
+  cut -f $NAME_COL --complement $DATA | sed 's/^\t/0\t/1' | sed 's/\t$/\t0/1' | sed 's/\t\t/\t0\t/g' > $TMP.2
+  paste $TMP.1 $TMP.2
 fi
 
 
