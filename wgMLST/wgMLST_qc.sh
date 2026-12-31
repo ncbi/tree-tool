@@ -48,16 +48,16 @@ mongoexport  -d wgmlst  -c genomes.alleles.$GENUS  -f genome_id,allele_id  --typ
 echo -e "#genome\tallele"                                                     >  $TMP.genomes.alleles.tsv
 sed '1d; s/^ObjectId(\(.*\)),ObjectId(\(.*\))$/\1\t\2/1' $TMP.genomes.alleles >> $TMP.genomes.alleles.tsv
 
-super_section "wgMLST_qc"
-$THIS/wgMLST_qc $GENUS $TMP.targets.tsv $TMP.genomes.alleles.tsv $MATCH_MIN $TMP.pairs.tsv  -threads 15
-  # Time: 65 min. for listeria
-$THIS/../checkPairs $TMP.pairs.tsv 1 2 -tsv -qc
-
 super_section "MongoDB: genomes.pairwise.distance.$GENUS"
 mongoexport  -d wgmlst  -c genomes.pairwise.distance.$GENUS  -f genome,match,mismatch  --type csv  -o $TMP.genomes.pairwise.distance  --quiet  mongodb://$MONGO
 echo -e "#genome1\tgenome2\tmatch\tmismatch"                                                                              >  $TMP.genomes.pairwise.distance.tsv
 sed '1d; s/^"{""u"":""\(.*\)"",""v"":""\(.*\)""}",\([0-9]*\),\([0-9]*\)$/\1\t\2\t\3\t\4/1' $TMP.genomes.pairwise.distance >> $TMP.genomes.pairwise.distance.tsv
 $THIS/../checkPairs $TMP.genomes.pairwise.distance.tsv 1 2 -tsv -qc
+
+super_section "wgMLST_qc"
+$THIS/wgMLST_qc $GENUS $TMP.targets.tsv $TMP.genomes.alleles.tsv $MATCH_MIN $TMP.pairs.tsv  -threads 15
+  # Time: 65 min. for listeria
+$THIS/../checkPairs $TMP.pairs.tsv 1 2 -tsv -qc
 
 super_section "Find missing"
 $THIS/../tsv/tsv_expand.sh $TMP.pairs.tsv $TMP.genomes.pairwise.distance.tsv '-remove'
