@@ -49,7 +49,7 @@ done
 
 rm -r $IN/ &
 
-$THIS/tsv/dir2tsv.sh $OUT $H "" > $OUT.tsv
+$THIS/tsv/dir2tsv.sh $OUT $H "" 0 > $OUT.tsv
 rm -r $OUT/ &
 
 
