@@ -172,6 +172,8 @@ struct ThisApplication final : Application
     }
     tOut. qc ();    
     tOut. saveText (cout);
+    
+    Common_sp::exit (0);
 	}
 };
 
